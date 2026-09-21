@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Colour roles.
+
+   Gold does two jobs with different contrast requirements, so it is two tokens:
+
+     --gold      ornament only — rules, borders, seal, large display accents.
+                 Never used for text below 18px.
+     --gold-ink  any gold *text*, and the fill of any solid control. Carries
+                 WCAG AA against both --background and --surface.
+
+   Light-mode ratios (sRGB, vs #f6f2eb cream / #ffffff surface):
+     --gold-ink        #8f6526   4.64:1 / 5.18:1
+     --gold-ink-hover  #75521c   6.31:1 / 7.05:1  (darkens on hover, not lightens)
+     --muted           fg 75%    5.93:1 / 6.33:1
+   Dark mode clears AA on the same tokens (8.44:1 and 6.9:1 respectively).
+--------------------------------------------------------------------------- */
+:root {
+  --background: #f6f2eb;
+  --foreground: #2f2a24;
+  --surface: #ffffff;
+  --muted: color-mix(in srgb, var(--foreground) 75%, transparent);
+  --border: color-mix(in srgb, var(--gold) 30%, transparent);
+  --line-width: 1px;
+  /* Hero split / seal arc straddles cream and the dark photo, so light mode
+     needs a stronger gold than a regular hairline to read on both sides. */
+  --seam-line: color-mix(in srgb, var(--gold) 85%, transparent);
+  --gold: #b5843a;
+  --gold-ink: #8f6526;
+  --gold-ink-hover: #75521c;
+  --gold-light: #c9a45c;
+  --gold-dark: #8f6526;
+  --slate: #2f2a24;
+  --cream: #f3ece1;
+  --overlay: color-mix(in srgb, #f6f2eb 80%, transparent);
+  --overlay-strong: color-mix(in srgb, #f6f2eb 92%, transparent);
+  --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
+  --shadow-soft: 0 18px 50px color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f1ece2;
+  --surface: #121212;
+  --muted: color-mix(in srgb, var(--foreground) 68%, transparent);
+  --border: color-mix(in srgb, var(--gold) 32%, transparent);
+  --line-width: 1px;
+  --seam-line: var(--border);
+  --gold: #c9a45c;
+  /* On near-black the ornament gold already clears AA, so ink and ornament
+     converge here; hover brightens because the surface is dark. */
+  --gold-ink: #c9a45c;
+  --gold-ink-hover: #dcbd7f;
+  --gold-light: #dcbd7f;
+  --gold-dark: #a8843d;
+  --slate: #f1ece2;
+  --cream: #141210;
+  --overlay: color-mix(in srgb, #0a0a0a 78%, transparent);
+  --overlay-strong: color-mix(in srgb, #0a0a0a 92%, transparent);
+  --header-bg: color-mix(in srgb, var(--background) 90%, transparent);
+  --shadow-soft: 0 18px 50px color-mix(in srgb, #000 50%, transparent);
+}
+
+/* Apply theme line weight to Tailwind border utilities (light = thicker). */
+.border {
+  border-width: var(--line-width);
+}
+.border-t {
+  border-top-width: var(--line-width);
+}
+.border-r {
+  border-right-width: var(--line-width);
+}
+.border-b {
+  border-bottom-width: var(--line-width);
+}
+.border-l {
+  border-left-width: var(--line-width);
+}
+.border-x {
+  border-left-width: var(--line-width);
+  border-right-width: var(--line-width);
+}
+.border-y {
+  border-top-width: var(--line-width);
+  border-bottom-width: var(--line-width);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-slate: var(--slate);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-ink-hover: var(--gold-ink-hover);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-cormorant);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.theme-image-dark {
+  display: none;
+}
+
+.dark .theme-image-light {
+  display: none;
+}
+
+.dark .theme-image-dark {
+  display: block;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+/* Focus ring uses the ink gold at full strength: the old 70%-alpha ornament
+   gold dropped to ~2:1 against cream, which is not a visible focus indicator. */
+*:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+.section-pad {
+  @apply py-12 md:py-20;
+}
+
+.container-luxury {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+}
+
+/* 12px is the floor for UI text here (Apple: 11pt mobile / 10pt desktop minimum).
+   Tracking eases off as size drops — wide tracking on small uppercase is what
+   made the old 9px eyebrow hard to read, not the size alone. */
+.eyebrow {
+  @apply text-[12px] uppercase leading-none tracking-[0.16em] text-gold-ink sm:tracking-[0.2em];
+}
+
+.luxury-card {
+  @apply border border-border bg-surface;
+}
+
+.gold-rule {
+  height: var(--line-width);
+  width: 3rem;
+  background: var(--gold);
+}
+
+/* Per-cell borders (rather than gap-px over a filled parent) so a partial
+   last row never leaves a visible block of border colour. */
+.hairline-grid {
+  @apply grid;
+}
+
+.hairline-cell {
+  margin-bottom: calc(var(--line-width) * -1);
+  margin-right: calc(var(--line-width) * -1);
+  @apply border border-border;
+}
+
+.field-label {
+  @apply mb-2 block text-[12px] uppercase tracking-[0.14em] text-muted;
+}
+
+/* min-h-11 = 44px, Apple's default touch target. */
+.field {
+  @apply min-h-11 w-full border border-border bg-transparent px-3 py-2.5 text-sm text-foreground transition-colors focus:border-gold-ink focus:outline-none;
+}
+
+.link-gold {
+  @apply inline-flex min-h-11 items-center gap-2 text-[13px] uppercase tracking-[0.08em] text-gold-ink transition-colors hover:text-gold-ink-hover;
+}
+
+/* Bare inline links and icon buttons that need a compliant hit area without
+   a visible box. Pairs with `inline-flex items-center`. */
+.tap-target {
+  @apply min-h-11 min-w-11;
+}
