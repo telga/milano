@@ -27,10 +27,7 @@ export default async function ContactPage() {
   const phone = settings?.phone || BUSINESS.phone
   const email = settings?.email || BUSINESS.email
   const address = settings?.address || BUSINESS.address
-  const hours = settings?.hours || [
-    { label: 'Mon – Sat', value: '9:00 AM – 7:00 PM' },
-    { label: 'Sunday', value: '10:00 AM – 5:00 PM' },
-  ]
+  const hours = settings?.hours || BUSINESS.hours
   const serviceNames = categories.map((category) => category.name)
   const bookingHref = resolveBookingHref(settings)
 

@@ -8,6 +8,11 @@ export const BUSINESS = {
   email: 'milanonailflowermound@gmail.com',
   address: '5801 Long Prairie Road, Suite 680, Flower Mound, TX 75028',
   mapsUrl: 'https://maps.google.com/?q=5801+Long+Prairie+Road+Suite+680+Flower+Mound+TX+75028',
+  /** Fallback when Website Misc has no hours (the old site's footer hours). */
+  hours: [
+    { label: 'Monday – Saturday', value: '9:00 AM – 7:00 PM' },
+    { label: 'Sunday', value: '10:00 AM – 5:00 PM' },
+  ] as Array<{ label: string; value: string }>,
 } as const
 
 export const NAV_LINKS = [

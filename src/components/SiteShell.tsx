@@ -12,6 +12,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
   let email: string | undefined
   let address: string | undefined
   let socialLinks: SiteSetting['socialLinks'] | undefined
+  let hours: SiteSetting['hours'] | undefined
   let hiddenNavigationItems: SiteSetting['hiddenNavigationItems'] | undefined
 
   try {
@@ -32,6 +33,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
     email = settings.email || undefined
     address = settings.address || undefined
     socialLinks = settings.socialLinks || undefined
+    hours = settings.hours || undefined
     hiddenNavigationItems = settings.hiddenNavigationItems || undefined
   } catch {
     // DB not seeded yet — use defaults
@@ -47,6 +49,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         address={address}
         bookingHref={bookingHref}
         socialLinks={socialLinks}
+        hours={hours}
         hiddenNavigationItems={hiddenNavigationItems}
       />
       <MetricsBeacon />
