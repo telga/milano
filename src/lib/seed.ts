@@ -201,7 +201,7 @@ async function ensureCloudinaryMedia(
  * services the catalog no longer lists (e.g. the pre-migration template menu)
  * are unpublished, not deleted, so an admin can bring one back from the list.
  */
-async function seedServiceCatalog(payload: Payload) {
+export async function seedServiceCatalog(payload: Payload) {
   const categoryIds: number[] = []
   const serviceIds: Array<number | string> = []
 

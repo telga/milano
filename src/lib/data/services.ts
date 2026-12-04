@@ -1,4 +1,8 @@
-/** Service menu as published on the client's WordPress site (archived Dec 2026). */
+/**
+ * Service menu as published on the client's WordPress site (archived Dec 2026), plus the
+ * services, Seasonal and Specialty categories from the Milano print menus (Dec 2026, shared
+ * with Frisco). Prices are not seeded; staff set and show them per service in Admin.
+ */
 export type ServiceSeed = {
   name: string
   durationMinutes?: number
@@ -68,6 +72,7 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
           '3 minutes of hand massage with Mint lotion or oil',
         ],
       },
+      { name: 'Gel Manicure' },
     ],
   },
   {
@@ -224,6 +229,8 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Add-On: Cuticle Care' },
       { name: 'Add-On: Extension' },
       { name: 'Product Removal' },
+      { name: 'Dipping Powder (Removal Included)' },
+      { name: 'Add-on: Extra Length' },
     ],
   },
   {
@@ -244,6 +251,11 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Add-on: Cat Eye' },
       { name: 'Add-on: Cuticle Care' },
       { name: 'Product Removal' },
+      { name: 'Acrylic Powder Full Set' },
+      { name: 'Acrylic Powder Refill' },
+      { name: 'Acrylic Full Set with Gel/Shellac' },
+      { name: 'Acrylic Refill with Gel/Shellac' },
+      { name: 'Add-on: Regular Nail Polish' },
     ],
   },
   {
@@ -262,6 +274,9 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Add-on: Cat Eye' },
       { name: 'Add-on: Cuticle Care' },
       { name: 'Product Removal' },
+      { name: 'Builder Gel New Set' },
+      { name: 'Builder Gel Refill' },
+      { name: 'Add-on: Extra Length' },
     ],
   },
   {
@@ -279,6 +294,11 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Add-on: Cat Eye' },
       { name: 'Add-on: Cuticle Care' },
       { name: 'Product Removal' },
+      {
+        name: 'Gel-X New Set',
+        description: 'Refills are not available for Gel-X.',
+      },
+      { name: 'Add-on: Extra Length' },
     ],
   },
   {
@@ -297,6 +317,9 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Add-on: Cat Eye' },
       { name: 'Add-on: Cuticle Care' },
       { name: 'Product Removal' },
+      { name: 'Poly Gel New Set' },
+      { name: 'Poly Gel Refill' },
+      { name: 'Add-on: Extra Length' },
     ],
   },
   {
@@ -371,6 +394,8 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Take Off Gel W/Service' },
       { name: 'Take Off Dip/Acrylic W/O Service' },
       { name: 'Take Off Dip/Acrylic W/Service' },
+      { name: 'Regular Nail Polish Application (Hands)' },
+      { name: 'Regular Nail Polish Application (Feet)' },
     ],
   },
   {
@@ -393,6 +418,170 @@ export const SERVICE_CATEGORIES: ServiceCategorySeed[] = [
       { name: 'Full Back' },
       { name: 'Bikini wax' },
       { name: 'TINTING Eyebrows' },
+    ],
+  },
+  {
+    name: 'SEASONAL',
+    slug: 'seasonal',
+    sortOrder: 16,
+    description: 'Limited-time pedicures and manicures for the season. Ask the salon which are on the menu now.',
+    services: [
+      {
+        name: 'Christmas Pedicure',
+        durationMinutes: 60,
+        description: 'A festive pedicure ritual with berries or lemongrass.',
+        bullets: [
+          '20-minute hot stone massage and warm neck pillow',
+          'Detoxifying bath with rose petals, fresh cranberries, lemon, berries or lemongrass salt, and champagne',
+          'Callus treatment and berries or lemongrass sea salt scrub',
+          'Scented mask with rose petals and mint leaves, hot towel wrap, paraffin wax, butter and cracked heel cream',
+        ],
+      },
+      {
+        name: 'Christmas Manicure',
+        durationMinutes: 40,
+        description: 'A festive manicure with berries or lemongrass.',
+        bullets: [
+          'Soak with berries or lemongrass salt, fresh cranberries and rose petals',
+          'Cuticle and nail care',
+          'Berries or lemongrass sea salt scrub and hydrating mask',
+          '10-minute massage with hot towels, hot stones and paraffin wax',
+          'Holiday-inspired polish',
+        ],
+      },
+      {
+        name: 'Valentine Pedicure',
+        durationMinutes: 60,
+        description: 'A romantic rose and cinnamon pedicure for the season of love.',
+        bullets: [
+          '20-minute hot stone massage and warm neck pillow',
+          'Bath with rose petals, cinnamon, champagne and rose-scented sea salts',
+          'Nail, cuticle and callus care with a rose-cinnamon sugar scrub',
+          'Rose mask with hot towel wrap, paraffin wax, butter and cracked heel cream',
+        ],
+      },
+      {
+        name: 'Valentine Manicure',
+        durationMinutes: 40,
+        description: 'A rose and cinnamon manicure for the season of love.',
+        bullets: [
+          'Soak with rose-cinnamon salts and fresh rose petals',
+          'Cuticle and nail care',
+          'Rose sea salt scrub and hydrating mask',
+          '10-minute massage with hot towels, hot stones and paraffin wax',
+          'Valentine-inspired polish',
+        ],
+      },
+      {
+        name: 'Love in Bloom Pedicure',
+        description: 'A luxurious rose pedicure to share with your soulmate.',
+        bullets: [
+          'A complimentary bottle of wine',
+          'Warm neck pillow',
+          'Bath with rose petals, rose ritual salt, champagne and mint leaves',
+          'Nail, cuticle and callus care with a rose sea salt scrub',
+          'Rose mask with rose petals, hot towel wrap and paraffin',
+          '25-minute hot stone massage',
+        ],
+      },
+      {
+        name: 'Love in Bloom Manicure',
+        description: 'A rose manicure to share with your soulmate.',
+        bullets: [
+          'Soak with rose petals, lemon, mint leaves and rose salt',
+          'Cuticle and nail care',
+          'Rose scrub and rose mask with hot towel wrap',
+          '20-minute hot stone massage',
+          'Paraffin wax',
+        ],
+      },
+      {
+        name: 'Pumpkin Spice Pedicure',
+        durationMinutes: 60,
+        description: 'Welcome the fall season.',
+        bullets: [
+          'Foot soak with pumpkin, cinnamon, rose petals and champagne',
+          '20-minute hot stone massage and warm neck pillow',
+          'Nail, cuticle and callus care',
+          'Pumpkin mask with paraffin wax',
+        ],
+      },
+      {
+        name: 'Pumpkin Spice Manicure',
+        durationMinutes: 40,
+        description: 'Welcome the fall season.',
+        bullets: [
+          'Soak with pumpkin spice and rose petals',
+          'Cuticle and nail care',
+          'Pumpkin sea salt scrub and hydrating mask',
+          '10-minute massage with hot towel, hot stones and paraffin wax',
+          'Fall-inspired polish',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'SPECIALTY',
+    slug: 'specialty',
+    sortOrder: 17,
+    description: 'Signature rituals offered all year.',
+    services: [
+      {
+        name: 'Real Herbal Himalayan Pedicure',
+        durationMinutes: 60,
+        description: 'A signature pedicure blending botanicals and Himalayan salt.',
+        bullets: [
+          'Himalayan salt soak with detox herbs and champagne rose petals',
+          'Nail care: shape, cuticle and callus treatment',
+          'Botanical Himalayan soothing scrub',
+          'Himalayan clay mask, collagen socks and champagne rose petals',
+          'CBD lotion massage candle',
+          '20-minute hot stone massage and steamed towels',
+          'Polish of your choice',
+        ],
+      },
+      {
+        name: 'Real Herbal Himalayan Manicure',
+        durationMinutes: 40,
+        description: 'Restores hydration, softness and balance to tired hands.',
+        bullets: [
+          'Botanical herbal soak with pink Himalayan salt and rose petals',
+          'Nail and cuticle care',
+          'Himalayan soothing scrub',
+          '10-minute hot stone massage',
+          'Himalayan clay mask and paraffin wax',
+          'CBD lotion massage candle',
+          'Hot towel wrap with rose petals',
+        ],
+      },
+      {
+        name: 'Golden Mystique Pedicure',
+        description: 'A gold-infused pedicure ritual.',
+        bullets: [
+          'Warm neck wrap',
+          'Fresh gold sea salt soak',
+          'Nail trim, shape and cuticle care',
+          'Callus treatment and gold sea salt scrub',
+          'Cold mask and organic treatment',
+          'Candle massage with gold cream',
+          '20-minute hot stone massage',
+          'Body butter and collagen socks',
+          'Polish to finish',
+        ],
+      },
+      {
+        name: 'Golden Mystique Manicure',
+        description: 'A gold-infused manicure ritual.',
+        bullets: [
+          'Fresh gold sea salt soak',
+          'Nail trim, shape and cuticle care',
+          'Gold sea salt scrub',
+          'Gold mud mask and candle massage',
+          '10-minute hot stone massage',
+          'Body butter and collagen socks',
+          'Polish to finish',
+        ],
+      },
     ],
   },
 ]

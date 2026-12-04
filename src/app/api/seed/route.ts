@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 
 import { runFixImageSlots } from '@/lib/fix-image-slots'
 import { getPayloadClient } from '@/lib/payload'
-import { backfillStaffUsernames, runSeed } from '@/lib/seed'
+import { backfillStaffUsernames, runSeed, seedServiceCatalog } from '@/lib/seed'
 
 export const maxDuration = 60
 
@@ -16,6 +16,8 @@ export async function POST(request: Request) {
   const params = new URL(request.url).searchParams
   const fixOnly = params.get('fixImagesOnly') === 'true'
   const usernamesOnly = params.get('backfillUsernames') === 'true'
+  // Menu only: syncs categories and services, leaving settings, photos, reviews and the blog alone.
+  const menuOnly = params.get('menuOnly') === 'true'
 
   try {
     const payload = await getPayloadClient()
@@ -23,6 +25,13 @@ export async function POST(request: Request) {
     if (usernamesOnly) {
       const result = await backfillStaffUsernames(payload)
       return NextResponse.json(result)
+    }
+
+    if (menuOnly) {
+      const result = await seedServiceCatalog(payload)
+      revalidateTag('site-content')
+      revalidatePath('/', 'layout')
+      return NextResponse.json({ success: true, menuOnly: true, ...result })
     }
 
     if (fixOnly) {
