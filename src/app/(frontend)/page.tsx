@@ -12,6 +12,7 @@ import { ServiceIconGrid } from '@/components/ServiceIconGrid'
 import { ReviewsSection } from '@/components/ReviewsSection'
 import { HomeHero, SlotImage } from '@/components/SiteImage'
 import { StatsRow } from '@/components/StatsRow'
+import { LOGO_SRC } from '@/components/Wordmark'
 import { resolveBookingHref } from '@/lib/booking'
 import { isClassicLayout } from '@/lib/constants'
 import {
@@ -54,7 +55,7 @@ export default async function HomePage() {
     ? getMediaUrl(settings.logo)
     : slots.logo?.image
       ? getMediaUrl(slots.logo.image)
-      : undefined
+      : LOGO_SRC
 
   return (
     <>
