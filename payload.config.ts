@@ -80,6 +80,9 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'dev-secret-change-in-production',
   typescript: {
+    // payload-types.ts is committed and hand-adjusted (optional Cloudinary
+    // fields, loose slot ids); don't let `next dev` overwrite it.
+    autoGenerate: false,
     outputFile: path.resolve(process.cwd(), 'src/payload-types.ts'),
   },
   db: getDatabaseAdapter(),
