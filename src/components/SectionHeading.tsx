@@ -22,27 +22,24 @@ export function SectionHeading({
   const Tag = as
   const centered = align === 'center'
 
-  const heading = (
-    <div className={cn(centered && 'text-center')}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <Tag
-        className={cn(
-          'font-display text-[1.75rem] leading-[1.12] text-foreground sm:text-4xl md:text-5xl',
-          eyebrow && 'mt-3 sm:mt-4',
-        )}
-      >
-        {title}
-        {accent && <span className="text-gold"> {accent}</span>}
-      </Tag>
-    </div>
-  )
-
-  if (!aside) return <div className={className}>{heading}</div>
-
   return (
-    <div className={cn('flex flex-col gap-4 sm:gap-5', centered && 'items-center', className)}>
-      {heading}
-      <div className={cn('max-w-2xl', centered && 'text-center')}>{aside}</div>
+    <div
+      data-reveal
+      className={cn(
+        'flex flex-col gap-5',
+        centered && 'items-center text-center',
+        aside && !centered && 'lg:flex-row lg:items-end lg:justify-between lg:gap-16',
+        className,
+      )}
+    >
+      <div className={cn('max-w-3xl', centered && 'flex flex-col items-center')}>
+        {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+        <Tag className={cn('t-display text-foreground', as === 'h1' ? 't-h1' : 't-h2')}>
+          {title}
+          {accent && <em> {accent}</em>}
+        </Tag>
+      </div>
+      {aside && <div className={cn('max-w-md lg:pb-2', centered && 'mx-auto')}>{aside}</div>}
     </div>
   )
 }

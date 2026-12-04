@@ -292,7 +292,7 @@ Leaving a public `/admin` with a weak password is the main risk. Delete or chang
 
 ## Photos
 
-Salon photos that are **in git** (`public/scraped`, `scripts/assets/scraped`, `media`, and `scripts/image-manifest.json`) go up with the Vercel build. Seed can attach them from those folders.
+Salon photos that are **in git** (`public/scraped`, `media`, and `scripts/image-manifest.json`) go up with the Vercel build. Seed can attach them from those folders.
 
 **Admin uploads on Vercel** still sit on an ephemeral disk. The next deploy wipes those new files unless you later add Cloudinary (or similar) as Payload storage.
 

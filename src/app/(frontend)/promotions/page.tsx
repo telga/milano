@@ -24,6 +24,7 @@ export default async function PromotionsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Offers"
         title="Promotions"
         subtitle="Exceptional value with monthly promotions and seasonal discounts"
         slot={slots['promotions-hero']}
@@ -32,14 +33,14 @@ export default async function PromotionsPage() {
         <div className="container-luxury">
           <ContentCardGrid items={promotions} basePath="/promotions" />
           {!promotions.length && (
-            <p className="text-center text-muted">
+            <p className="lede mx-auto max-w-2xl text-center">
               We consistently offer monthly promotions and weekly discounts for medical
               professionals, students, educators, military personnel, seniors, and birthday
               celebrations. Call or book online for current offers.
             </p>
           )}
-          <div className="mt-12 text-center">
-            <BookButton bookingHref={bookingHref} label="Book Appointment" />
+          <div className="mt-12 flex justify-center">
+            <BookButton bookingHref={bookingHref} size="lg" label="Book Appointment" className="w-full sm:w-auto" />
           </div>
         </div>
       </section>

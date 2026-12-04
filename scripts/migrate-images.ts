@@ -38,7 +38,7 @@ async function main() {
   }>
 
   for (const entry of manifest) {
-    const filePath = join(process.cwd(), 'scripts', 'assets', entry.localPath)
+    const filePath = join(process.cwd(), 'public', entry.localPath)
     if (!existsSync(filePath)) continue
 
     const desiredPublicId = `milano-nail-spa/legacy-${createHash('sha256')

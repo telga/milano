@@ -12,6 +12,7 @@ const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
 })
 
 const dmSans = DM_Sans({
@@ -25,9 +26,9 @@ export const metadata: Metadata = {
     'Luxury nail salon in Flower Mound, TX. Manicures, pedicures, nail art, lashes, and waxing.',
   metadataBase: new URL(getSiteUrl()),
   icons: {
-    icon: '/scraped/7970457a5753.png',
-    shortcut: '/scraped/7970457a5753.png',
-    apple: '/scraped/7970457a5753.png',
+    icon: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
+    shortcut: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
+    apple: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
   },
 }
 

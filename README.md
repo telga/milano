@@ -15,7 +15,6 @@ Enterprise website for [Milano Nail Spa Flower Mound](https://milanonailspaflowe
 ```bash
 npm install
 cp .env.example .env.local   # Windows: copy .env.example .env.local
-npm run scrape               # Download 60+ photos from legacy site
 npm run dev                  # http://localhost:3000 — creates SQLite schema on first run
 ```
 
@@ -48,8 +47,7 @@ Restart the dev server. The homepage shows all sections on one scrollable page; 
 |---------|-------------|
 | `npm run dev` | Start dev server |
 | `npm run build` | Production build |
-| `npm run scrape` | Crawl legacy site & download images |
-| `npm run migrate:images` | Upload scraped images to Cloudinary (optional) |
+| `npm run migrate:images` | Upload `public/scraped` photos to Cloudinary (optional) |
 | `npm run seed` | Seed CMS with services, blog, photos |
 | `npm run fix:images` | Reassign distinct images to each photo slot |
 | `npm run generate:types` | Regenerate Payload TypeScript types |
@@ -63,11 +61,10 @@ src/
   app/(payload)/      Payload admin + API
   collections/        CMS collections
   components/         UI components
-  lib/                Data fetchers, utilities
+  lib/                Data fetchers, utilities, seed copy (siteCopy, legal, data/services)
 scripts/
-  scrape-legacy-images.ts
   seed-content.ts
-  data/services.ts
+  image-manifest.json  Photo spots, gallery & blog images (files in public/scraped)
 docs/                 Deployment & admin guides
 ```
 

@@ -1,11 +1,12 @@
 import { cn } from '@/lib/utils'
 
+/** Figures from the client's own About copy and blog post. */
 export const SITE_STATS = [
-  { value: '200+', label: 'Premium Polishes' },
-  { value: '15K+', label: 'Happy Clients' },
-  { value: '1.3K+', label: 'Reviews' },
-  { value: '4.9★', label: 'Client Rating' },
-  { value: '100%', label: 'Satisfaction' },
+  { value: '2023', label: 'Serving since' },
+  { value: '40', label: 'Spa chairs' },
+  { value: '28', label: 'Nail stations' },
+  { value: '40+', label: 'Professionals' },
+  { value: '2,000+', label: 'Polish colors' },
 ]
 
 type StatsRowProps = {
@@ -13,17 +14,29 @@ type StatsRowProps = {
   className?: string
 }
 
+/** A ledger line of the salon's facts. */
 export function StatsRow({ stats = SITE_STATS, className }: StatsRowProps) {
   return (
-    <div className={cn('grid grid-cols-2 gap-6 sm:gap-8 sm:grid-cols-3 lg:grid-cols-5', className)}>
-      {stats.map((stat) => (
-        <div key={stat.label} className="text-center">
-          <p className="font-display text-3xl text-gold sm:text-4xl md:text-5xl">{stat.value}</p>
-          <p className="mt-1.5 text-[9px] uppercase tracking-[0.2em] text-muted sm:mt-2 sm:text-[10px] sm:tracking-[0.24em]">
-            {stat.label}
-          </p>
+    <dl
+      className={cn(
+        'grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border shadow-[var(--elev-2)] sm:grid-cols-3 lg:grid-cols-5',
+        className,
+      )}
+    >
+      {stats.map((stat, i) => (
+        <div
+          key={stat.label}
+          data-reveal
+          className={cn(
+            'flex flex-col-reverse gap-1 bg-surface px-5 py-6 sm:px-6',
+            // An odd count leaves the last cell alone on two columns: let it span.
+            i === stats.length - 1 && stats.length % 2 === 1 && 'col-span-2 sm:col-span-1',
+          )}
+        >
+          <dt className="text-sm text-muted">{stat.label}</dt>
+          <dd className="num text-[2.5rem] leading-none text-foreground sm:text-5xl">{stat.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   )
 }

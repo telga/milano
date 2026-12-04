@@ -49,7 +49,6 @@ jobs:
 
       - name: Seed and start
         run: |
-          npm run scrape || true
           npm run seed
           npm run build
           npm run start &

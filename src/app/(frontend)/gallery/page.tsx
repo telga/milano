@@ -1,10 +1,8 @@
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-
+import { BookButton } from '@/components/BookButton'
 import { GalleryGrid } from '@/components/GalleryGrid'
 import { PageHero } from '@/components/SiteImage'
-import { SectionHeading } from '@/components/SectionHeading'
-import { getGalleryItems, getSlotsMapSafe } from '@/lib/data'
+import { resolveBookingHref } from '@/lib/booking'
+import { getGalleryItems, getSiteSettings, getSlotsMapSafe } from '@/lib/data'
 import { buildPageMetadata } from '@/lib/seo'
 
 export const revalidate = 60
@@ -15,31 +13,27 @@ export const metadata = buildPageMetadata(
 )
 
 export default async function GalleryPage() {
-  const [items, slots] = await Promise.all([
+  const [items, slots, settings] = await Promise.all([
     getGalleryItems().catch(() => []),
     getSlotsMapSafe(),
+    getSiteSettings().catch(() => null),
   ])
 
   return (
     <>
-      <PageHero title="Gallery" subtitle="Top Best Ever Finished" slot={slots['gallery-hero']} />
+      <PageHero
+        eyebrow="The Gallery"
+        title="Artistry. Luxury. You."
+        subtitle="Recent sets from our technicians. Tap any photo to see it up close."
+        slot={slots['gallery-hero']}
+      />
       <section className="section-pad">
         <div className="container-luxury">
-          <SectionHeading
-            title="Artistry. Luxury."
-            accent="You."
-            align="center"
-            className="mb-10"
-          />
           <GalleryGrid items={items} showFilters />
           {items.length > 0 && (
-            <div className="mt-10 text-center">
-              <Link
-                href="/contact"
-                className="inline-flex h-11 items-center gap-2 border border-gold px-8 text-[11px] uppercase tracking-[0.22em] text-gold transition-colors hover:bg-gold/10"
-              >
-                Book Your Look <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+            <div className="mt-12 flex flex-col items-center gap-4 text-center">
+              <p className="lede">Seen a set you love? Bring a photo to your appointment.</p>
+              <BookButton bookingHref={resolveBookingHref(settings)} label="Book Your Look" className="w-full sm:w-auto" />
             </div>
           )}
         </div>

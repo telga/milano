@@ -51,7 +51,7 @@ export function BookingServiceStep({
     <div className="space-y-6">
       <div>
         <p className="eyebrow mb-2">Step 01</p>
-        <h2 className="font-display text-2xl tracking-wide text-foreground">Choose Your Service</h2>
+        <h2 className="t-display t-h3 text-foreground">Choose Your Service</h2>
         <p className="mt-2 text-sm text-muted">
           Open a category, then select one or more treatments.
         </p>
@@ -64,7 +64,7 @@ export function BookingServiceStep({
       />
 
       <div>
-        <label htmlFor="booking-service-search" className="text-[10px] uppercase tracking-[0.22em] text-muted">
+        <label htmlFor="booking-service-search" className="field-label">
           Search services
         </label>
         <div className="relative mt-2">
@@ -79,7 +79,7 @@ export function BookingServiceStep({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Gel mani, pedicure…"
             autoComplete="off"
-            className="w-full border border-border bg-background py-2.5 pl-10 pr-10 text-sm text-foreground transition-colors focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="w-full min-h-12 rounded-full border border-border-strong bg-surface py-2.5 pl-10 pr-10 text-base text-foreground transition-colors focus:border-gold focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -107,10 +107,10 @@ export function BookingServiceStep({
           const selectedCount = items.filter((item) => selectedIds.includes(item.id)).length
           return (
             <AccordionItem key={category} value={category}>
-              <AccordionTrigger className="font-display text-base uppercase tracking-[0.12em] sm:text-lg">
+              <AccordionTrigger className="text-xl sm:text-[1.375rem]">
                 <span className="flex min-w-0 flex-1 items-center justify-between gap-3 pr-3">
                   <span className="truncate">{category}</span>
-                  <span className="shrink-0 text-[10px] font-normal tracking-[0.16em] text-muted">
+                  <span className="shrink-0 font-sans text-sm font-normal normal-case tracking-normal text-muted">
                     {selectedCount > 0 ? `${selectedCount} selected · ` : ''}
                     {items.length} {items.length === 1 ? 'service' : 'services'}
                   </span>
@@ -199,10 +199,10 @@ function GuestCountPicker({
     <>
       <div className="flex items-center justify-between gap-4 border border-border px-4 py-3">
         <div>
-          <p id="guest-count-label" className="text-[10px] uppercase tracking-[0.22em] text-muted">
+          <p id="guest-count-label" className="text-base font-medium text-foreground">
             Number of clients
           </p>
-          <p className="mt-1 text-xs text-muted">Same services, booked together</p>
+          <p className="mt-1 text-sm text-muted">Same services, booked together</p>
         </div>
         <button
           type="button"
@@ -233,7 +233,7 @@ function GuestCountPicker({
                 <p id={titleId} className="font-display text-xl tracking-wide text-foreground">
                   Number of clients
                 </p>
-                <p className="mt-1 text-xs text-muted">Tap a number. Minimum 1.</p>
+                <p className="mt-1 text-sm text-muted">Tap a number. Minimum 1.</p>
               </div>
               <button
                 type="button"

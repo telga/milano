@@ -59,63 +59,51 @@ export function AnnouncementPopup({ announcement, siteLogoUrl, phone }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="popup-announcement-title"
       onClick={dismiss}
     >
       <article
-        className="relative max-h-[90vh] w-full max-w-2xl cursor-pointer overflow-y-auto border border-gold/50 bg-surface shadow-[var(--shadow-soft)]"
+        className="animate-rise-in relative max-h-[90vh] w-full max-w-xl cursor-pointer overflow-y-auto petal border border-border bg-surface shadow-[var(--elev-3)]"
         onClick={dismiss}
       >
-        <span className="pointer-events-none absolute left-3 top-3 h-8 w-8 border-l border-t border-gold/70" />
-        <span className="pointer-events-none absolute right-3 top-3 h-8 w-8 border-r border-t border-gold/70" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-8 w-8 border-b border-l border-gold/70" />
-
-        <div
-          className="pointer-events-none absolute bottom-0 right-0 h-16 w-16 bg-gradient-to-tl from-gold via-gold-light to-gold/80 opacity-90"
-          style={{ clipPath: 'polygon(100% 0, 0 100%, 100% 100%)' }}
-          aria-hidden
-        />
-
-        <div className="relative px-6 py-10 sm:px-10 sm:py-12">
+        <div className="relative px-6 pb-10 pt-16 sm:px-12 sm:pb-12 sm:pt-20">
           {logoSrc && (
-            <div className="absolute right-6 top-6 flex flex-col items-center gap-1 sm:right-10 sm:top-8">
+            <div className="mb-6 flex flex-col items-center gap-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logoSrc} alt="" className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
-              {phone && <p className="text-[10px] tracking-wider text-gold/90">{phone}</p>}
+              <img src={logoSrc} alt="" className="h-16 w-16 object-contain" />
+              {phone && <p className="text-sm text-gold-ink">{phone}</p>}
               {announcement.instagramHandle && (
-                <p className="text-[10px] text-muted">{announcement.instagramHandle}</p>
+                <p className="text-sm text-muted">{announcement.instagramHandle}</p>
               )}
             </div>
           )}
 
-          <p className="text-center text-[10px] tracking-[0.35em] text-gold/80">
-            Click anywhere to close
-          </p>
+          <p className="text-center text-sm text-muted">Tap anywhere to close</p>
 
           <h2
             id="popup-announcement-title"
-            className="mt-6 text-center font-display text-2xl tracking-[0.15em] text-gold sm:text-3xl"
+            className="t-display t-h3 mt-4 text-center uppercase tracking-[0.08em] text-gold-ink"
           >
             {announcement.headline}
           </h2>
 
-          <div className="mt-8 space-y-4 text-center text-sm leading-relaxed text-foreground/90 sm:text-base">
+          <div className="mt-6 space-y-4 text-center text-base leading-relaxed text-foreground/90">
             {paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
           </div>
 
           {announcement.highlightLine && (
-            <p className="mt-6 text-center font-display text-lg text-gold sm:text-xl">
+            <p className="num mt-6 text-center text-xl text-gold-ink">
               {announcement.highlightLine}
             </p>
           )}
 
           {announcement.signature && (
-            <p className="mt-10 whitespace-pre-line text-center font-display text-xl italic text-gold/90 sm:text-2xl">
+            <p className="mt-8 whitespace-pre-line text-center font-display text-xl italic text-gold-ink sm:text-2xl">
               {announcement.signature}
             </p>
           )}

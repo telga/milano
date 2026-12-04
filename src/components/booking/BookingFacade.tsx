@@ -33,7 +33,7 @@ export function BookingFacade({ abcBookingUrl, phone, hours }: BookingFacadeProp
           <div className="luxury-card overflow-hidden">
             <BookingIframe abcBookingUrl={abcBookingUrl} />
           </div>
-          <p className="mt-6 text-center text-xs leading-relaxed text-muted">
+          <p className="mt-6 text-center text-sm leading-relaxed text-muted">
             Appointments are confirmed by SMS from Milano Nail Spa. Need help sooner? Call us
             during business hours.
           </p>

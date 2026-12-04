@@ -2,6 +2,8 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Dev only: let phones on the local network load the dev server (comma-separated hosts).
+  allowedDevOrigins: process.env.DEV_LAN_HOSTS?.split(',').filter(Boolean),
   images: {
     remotePatterns: [
       {
@@ -38,6 +40,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/index', destination: '/', permanent: true },
+      { source: '/about-us', destination: '/about', permanent: true },
+      { source: '/contact-us', destination: '/contact', permanent: true },
+      { source: '/promotion', destination: '/promotions', permanent: true },
+      {
+        source: '/distinctive-features-of-milano-nail-spa-in-flower-mound',
+        destination: '/blog/distinctive-features-of-milano-nail-spa-in-flower-mound',
+        permanent: true,
+      },
       {
         source: '/detailed-article',
         destination: '/blog/distinctive-features-of-milano-nail-spa-in-flower-mound',

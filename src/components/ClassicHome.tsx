@@ -1,9 +1,10 @@
 import Link from 'next/link'
-import { ArrowRight, Check, Clock, Mail, MapPin, Phone, Sparkles, Star } from 'lucide-react'
+import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 
 import { AnnouncementPopup } from '@/components/AnnouncementPopup'
 import { AboutConnect } from '@/components/AboutConnect'
 import { BookButton } from '@/components/BookButton'
+import { Frame } from '@/components/Frame'
 import { BlogCardGrid, ContentCardGrid } from '@/components/ContentCards'
 import { ContactForm } from '@/components/ContactForm'
 import { GalleryGrid } from '@/components/GalleryGrid'
@@ -15,7 +16,7 @@ import { SocialLinks } from '@/components/SocialLinks'
 import { StatsRow } from '@/components/StatsRow'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS } from '@/lib/constants'
-import { SALON_EXPERIENCE } from '@/lib/salonExperience'
+import { ABOUT_TEXT, SALON_EXPERIENCE } from '@/lib/siteCopy'
 import {
   getActiveHomePopup,
   getBlogPosts,
@@ -28,24 +29,6 @@ import {
   getSpecialties,
 } from '@/lib/data'
 import { getMediaUrl } from '@/lib/media'
-
-const ABOUT_HIGHLIGHTS = [
-  {
-    title: 'Luxury Environment',
-    body: 'A calm, elevated space designed for unhurried pampering.',
-    icon: Sparkles,
-  },
-  {
-    title: 'Highly Skilled Technicians',
-    body: 'Artistry and precision from highly trained nail specialists.',
-    icon: Star,
-  },
-  {
-    title: 'Premium Products',
-    body: 'Curated polishes and treatments for lasting, beautiful results.',
-    icon: Check,
-  },
-]
 
 export async function ClassicHome() {
   const [
@@ -99,6 +82,9 @@ export async function ClassicHome() {
           slot={slots['home-hero']}
           bookingHref={bookingHref}
           servicesHref="/#services"
+          phone={phone}
+          address={address}
+          hours={hours}
         />
       </div>
 
@@ -108,7 +94,7 @@ export async function ClassicHome() {
             title="Excellence in Every"
             accent="Service."
             aside={
-              <p className="max-w-xl text-sm leading-relaxed text-muted">
+              <p className="lede">
                 Explore promotions, specialties, services, and gallery highlights.
               </p>
             }
@@ -126,23 +112,7 @@ export async function ClassicHome() {
         <div className="container-luxury grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading title="Where Passion Meets" accent="Perfection." />
-            <p className="mt-6 leading-relaxed text-muted">
-              {aboutText ||
-                'Our nail salon is dedicated to bringing top-of-the-line products mixed with expert techniques to the nail salon industry.'}
-            </p>
-            <ul className="mt-8 space-y-5">
-              {ABOUT_HIGHLIGHTS.map(({ title, body, icon: Icon }) => (
-                <li key={title} className="flex gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-gold/40 text-gold">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <div>
-                    <p className="text-sm tracking-wide text-foreground">{title}</p>
-                    <p className="mt-1 text-sm text-muted">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <p className="lede mt-6">{aboutText || ABOUT_TEXT}</p>
             <div className="mt-9">
               <BookButton
                 bookingHref={bookingHref}
@@ -151,32 +121,34 @@ export async function ClassicHome() {
               />
             </div>
           </div>
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-border sm:aspect-[16/11] lg:aspect-auto lg:min-h-[34rem]">
+          <Frame variant="petal" plate className="mx-auto aspect-[4/5] w-full max-w-md">
             <SlotImage slot={slots['about-grid-1']} sizes="(max-width:1024px) 100vw, 45vw" />
-          </div>
+          </Frame>
         </div>
-        <div className="container-luxury mt-14 border-t border-border pt-10">
+        <div className="container-luxury mt-14">
           <StatsRow />
           <AboutConnect links={settings?.socialLinks} className="mt-10" />
         </div>
         <div className="container-luxury mt-14">
           <SectionHeading title="The Salon" accent="Experience." className="mb-8" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-border sm:aspect-[16/11] lg:aspect-auto lg:min-h-[24rem]">
+            <Frame className="aspect-[4/5] w-full sm:aspect-[16/11]">
               <SlotImage
                 slot={slots['visit-us-hero'] || slots['about-grid-2']}
                 sizes="(max-width:1024px) 100vw, 45vw"
               />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {SALON_EXPERIENCE.map((point) => (
-                <article key={point.title} className="luxury-card p-5 sm:p-6">
-                  <div className="gold-rule mb-3" />
-                  <h3 className="font-display text-lg text-gold sm:text-xl">{point.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{point.body}</p>
-                </article>
+            </Frame>
+            <ol className="ledger border-y border-border">
+              {SALON_EXPERIENCE.map((point, i) => (
+                <li key={point.title} data-reveal className="grid grid-cols-[2.5rem_1fr] gap-x-3 py-5">
+                  <span className="num text-xl text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="t-display t-h3">{point.title}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted">{point.body}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
@@ -223,7 +195,7 @@ export async function ClassicHome() {
             hideIcons={settings?.hideServiceCardIcons || false}
           />
           <div className="mx-auto mt-14 max-w-4xl">
-            <ServiceAccordion groups={serviceGroups} />
+            <ServiceAccordion groups={serviceGroups} searchable phone={phone} />
           </div>
         </div>
       </section>
@@ -253,7 +225,7 @@ export async function ClassicHome() {
         <div className="container-luxury grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading title="We'd Love to Hear" accent="From You." />
-            <ul className="mt-8 space-y-5 text-sm text-muted">
+            <ul className="mt-8 space-y-5 text-base text-muted">
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 text-gold" aria-hidden />
                 <a href={`tel:${phone.replace(/\D/g, '')}`} className="hover:text-gold">
@@ -285,9 +257,9 @@ export async function ClassicHome() {
             <div className="mt-10">
               <div className="mb-4 flex items-center gap-3">
                 <Clock className="h-4 w-4 text-gold" aria-hidden />
-                <h3 className="text-[11px] uppercase tracking-[0.28em] text-gold">Business Hours</h3>
+                <h3 className="text-base font-medium">Business Hours</h3>
               </div>
-              <ul className="space-y-2 text-sm text-muted">
+              <ul className="space-y-2 text-base text-muted">
                 {hours.map((row) => (
                   <li key={row.label} className="flex max-w-xs justify-between gap-8">
                     <span>{row.label}</span>
@@ -304,7 +276,7 @@ export async function ClassicHome() {
       <div className="pb-10 text-center">
         <Link
           href="/blog/distinctive-features-of-milano-nail-spa-in-flower-mound"
-          className="text-[11px] uppercase tracking-[0.22em] text-gold/70 hover:text-gold"
+          className="link-gold"
         >
           Read our featured story
         </Link>

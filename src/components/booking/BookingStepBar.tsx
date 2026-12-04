@@ -17,10 +17,10 @@ export function BookingStepBar({ className }: BookingStepBarProps) {
             key={item.step}
             className="flex min-w-[7.5rem] shrink-0 flex-col items-center gap-1 text-center sm:min-w-0"
           >
-            <span className="font-display text-sm tracking-normal text-gold sm:text-base">
+            <span className="num text-lg text-gold-ink">
               {item.step}
             </span>
-            <span className="text-[8px] uppercase tracking-[0.16em] text-muted sm:text-[9px] sm:tracking-[0.2em]">
+            <span className="text-xs font-medium text-muted sm:text-sm">
               {item.label}
             </span>
           </div>

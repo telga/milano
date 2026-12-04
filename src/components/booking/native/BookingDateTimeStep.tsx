@@ -64,7 +64,7 @@ export function BookingDateTimeStep({
       )}
 
       {date && !loading && open && hours && (
-        <p className="text-xs uppercase tracking-[0.18em] text-muted">
+        <p className="text-sm font-medium text-muted">
           Open {hours.from} – {hours.to}
         </p>
       )}
@@ -80,7 +80,7 @@ export function BookingDateTimeStep({
             if (!bandSlots.length) return null
             return (
               <div key={band.id}>
-                <h3 className="mb-3 text-[10px] uppercase tracking-[0.24em] text-gold">{band.label}</h3>
+                <h3 className="mb-3 text-sm font-medium text-gold-ink">{band.label}</h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                   {bandSlots.map((slot) => (
                     <button

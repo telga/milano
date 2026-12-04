@@ -4,28 +4,32 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.22em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default: 'bg-gold text-background hover:bg-gold-light',
-        outline: 'border border-gold bg-transparent text-gold hover:bg-gold/10',
-        ghost: 'text-foreground hover:text-gold',
-        slate: 'bg-foreground text-background hover:bg-foreground/90',
-      },
-      size: {
-        default: 'h-11 px-8 py-2',
-        sm: 'h-9 px-5',
-        lg: 'h-12 px-10 text-xs',
-      },
+/**
+ * Pill buttons (see `.btn` in globals.css). "default" is the solid house
+ * bronze (gold in dark mode), "outline" a hairline pill, "utility" the round
+ * header controls.
+ */
+const buttonVariants = cva('btn', {
+  variants: {
+    variant: {
+      default: 'btn-primary',
+      outline: 'btn-outline',
+      ghost: 'btn-ghost',
+      slate: 'btn-primary',
+      utility: 'btn-utility',
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
+    size: {
+      default: 'min-h-12 px-7',
+      sm: 'min-h-11 px-5 text-sm',
+      lg: 'min-h-14 px-8 text-base',
+      icon: 'h-11 w-11 p-0',
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+    size: 'default',
+  },
+})
 
 export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import {
-  ArrowRight,
+  ArrowUpRight,
   Droplet,
   Droplets,
   Flower2,
@@ -59,6 +59,8 @@ type ServiceIconGridProps = {
   categories?: ServiceCategory[]
   basePath?: string
   hideIcons?: boolean
+  /** Show only the first n categories (home page preview). */
+  limit?: number
 }
 
 function categoryHref(basePath: string, slug: string) {
@@ -66,12 +68,14 @@ function categoryHref(basePath: string, slug: string) {
   return `${basePath}#cat-${slug}`
 }
 
+/** The treatment index: a numbered ledger of categories, two columns on wide screens. */
 export function ServiceIconGrid({
   categories,
   basePath = '/services',
   hideIcons = false,
+  limit,
 }: ServiceIconGridProps) {
-  const items: GridItem[] = categories?.length
+  const all: GridItem[] = categories?.length
     ? categories.map((category) => ({
         title: category.name,
         description:
@@ -85,49 +89,45 @@ export function ServiceIconGrid({
         href: categoryHref(basePath, slugify(item.name)),
         icon: iconFor(item.name),
       }))
+  const items = typeof limit === 'number' ? all.slice(0, limit) : all
 
   return (
-    <div className="hairline-grid grid-cols-2 lg:grid-cols-4">
-      {items.map((item) => {
+    <ol className="grid border-t border-border md:grid-cols-2 md:gap-x-12">
+      {items.map((item, index) => {
         const hash = item.href.includes('#') ? item.href.split('#')[1] : null
 
         return (
-          <Link
-            key={item.title}
-            href={item.href}
-            className={cn(
-              'hairline-cell group flex cursor-pointer flex-col items-center px-4 py-6 text-center transition-colors hover:bg-surface sm:px-5 sm:py-8',
-              hideIcons && 'justify-center',
-            )}
-            onClick={() => {
-              if (!hash?.startsWith('cat-')) return
-              window.dispatchEvent(
-                new CustomEvent('milano:open-service', { detail: { hash } }),
-              )
-            }}
-          >
-            {!hideIcons && (
-              <item.icon className="h-5 w-5 text-gold sm:h-6 sm:w-6" aria-hidden />
-            )}
-            <p
-              className={cn(
-                'w-full text-center text-[10px] uppercase tracking-[0.18em] text-foreground sm:text-[11px] sm:tracking-[0.22em]',
-                !hideIcons && 'mt-3 sm:mt-4',
-              )}
+          <li key={item.title} data-reveal className="border-b border-border">
+            <Link
+              href={item.href}
+              className="group -mx-3 flex min-h-[4.5rem] items-center gap-4 rounded-lg px-3 py-5 transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[var(--elev-2)] sm:gap-5"
+              onClick={() => {
+                if (!hash?.startsWith('cat-')) return
+                window.dispatchEvent(new CustomEvent('milano:open-service', { detail: { hash } }))
+              }}
             >
-              {item.title}
-            </p>
-            {item.description && (
-              <p className="mt-2 w-full text-center text-[11px] leading-relaxed text-muted sm:mt-3 sm:text-xs">
-                {item.description}
-              </p>
-            )}
-            <span className="link-gold mt-4 justify-center sm:mt-5">
-              View Details <ArrowRight className="h-3 w-3" aria-hidden />
-            </span>
-          </Link>
+              <span className="num w-8 shrink-0 text-lg text-gold-ink">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {!hideIcons && <item.icon className="h-5 w-5 shrink-0 text-gold" aria-hidden />}
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-[1.375rem] font-medium uppercase leading-tight tracking-[0.04em] text-foreground transition-colors group-hover:text-gold-ink sm:text-2xl">
+                  {item.title}
+                </span>
+                {item.description && (
+                  <span className="mt-1 block text-[0.9375rem] leading-snug text-muted">
+                    {item.description}
+                  </span>
+                )}
+              </span>
+              <ArrowUpRight
+                className="h-5 w-5 shrink-0 text-muted transition-[color,translate] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-ink"
+                aria-hidden
+              />
+            </Link>
+          </li>
         )
       })}
-    </div>
+    </ol>
   )
 }

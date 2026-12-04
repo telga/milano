@@ -56,7 +56,7 @@ export function SocialLinks({ links, className }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={LABELS[link.platform] || 'Social profile'}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-background transition-colors hover:bg-gold-light"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border-strong text-current transition-colors hover:border-gold hover:text-gold-ink"
           >
             <SocialGlyph platform={link.platform} />
           </a>

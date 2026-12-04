@@ -6,6 +6,7 @@ import { SITE_IMAGE_SLOTS } from '@/collections/SiteImageSlots'
 import { isCloudinaryConfigured } from '@/lib/cloudinary/config'
 import { SERVICE_CATEGORIES } from '@/lib/data/services'
 import { runFixImageSlots } from '@/lib/fix-image-slots'
+import { ABOUT_TEXT, BLOG_SLUG } from '@/lib/siteCopy'
 
 type ManifestEntry = {
   slot?: string
@@ -20,29 +21,39 @@ type ManifestEntry = {
   cloudinaryUrl?: string
 }
 
-const BLOG_SLUG = 'distinctive-features-of-milano-nail-spa-in-flower-mound'
-
 const BLOG_BODY = `Milano Nail Spa in Flower Mound sets itself apart through several distinctive attributes:
 
 1. Expansive Space: Our establishment boasts a generous floor area spanning over 5,000 square feet, ensuring a spacious and comfortable environment.
 
-2. Pedicure Excellence: We offer 40 cutting-edge, high-end pedicure chairs distributed across four mid-sized rooms designed for tranquility and privacy.
+2. Pedicure Excellence: We offer 40 cutting-edge, high-end pedicure chairs distributed across four mid-sized rooms. These rooms are thoughtfully designed to provide a tranquil and unhurried atmosphere, allowing you and your companions to enjoy privacy and relaxation. Immerse yourself in soothing music, plush massage chairs, complimentary beverages, and natural aroma diffusers for a truly luxurious experience.
 
-3. Artistry in Manicures: Our salon features 26 manicure stations, each adorned with an array of artistic designs, including seasonal collections.
+3. Artistry in Manicures: Our salon features 26 manicure stations, each beautifully designed and showcasing artistic seasonal collections.
 
-4. Elegant Setting: Characterized by lofty ceilings and opulent European-inspired décor, our salon radiates sophistication.
+4. Elegant Setting: Characterized by lofty ceilings and opulent European-inspired décor, our salon radiates sophistication. Twenty-three high-definition large-screen TVs provide a curated selection of popular channels with subtitles.
 
-5. Skillful Technicians: Our highly trained technicians specialize in delivering top-tier foot massages and nail services.
+5. Skillful Technicians: Our highly trained technicians specialize in delivering exceptional foot massages and premium nail services.
 
-6. Client-Centric Philosophy: We prioritize your experience from the moment you step inside until your departure.
+6. Client-Centric Philosophy: At Milano Nail Spa, our unwavering commitment is to outstanding customer service. From the moment you arrive until the time you leave, we strive to ensure every visit ends with a smile.
 
-7. Extensive Nail Palette: Choose from over 2,000 polish and powder colors, featuring OPI and iGel.
+7. Extensive Nail Palette: Choose from over 2,000 nail polish and dipping powder colors, including trusted brands such as OPI and iGel.
 
-8. Regular Promotions: Monthly promotions and weekly discounts for medical professionals, students, educators, military personnel, seniors, and birthday celebrations.
+8. Regular Promotions: We consistently offer monthly promotions and seasonal discounts, providing exceptional value for every visit. We also extend weekly discounts to healthcare professionals, students, educators, military personnel, seniors, and birthday guests.
 
-9. Comprehensive Services: Beyond nail care, our services encompass eyelash enhancements and waxing.
+9. Comprehensive Services: Beyond nail care, we provide eyelash extensions and professional waxing services, from eyebrow shaping to full-body waxing.
 
-10. Accessible Luxury: Unparalleled quality at reasonable rates — while supporting charitable causes through Smile of Compassion Projects.`
+10. Accessible Luxury: You don’t need to spend a fortune to enjoy luxury. We proudly provide premium-quality services at affordable prices.
+
+Above all, a substantial portion of our proceeds is dedicated to charitable endeavors. LEO Company, the owner of Milano Nail Spa in Flower Mound, is affiliated with a group of friends who shared refuge in a Malaysian camp more than 35 years ago. Ten years ago, we established the non-profit organization Smile of Compassion Projects, dedicated to helping disadvantaged communities throughout Vietnam.
+
+Our charitable initiatives include building schools, bridges, and water wells; providing winter clothing for children; supplying medication for individuals affected by leprosy; donating specialized wheelchairs to children with cerebral palsy; supporting orphanages and senior care centers with food and essential supplies; sponsoring free cataract surgeries and eye care for children and seniors; organizing international medical missions for cleft palate and burn scar corrections; and providing disaster relief to rural communities in Vietnam as well as disaster-stricken regions in the United States and other countries.
+
+Currently, we are actively supporting an initiative that provides essential eye surgeries for approximately 400 impoverished seniors and children living in remote mountainous areas of Central Vietnam.
+
+Milano Nail Spa in Flower Mound is one of our group’s business ventures, with a significant portion of its profits dedicated to supporting these charitable programs. Together with a global network of friends and volunteers, we continue to raise funds and carry out meaningful humanitarian projects.
+
+We warmly welcome everyone—whether you are a local resident or a visitor, regardless of age, gender, or physical ability. At Milano Nail Spa, we care not only about helping you look your best but also about ensuring your comfort and well-being by maintaining the highest standards of cleanliness, hygiene, and customer care.
+
+When you choose Milano Nail Spa, you receive exceptional customer service and premium-quality treatments while also helping improve the lives of those who need it most.`
 
 function textToLexical(text: string) {
   return {
@@ -92,7 +103,7 @@ async function uploadMediaFromFile(
   sourceUrl: string,
 ) {
   try {
-    const absolute = join(process.cwd(), 'scripts', 'assets', filePath)
+    const absolute = join(process.cwd(), 'public', filePath)
     if (!existsSync(absolute)) return null
 
     const existing = await payload.find({
@@ -199,7 +210,12 @@ async function seedServiceCatalog(payload: Payload) {
       await payload.update({
         collection: 'service-categories',
         id: categoryId,
-        data: { name: category.name, sortOrder: category.sortOrder, published: true },
+        data: {
+          name: category.name,
+          description: category.description,
+          sortOrder: category.sortOrder,
+          published: true,
+        },
       })
     } else {
       const created = await payload.create({
@@ -207,6 +223,7 @@ async function seedServiceCatalog(payload: Payload) {
         data: {
           name: category.name,
           slug: category.slug,
+          description: category.description,
           sortOrder: category.sortOrder,
           published: true,
         },
@@ -297,6 +314,15 @@ export async function runSeed(payload: Payload) {
       email: 'milanonailflowermound@gmail.com',
       address: '5801 Long Prairie Road, Suite 680, Flower Mound, TX 75028',
       bookingUrl: 'https://abcapp.us/feedback/appointment?appid=tI8PdCO',
+      aboutText: ABOUT_TEXT,
+      hours: [
+        { label: 'Monday – Saturday', value: '9:00 AM – 7:00 PM' },
+        { label: 'Sunday', value: '10:00 AM – 5:00 PM' },
+      ],
+      socialLinks: [
+        { platform: 'facebook', url: 'https://www.facebook.com/milanonailspaflowermound/' },
+        { platform: 'instagram', url: 'https://www.instagram.com/milanonailspaflowermound' },
+      ],
     },
   })
 
@@ -398,10 +424,17 @@ export async function runSeed(payload: Payload) {
     for (const entry of manifest.filter((m) => m.collection === 'specialties')) {
       const imageId = mediaByUrl.get(entry.sourceUrl)
       if (!imageId) continue
+      const title = entry.title || 'Specialty Design'
+      const dup = await payload.find({
+        collection: 'specialties',
+        where: { title: { equals: title } },
+        limit: 1,
+      })
+      if (dup.docs[0]) continue
       await payload.create({
         collection: 'specialties',
         data: {
-          title: entry.title || 'Specialty Design',
+          title,
           subtitle: 'Best Nail Design For You',
           image: imageId,
           sortOrder: entry.sortOrder ?? 0,
@@ -413,7 +446,8 @@ export async function runSeed(payload: Payload) {
 
   const blogFeatured =
     hasMedia &&
-    (manifest.find((m) => m.slot === 'blog-hero') ||
+    (manifest.find((m) => m.collection === 'blog-posts') ||
+      manifest.find((m) => m.slot === 'blog-hero') ||
       manifest.find((m) => m.slot === 'home-hero') ||
       manifest[0])
   const featuredId = blogFeatured ? mediaByUrl.get(blogFeatured.sourceUrl) : undefined
@@ -428,10 +462,10 @@ export async function runSeed(payload: Payload) {
     title: 'Distinctive Features of Milano Nail Spa in Flower Mound',
     slug: BLOG_SLUG,
     excerpt:
-      'Milano Nail Spa in Flower Mound sets itself apart through expansive space, expert technicians, and a commitment to charitable giving.',
+      'Milano Nail Spa in Flower Mound sets itself apart through expansive space, skilled technicians, accessible luxury, and a commitment to charitable giving.',
     content: textToLexical(BLOG_BODY),
     status: 'published' as const,
-    publishedAt: new Date().toISOString(),
+    publishedAt: '2026-07-03T00:18:03.000Z',
     ...(featuredId ? { featuredImage: featuredId } : {}),
   }
 
@@ -474,7 +508,10 @@ We remain deeply committed to offering you a refined, relaxing, and truly luxuri
     await payload.create({ collection: 'popup-announcements', data: popupData })
   }
 
-  const fixResult = hasMedia ? await runFixImageSlots(payload) : { skipped: true }
+  // Manifest slots are authoritative; the sequential re-assigner would pick the oldest library media instead.
+  const manifestAssignsSlots = manifest.some((m) => m.slot)
+  const fixResult =
+    hasMedia && !manifestAssignsSlots ? await runFixImageSlots(payload) : { skipped: true }
 
   return {
     success: true,

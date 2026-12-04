@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { Button } from '@/components/ui/button'
 import { BUSINESS } from '@/lib/constants'
 
 type ContactFormProps = {
@@ -35,25 +36,25 @@ export function ContactForm({ email = BUSINESS.email, services = [] }: ContactFo
   }
 
   return (
-    <form onSubmit={handleSubmit} className="luxury-card p-5 sm:p-8">
-      <div className="space-y-4 sm:space-y-5">
+    <form onSubmit={handleSubmit} data-reveal className="luxury-card p-5 sm:p-8">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className="field-label" htmlFor="contact-name">
             Full Name
           </label>
-          <input id="contact-name" name="name" type="text" required className="field" />
+          <input id="contact-name" name="name" type="text" autoComplete="name" required className="field" />
         </div>
         <div>
           <label className="field-label" htmlFor="contact-email">
             Email Address
           </label>
-          <input id="contact-email" name="email" type="email" required className="field" />
+          <input id="contact-email" name="email" type="email" autoComplete="email" required className="field" />
         </div>
         <div>
           <label className="field-label" htmlFor="contact-phone">
             Phone Number
           </label>
-          <input id="contact-phone" name="phone" type="tel" className="field" />
+          <input id="contact-phone" name="phone" type="tel" autoComplete="tel" className="field" />
         </div>
         <div>
           <label className="field-label" htmlFor="contact-service">
@@ -68,7 +69,7 @@ export function ContactForm({ email = BUSINESS.email, services = [] }: ContactFo
             ))}
           </select>
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label className="field-label" htmlFor="contact-message">
             Message
           </label>
@@ -76,17 +77,14 @@ export function ContactForm({ email = BUSINESS.email, services = [] }: ContactFo
         </div>
       </div>
 
-      <button
-        type="submit"
-        className="mt-6 h-11 w-full bg-gold text-[11px] font-medium uppercase tracking-[0.24em] text-background transition-colors hover:bg-gold-light"
-      >
+      <Button type="submit" size="lg" className="mt-7 w-full">
         Send Message
-      </button>
+      </Button>
 
       {sent && (
-        <p className="mt-4 text-xs text-muted" role="status">
+        <p className="mt-4 text-sm text-muted" role="status">
           Your email draft is ready. If nothing opened, write to{' '}
-          <a href={`mailto:${email}`} className="text-gold hover:underline">
+          <a href={`mailto:${email}`} className="text-gold-ink underline">
             {email}
           </a>
           .

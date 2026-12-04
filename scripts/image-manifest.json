@@ -1,542 +1,656 @@
 [
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-logo.png",
-    "localPath": "scraped/7970457a5753.png",
-    "publicPath": "/scraped/7970457a5753.png",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/05/6286.jpg",
+    "localPath": "scraped/6286.jpg",
+    "publicPath": "/scraped/6286.jpg",
     "alt": "Milano Nail Spa Flower Mound",
     "sortOrder": 0,
-    "slot": "logo",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-0313720a72dea21cd799d265",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037660/milano-nail-spa/legacy-0313720a72dea21cd799d265.png"
+    "slot": "home-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-banner-01.jpg",
-    "localPath": "scraped/6b14fbcd515e.jpg",
-    "publicPath": "/scraped/6b14fbcd515e.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/05/110254.jpg",
+    "localPath": "scraped/110254.jpg",
+    "publicPath": "/scraped/110254.jpg",
+    "alt": "Promotions at Milano Nail Spa",
     "sortOrder": 1,
-    "slot": "home-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-c23b4cf86847f0e1024e2d0c",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037661/milano-nail-spa/legacy-c23b4cf86847f0e1024e2d0c.jpg"
+    "slot": "home-tile-promotions"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-banner-02.jpg",
-    "localPath": "scraped/542e103a25a3.jpg",
-    "publicPath": "/scraped/542e103a25a3.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "localPath": "scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "publicPath": "/scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "alt": "Special and popular services",
     "sortOrder": 2,
-    "slot": "home-tile-promotions",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-f6f67fada1446808305879d5",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037661/milano-nail-spa/legacy-f6f67fada1446808305879d5.jpg"
+    "slot": "home-tile-specialties"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-banner-03.jpg",
-    "localPath": "scraped/8fe7f6399f0c.jpg",
-    "publicPath": "/scraped/8fe7f6399f0c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3792.jpeg",
+    "localPath": "scraped/IMG_3792.jpeg",
+    "publicPath": "/scraped/IMG_3792.jpeg",
+    "alt": "Manicure at Milano Nail Spa",
     "sortOrder": 3,
-    "slot": "home-tile-specialties",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-afccdc176b82ed3575334bc7",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037662/milano-nail-spa/legacy-afccdc176b82ed3575334bc7.jpg"
+    "slot": "home-tile-services"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-banner-04.jpg",
-    "localPath": "scraped/457c25e62ed9.jpg",
-    "publicPath": "/scraped/457c25e62ed9.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "localPath": "scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "publicPath": "/scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "alt": "Nail design gallery",
     "sortOrder": 4,
-    "slot": "home-tile-services",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-3bd18bfae397340f3bb47267",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037662/milano-nail-spa/legacy-3bd18bfae397340f3bb47267.jpg"
+    "slot": "home-tile-gallery"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-banner-05.jpg",
-    "localPath": "scraped/f51790aac116.jpg",
-    "publicPath": "/scraped/f51790aac116.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3845-scaled.jpg",
+    "localPath": "scraped/IMG_3845-scaled.jpg",
+    "publicPath": "/scraped/IMG_3845-scaled.jpg",
+    "alt": "Inside Milano Nail Spa Flower Mound",
     "sortOrder": 5,
-    "slot": "home-tile-gallery",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-cb9cff30186d0e4753a5158d",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037663/milano-nail-spa/legacy-cb9cff30186d0e4753a5158d.jpg"
+    "slot": "about-grid-1"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-about-01.jpg",
-    "localPath": "scraped/206cb41d28be.jpg",
-    "publicPath": "/scraped/206cb41d28be.jpg",
-    "alt": "Image About",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "localPath": "scraped/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "publicPath": "/scraped/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "alt": "Nail care at Milano Nail Spa",
     "sortOrder": 6,
-    "slot": "about-grid-1",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-0ac506a040cdf0cab99601e9",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037664/milano-nail-spa/legacy-0ac506a040cdf0cab99601e9.jpg"
+    "slot": "about-grid-2"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-about-02.jpg",
-    "localPath": "scraped/738aa9904ca0.jpg",
-    "publicPath": "/scraped/738aa9904ca0.jpg",
-    "alt": "Image About",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3848-scaled.jpg",
+    "localPath": "scraped/IMG_3848-scaled.jpg",
+    "publicPath": "/scraped/IMG_3848-scaled.jpg",
+    "alt": "Milano Nail Spa salon",
     "sortOrder": 7,
-    "slot": "about-grid-2",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-6e11151f989f6a99063b3fcf",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037665/milano-nail-spa/legacy-6e11151f989f6a99063b3fcf.jpg"
+    "slot": "about-grid-3"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-about-03.jpg",
-    "localPath": "scraped/84877cff52eb.jpg",
-    "publicPath": "/scraped/84877cff52eb.jpg",
-    "alt": "Image About",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3851-scaled.jpg",
+    "localPath": "scraped/IMG_3851-scaled.jpg",
+    "publicPath": "/scraped/IMG_3851-scaled.jpg",
+    "alt": "Milano Nail Spa salon",
     "sortOrder": 8,
-    "slot": "about-grid-3",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-a26bd1375fad816a7007e215",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037665/milano-nail-spa/legacy-a26bd1375fad816a7007e215.jpg"
+    "slot": "about-grid-4"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-about-04.jpg",
-    "localPath": "scraped/7e229e9873da.jpg",
-    "publicPath": "/scraped/7e229e9873da.jpg",
-    "alt": "Image About",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "localPath": "scraped/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "publicPath": "/scraped/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "alt": "The salon at Milano Nail Spa",
     "sortOrder": 9,
-    "slot": "about-grid-4",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-d71d3422be04d6bb69e9a28f",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037665/milano-nail-spa/legacy-d71d3422be04d6bb69e9a28f.jpg"
+    "slot": "visit-us-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-promotion-flower-01.jpg",
-    "localPath": "scraped/ba898a0f6305.jpg",
-    "publicPath": "/scraped/ba898a0f6305.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/07/16809.jpg",
+    "localPath": "scraped/16809.jpg",
+    "publicPath": "/scraped/16809.jpg",
+    "alt": "Promotions at Milano Nail Spa",
     "sortOrder": 10,
-    "slot": "visit-us-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-5f08978411e999ce6456bd55",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037666/milano-nail-spa/legacy-5f08978411e999ce6456bd55.jpg"
+    "slot": "promotions-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-promotion-04.jpg",
-    "localPath": "scraped/0e2bfd092128.jpg",
-    "publicPath": "/scraped/0e2bfd092128.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/05/272.jpg",
+    "localPath": "scraped/272.jpg",
+    "publicPath": "/scraped/272.jpg",
+    "alt": "Nail specialties at Milano Nail Spa",
     "sortOrder": 11,
-    "slot": "promotions-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-29b15aa2912a30ec14d5648c",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037667/milano-nail-spa/legacy-29b15aa2912a30ec14d5648c.jpg"
+    "slot": "specialties-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-promotion-flower-02.jpg",
-    "localPath": "scraped/a1e3b7bd302b.jpg",
-    "publicPath": "/scraped/a1e3b7bd302b.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/08/12145.jpg",
+    "localPath": "scraped/12145.jpg",
+    "publicPath": "/scraped/12145.jpg",
+    "alt": "Nail services at Milano Nail Spa",
     "sortOrder": 12,
-    "slot": "specialties-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-6852d38f83414cfd7c53ef17",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037667/milano-nail-spa/legacy-6852d38f83414cfd7c53ef17.jpg"
+    "slot": "services-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-01.jpg",
-    "localPath": "scraped/5da73954a46d.jpg",
-    "publicPath": "/scraped/5da73954a46d.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/05/640.jpg",
+    "localPath": "scraped/640.jpg",
+    "publicPath": "/scraped/640.jpg",
+    "alt": "Milano Nail Spa gallery",
     "sortOrder": 13,
-    "slot": "services-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-75ba7f1a0840f28bc8d8e2d3",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037668/milano-nail-spa/legacy-75ba7f1a0840f28bc8d8e2d3.jpg"
+    "slot": "gallery-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-02.jpg",
-    "localPath": "scraped/bb6f831c697a.jpg",
-    "publicPath": "/scraped/bb6f831c697a.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/05/45.jpg",
+    "localPath": "scraped/45.jpg",
+    "publicPath": "/scraped/45.jpg",
+    "alt": "Milano Nail Spa blog",
     "sortOrder": 14,
-    "slot": "gallery-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-760699244877af6ff0c42dec",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037669/milano-nail-spa/legacy-760699244877af6ff0c42dec.jpg"
+    "slot": "blog-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-03.jpg",
-    "localPath": "scraped/11a223da0abc.jpg",
-    "publicPath": "/scraped/11a223da0abc.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_5672-scaled.jpg",
+    "localPath": "scraped/IMG_5672-scaled.jpg",
+    "publicPath": "/scraped/IMG_5672-scaled.jpg",
+    "alt": "Visit Milano Nail Spa Flower Mound",
     "sortOrder": 15,
-    "slot": "blog-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-f3a62b076e44dd76cdda1b4e",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037669/milano-nail-spa/legacy-f3a62b076e44dd76cdda1b4e.jpg"
+    "slot": "contact-hero"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-04.jpg",
-    "localPath": "scraped/98f09a2bc18c.jpg",
-    "publicPath": "/scraped/98f09a2bc18c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/06/Logo-Milano-Nail-Spa-Flower.png",
+    "localPath": "scraped/Logo-Milano-Nail-Spa-Flower.png",
+    "publicPath": "/scraped/Logo-Milano-Nail-Spa-Flower.png",
+    "alt": "Milano Nail Spa Flower Mound logo",
     "sortOrder": 16,
-    "slot": "contact-hero",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-a4327792653123e575736bf7",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037670/milano-nail-spa/legacy-a4327792653123e575736bf7.jpg"
+    "slot": "logo"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-05.jpg",
-    "localPath": "scraped/b4ccdb4a8328.jpg",
-    "publicPath": "/scraped/b4ccdb4a8328.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/07/milano-nail-spa-flower-mound-charity-thumbnail.jpg",
+    "localPath": "scraped/milano-nail-spa-flower-mound-charity-thumbnail.jpg",
+    "publicPath": "/scraped/milano-nail-spa-flower-mound-charity-thumbnail.jpg",
+    "alt": "Smile of Compassion Projects charity work",
+    "sortOrder": 0,
+    "collection": "blog-posts"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "localPath": "scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "publicPath": "/scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "alt": "Special and Popular Services",
+    "sortOrder": 0,
+    "collection": "specialties",
+    "title": "Special and Popular Services"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3792.jpeg",
+    "localPath": "scraped/IMG_3792.jpeg",
+    "publicPath": "/scraped/IMG_3792.jpeg",
+    "alt": "Manicure",
+    "sortOrder": 1,
+    "collection": "specialties",
+    "title": "Manicure"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/07/photo_2026-07-03_14-34-20.jpg",
+    "localPath": "scraped/photo_2026-07-03_14-34-20.jpg",
+    "publicPath": "/scraped/photo_2026-07-03_14-34-20.jpg",
+    "alt": "Pedicure",
+    "sortOrder": 2,
+    "collection": "specialties",
+    "title": "Pedicure"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "localPath": "scraped/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "publicPath": "/scraped/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "alt": "Nail Services",
+    "sortOrder": 3,
+    "collection": "specialties",
+    "title": "Nail Services"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/07/23662.jpg",
+    "localPath": "scraped/23662.jpg",
+    "publicPath": "/scraped/23662.jpg",
+    "alt": "Waxing & Brow",
+    "sortOrder": 4,
+    "collection": "specialties",
+    "title": "Waxing & Brow"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "localPath": "scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "publicPath": "/scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "alt": "Additional Services",
+    "sortOrder": 5,
+    "collection": "specialties",
+    "title": "Additional Services"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3784.jpeg",
+    "localPath": "scraped/IMG_3784.jpeg",
+    "publicPath": "/scraped/IMG_3784.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 0,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/EBF3180F-0602-4677-9376-F0D0C4F2C124.jpeg",
+    "localPath": "scraped/EBF3180F-0602-4677-9376-F0D0C4F2C124.jpeg",
+    "publicPath": "/scraped/EBF3180F-0602-4677-9376-F0D0C4F2C124.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 1,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "localPath": "scraped/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "publicPath": "/scraped/86AF1130-70E7-475E-84EB-205CEADB400D.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 2,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D2B04DAE-3711-43C7-AE94-DD3FA60C47EF.jpeg",
+    "localPath": "scraped/D2B04DAE-3711-43C7-AE94-DD3FA60C47EF.jpeg",
+    "publicPath": "/scraped/D2B04DAE-3711-43C7-AE94-DD3FA60C47EF.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 3,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/4A051F88-D923-4E81-8C56-16A544A349FB.jpeg",
+    "localPath": "scraped/4A051F88-D923-4E81-8C56-16A544A349FB.jpeg",
+    "publicPath": "/scraped/4A051F88-D923-4E81-8C56-16A544A349FB.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 4,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/97067475-5504-4FAF-855B-8B992247166D.jpeg",
+    "localPath": "scraped/97067475-5504-4FAF-855B-8B992247166D.jpeg",
+    "publicPath": "/scraped/97067475-5504-4FAF-855B-8B992247166D.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 5,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/DE4AE5DF-9824-4C4B-A4F3-512B792F6CE8.jpeg",
+    "localPath": "scraped/DE4AE5DF-9824-4C4B-A4F3-512B792F6CE8.jpeg",
+    "publicPath": "/scraped/DE4AE5DF-9824-4C4B-A4F3-512B792F6CE8.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 6,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/3F124080-1F1D-4DEC-855F-14A34E690EF6.jpeg",
+    "localPath": "scraped/3F124080-1F1D-4DEC-855F-14A34E690EF6.jpeg",
+    "publicPath": "/scraped/3F124080-1F1D-4DEC-855F-14A34E690EF6.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 7,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/B8DF8820-03BE-4D7B-9041-649E5532234B.jpeg",
+    "localPath": "scraped/B8DF8820-03BE-4D7B-9041-649E5532234B.jpeg",
+    "publicPath": "/scraped/B8DF8820-03BE-4D7B-9041-649E5532234B.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 8,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3792.jpeg",
+    "localPath": "scraped/IMG_3792.jpeg",
+    "publicPath": "/scraped/IMG_3792.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 9,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_8580.jpg",
+    "localPath": "scraped/IMG_8580.jpg",
+    "publicPath": "/scraped/IMG_8580.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 10,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/A4549849-8808-4DC6-856F-AF2279A0C4C2.jpeg",
+    "localPath": "scraped/A4549849-8808-4DC6-856F-AF2279A0C4C2.jpeg",
+    "publicPath": "/scraped/A4549849-8808-4DC6-856F-AF2279A0C4C2.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 11,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/6D3E575A-E20D-4AAE-A4C2-174F71E7CAA0.jpeg",
+    "localPath": "scraped/6D3E575A-E20D-4AAE-A4C2-174F71E7CAA0.jpeg",
+    "publicPath": "/scraped/6D3E575A-E20D-4AAE-A4C2-174F71E7CAA0.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 12,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D3BD77B1-A397-46EE-8A99-4B46CEDC811E.jpeg",
+    "localPath": "scraped/D3BD77B1-A397-46EE-8A99-4B46CEDC811E.jpeg",
+    "publicPath": "/scraped/D3BD77B1-A397-46EE-8A99-4B46CEDC811E.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 13,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/1A87B452-6976-4187-8B8D-4FD4D39942E7.jpeg",
+    "localPath": "scraped/1A87B452-6976-4187-8B8D-4FD4D39942E7.jpeg",
+    "publicPath": "/scraped/1A87B452-6976-4187-8B8D-4FD4D39942E7.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 14,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D4984761-EA03-4CAB-A0E6-F381D81DB682.jpeg",
+    "localPath": "scraped/D4984761-EA03-4CAB-A0E6-F381D81DB682.jpeg",
+    "publicPath": "/scraped/D4984761-EA03-4CAB-A0E6-F381D81DB682.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 15,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/7EBDAFF3-F1C2-4746-8772-C68269E5E48C.jpeg",
+    "localPath": "scraped/7EBDAFF3-F1C2-4746-8772-C68269E5E48C.jpeg",
+    "publicPath": "/scraped/7EBDAFF3-F1C2-4746-8772-C68269E5E48C.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 16,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3780.jpeg",
+    "localPath": "scraped/IMG_3780.jpeg",
+    "publicPath": "/scraped/IMG_3780.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 17,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-59297090efc156d4d95207ae",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037670/milano-nail-spa/legacy-59297090efc156d4d95207ae.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-06.jpg",
-    "localPath": "scraped/33f75f3beafb.jpg",
-    "publicPath": "/scraped/33f75f3beafb.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "localPath": "scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "publicPath": "/scraped/F7A5CA1F-E5E7-4D1F-8A78-A87D854399E7.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 18,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-78978a06400b530e65630cfb",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037671/milano-nail-spa/legacy-78978a06400b530e65630cfb.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-07.jpg",
-    "localPath": "scraped/f1c30d130165.jpg",
-    "publicPath": "/scraped/f1c30d130165.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/453776B6-3963-4A5C-91DC-378C6BCD15C5.jpeg",
+    "localPath": "scraped/453776B6-3963-4A5C-91DC-378C6BCD15C5.jpeg",
+    "publicPath": "/scraped/453776B6-3963-4A5C-91DC-378C6BCD15C5.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 19,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-65cddf08bb38ef4ad5c99cb9",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037672/milano-nail-spa/legacy-65cddf08bb38ef4ad5c99cb9.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-08.jpg",
-    "localPath": "scraped/c48519151004.jpg",
-    "publicPath": "/scraped/c48519151004.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3844-1-scaled.jpg",
+    "localPath": "scraped/IMG_3844-1-scaled.jpg",
+    "publicPath": "/scraped/IMG_3844-1-scaled.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 20,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-a7f3c316177ddc88ec3f4f47",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037673/milano-nail-spa/legacy-a7f3c316177ddc88ec3f4f47.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-09.jpg",
-    "localPath": "scraped/a416723a3a56.jpg",
-    "publicPath": "/scraped/a416723a3a56.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/0E641F50-209C-4C37-9D51-10B7547944A9.jpeg",
+    "localPath": "scraped/0E641F50-209C-4C37-9D51-10B7547944A9.jpeg",
+    "publicPath": "/scraped/0E641F50-209C-4C37-9D51-10B7547944A9.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 21,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-c8bf94e2696cb82aeec66084",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037674/milano-nail-spa/legacy-c8bf94e2696cb82aeec66084.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-10.jpg",
-    "localPath": "scraped/8c52d3c1bb98.jpg",
-    "publicPath": "/scraped/8c52d3c1bb98.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/F680835F-5229-4F43-9EE5-B6946FF2E6C9.jpeg",
+    "localPath": "scraped/F680835F-5229-4F43-9EE5-B6946FF2E6C9.jpeg",
+    "publicPath": "/scraped/F680835F-5229-4F43-9EE5-B6946FF2E6C9.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 22,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-49e7cc2ff0f7cd4de8fa837a",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037674/milano-nail-spa/legacy-49e7cc2ff0f7cd4de8fa837a.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-11.jpg",
-    "localPath": "scraped/08135c121d8d.jpg",
-    "publicPath": "/scraped/08135c121d8d.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/CAC93138-0797-468D-9079-A904A8841F90.jpeg",
+    "localPath": "scraped/CAC93138-0797-468D-9079-A904A8841F90.jpeg",
+    "publicPath": "/scraped/CAC93138-0797-468D-9079-A904A8841F90.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 23,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-04c7a88dbf67ddb62f1a4722",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037675/milano-nail-spa/legacy-04c7a88dbf67ddb62f1a4722.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-specialties-12.jpg",
-    "localPath": "scraped/3f575ae2c8f8.jpg",
-    "publicPath": "/scraped/3f575ae2c8f8.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_5672-scaled.jpg",
+    "localPath": "scraped/IMG_5672-scaled.jpg",
+    "publicPath": "/scraped/IMG_5672-scaled.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 24,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-8bd99638a0515a969b6fac91",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037676/milano-nail-spa/legacy-8bd99638a0515a969b6fac91.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-01.jpg",
-    "localPath": "scraped/5179da83e0bb.jpg",
-    "publicPath": "/scraped/5179da83e0bb.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/BD7F0B29-1689-428C-BAB2-B50FE65C5400.jpeg",
+    "localPath": "scraped/BD7F0B29-1689-428C-BAB2-B50FE65C5400.jpeg",
+    "publicPath": "/scraped/BD7F0B29-1689-428C-BAB2-B50FE65C5400.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 25,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-76f8809cf22eab8e364e4541",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037676/milano-nail-spa/legacy-76f8809cf22eab8e364e4541.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-02.jpg",
-    "localPath": "scraped/313a6cb9e06c.jpg",
-    "publicPath": "/scraped/313a6cb9e06c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/883CEAB7-EF09-4E0B-8AB6-6E411B06DB5D.jpeg",
+    "localPath": "scraped/883CEAB7-EF09-4E0B-8AB6-6E411B06DB5D.jpeg",
+    "publicPath": "/scraped/883CEAB7-EF09-4E0B-8AB6-6E411B06DB5D.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 26,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-2200c8bde6938674d1ae783e",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037677/milano-nail-spa/legacy-2200c8bde6938674d1ae783e.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-04.jpg",
-    "localPath": "scraped/1e5afcaadfd0.jpg",
-    "publicPath": "/scraped/1e5afcaadfd0.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/BA6B68FC-7F14-4569-8D56-1E0F34FDB565.jpeg",
+    "localPath": "scraped/BA6B68FC-7F14-4569-8D56-1E0F34FDB565.jpeg",
+    "publicPath": "/scraped/BA6B68FC-7F14-4569-8D56-1E0F34FDB565.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 27,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-ee7ee98ce90aab86db23a6b1",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037677/milano-nail-spa/legacy-ee7ee98ce90aab86db23a6b1.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-08.jpg",
-    "localPath": "scraped/34ad4b577166.jpg",
-    "publicPath": "/scraped/34ad4b577166.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3087.jpeg",
+    "localPath": "scraped/IMG_3087.jpeg",
+    "publicPath": "/scraped/IMG_3087.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 28,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-5f36a6122ba5e6d205056fe5",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037678/milano-nail-spa/legacy-5f36a6122ba5e6d205056fe5.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-03.jpg",
-    "localPath": "scraped/19490126bf64.jpg",
-    "publicPath": "/scraped/19490126bf64.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/A385C49A-25B8-44B9-AD60-8E4659617DB2.jpeg",
+    "localPath": "scraped/A385C49A-25B8-44B9-AD60-8E4659617DB2.jpeg",
+    "publicPath": "/scraped/A385C49A-25B8-44B9-AD60-8E4659617DB2.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 29,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-6fad183bdf0566d0df171be8",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037678/milano-nail-spa/legacy-6fad183bdf0566d0df171be8.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-07.jpg",
-    "localPath": "scraped/a8a287b44b26.jpg",
-    "publicPath": "/scraped/a8a287b44b26.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/43C242BC-D361-4DAD-B7CE-FD1DAFDA207B.jpeg",
+    "localPath": "scraped/43C242BC-D361-4DAD-B7CE-FD1DAFDA207B.jpeg",
+    "publicPath": "/scraped/43C242BC-D361-4DAD-B7CE-FD1DAFDA207B.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 30,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-0913d8e120a32679fe8814a4",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037679/milano-nail-spa/legacy-0913d8e120a32679fe8814a4.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-06.jpg",
-    "localPath": "scraped/b55ff38ac92e.jpg",
-    "publicPath": "/scraped/b55ff38ac92e.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "localPath": "scraped/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "publicPath": "/scraped/69E9ED29-BBD1-4096-B27B-AAB8DE19E332.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 31,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-173983207c7b5fa599042e60",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037679/milano-nail-spa/legacy-173983207c7b5fa599042e60.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-24.jpg",
-    "localPath": "scraped/c7a0a5aad2fa.jpg",
-    "publicPath": "/scraped/c7a0a5aad2fa.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_8575.jpg",
+    "localPath": "scraped/IMG_8575.jpg",
+    "publicPath": "/scraped/IMG_8575.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 32,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-a5b058cb2232fe0019183376",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037680/milano-nail-spa/legacy-a5b058cb2232fe0019183376.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-18.jpg",
-    "localPath": "scraped/e069a91e18ce.jpg",
-    "publicPath": "/scraped/e069a91e18ce.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/0AF5006B-502E-46AD-997A-13322AEEEA24.jpeg",
+    "localPath": "scraped/0AF5006B-502E-46AD-997A-13322AEEEA24.jpeg",
+    "publicPath": "/scraped/0AF5006B-502E-46AD-997A-13322AEEEA24.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 33,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-b91348a2f331ac410d14f79e",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037680/milano-nail-spa/legacy-b91348a2f331ac410d14f79e.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-19.jpg",
-    "localPath": "scraped/4a022c8c027c.jpg",
-    "publicPath": "/scraped/4a022c8c027c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/6F419F3C-2FB3-440E-B775-54BE42F14B6B.jpeg",
+    "localPath": "scraped/6F419F3C-2FB3-440E-B775-54BE42F14B6B.jpeg",
+    "publicPath": "/scraped/6F419F3C-2FB3-440E-B775-54BE42F14B6B.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 34,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-841e8ef60ca05a662d0c58d7",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037681/milano-nail-spa/legacy-841e8ef60ca05a662d0c58d7.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-20.jpg",
-    "localPath": "scraped/6678e6ce164b.jpg",
-    "publicPath": "/scraped/6678e6ce164b.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/459585AB-9605-4EC9-B889-D5889E2FE7B0.jpeg",
+    "localPath": "scraped/459585AB-9605-4EC9-B889-D5889E2FE7B0.jpeg",
+    "publicPath": "/scraped/459585AB-9605-4EC9-B889-D5889E2FE7B0.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 35,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-bce4d7eb50666623a21877a6",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037682/milano-nail-spa/legacy-bce4d7eb50666623a21877a6.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-23.jpg",
-    "localPath": "scraped/69316e918a7d.jpg",
-    "publicPath": "/scraped/69316e918a7d.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/EAB58931-EBD3-44EA-A24E-65E75FB81EBC.jpeg",
+    "localPath": "scraped/EAB58931-EBD3-44EA-A24E-65E75FB81EBC.jpeg",
+    "publicPath": "/scraped/EAB58931-EBD3-44EA-A24E-65E75FB81EBC.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 36,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-034a8c67713ecc80a7970d0b",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037682/milano-nail-spa/legacy-034a8c67713ecc80a7970d0b.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-22.jpg",
-    "localPath": "scraped/a4f080754960.jpg",
-    "publicPath": "/scraped/a4f080754960.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/2354C9DE-9A4A-40D1-833F-8A054C4E5A4C.jpeg",
+    "localPath": "scraped/2354C9DE-9A4A-40D1-833F-8A054C4E5A4C.jpeg",
+    "publicPath": "/scraped/2354C9DE-9A4A-40D1-833F-8A054C4E5A4C.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 37,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-21a036c72a8eddd278f19779",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037683/milano-nail-spa/legacy-21a036c72a8eddd278f19779.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-12.jpg",
-    "localPath": "scraped/0d42bc3da43b.jpg",
-    "publicPath": "/scraped/0d42bc3da43b.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3769.jpeg",
+    "localPath": "scraped/IMG_3769.jpeg",
+    "publicPath": "/scraped/IMG_3769.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 38,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-22e5fdc25c4e2a7fc1f500df",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037683/milano-nail-spa/legacy-22e5fdc25c4e2a7fc1f500df.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-service-13.jpg",
-    "localPath": "scraped/b27761b91795.jpg",
-    "publicPath": "/scraped/b27761b91795.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D0CD18B4-833C-4627-90B5-75C67E56BB35.jpeg",
+    "localPath": "scraped/D0CD18B4-833C-4627-90B5-75C67E56BB35.jpeg",
+    "publicPath": "/scraped/D0CD18B4-833C-4627-90B5-75C67E56BB35.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 39,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-41eb874c480850d6b0785331",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037684/milano-nail-spa/legacy-41eb874c480850d6b0785331.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-01.jpg",
-    "localPath": "scraped/229493f61526.jpg",
-    "publicPath": "/scraped/229493f61526.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "localPath": "scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "publicPath": "/scraped/13E3AA15-14F7-492B-83FF-87F1806981E7.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 40,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-aebeab1fa5ad7672dd3e7486",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037684/milano-nail-spa/legacy-aebeab1fa5ad7672dd3e7486.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-02.jpg",
-    "localPath": "scraped/200cd53a8fe7.jpg",
-    "publicPath": "/scraped/200cd53a8fe7.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/F22D1795-7B08-412A-A28C-C37AE13C87E4.jpeg",
+    "localPath": "scraped/F22D1795-7B08-412A-A28C-C37AE13C87E4.jpeg",
+    "publicPath": "/scraped/F22D1795-7B08-412A-A28C-C37AE13C87E4.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 41,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-2bc089f8a957cce513981903",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037685/milano-nail-spa/legacy-2bc089f8a957cce513981903.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-03.jpg",
-    "localPath": "scraped/6d1a9bcb697c.jpg",
-    "publicPath": "/scraped/6d1a9bcb697c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/44584E5C-84AA-4DF2-8CDD-CE6149D670E8.jpeg",
+    "localPath": "scraped/44584E5C-84AA-4DF2-8CDD-CE6149D670E8.jpeg",
+    "publicPath": "/scraped/44584E5C-84AA-4DF2-8CDD-CE6149D670E8.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 42,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-9e2bd7ba3a1545a35b92ba6c",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037685/milano-nail-spa/legacy-9e2bd7ba3a1545a35b92ba6c.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-04.jpg",
-    "localPath": "scraped/ac62ffd3f681.jpg",
-    "publicPath": "/scraped/ac62ffd3f681.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/92BD4EDC-3264-4298-A6B7-48208A94B378.jpeg",
+    "localPath": "scraped/92BD4EDC-3264-4298-A6B7-48208A94B378.jpeg",
+    "publicPath": "/scraped/92BD4EDC-3264-4298-A6B7-48208A94B378.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 43,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-91bcefff4c54152e7a603def",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037686/milano-nail-spa/legacy-91bcefff4c54152e7a603def.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-05.jpg",
-    "localPath": "scraped/767d5211e33e.jpg",
-    "publicPath": "/scraped/767d5211e33e.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/5099CF64-E511-494B-8C6D-A465F5B213DD.jpeg",
+    "localPath": "scraped/5099CF64-E511-494B-8C6D-A465F5B213DD.jpeg",
+    "publicPath": "/scraped/5099CF64-E511-494B-8C6D-A465F5B213DD.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 44,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-d32ca3fe25e20af1a7bff31a",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037687/milano-nail-spa/legacy-d32ca3fe25e20af1a7bff31a.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-06.jpg",
-    "localPath": "scraped/0c7f20971642.jpg",
-    "publicPath": "/scraped/0c7f20971642.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_8579.jpg",
+    "localPath": "scraped/IMG_8579.jpg",
+    "publicPath": "/scraped/IMG_8579.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 45,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-1b08b747d28969059084d77f",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037687/milano-nail-spa/legacy-1b08b747d28969059084d77f.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-07.jpg",
-    "localPath": "scraped/4a1f4b8d189c.jpg",
-    "publicPath": "/scraped/4a1f4b8d189c.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3851-scaled.jpg",
+    "localPath": "scraped/IMG_3851-scaled.jpg",
+    "publicPath": "/scraped/IMG_3851-scaled.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 46,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-44217fc6ccbf55bcbe25c1e7",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037688/milano-nail-spa/legacy-44217fc6ccbf55bcbe25c1e7.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-08.jpg",
-    "localPath": "scraped/cc0d485dd802.jpg",
-    "publicPath": "/scraped/cc0d485dd802.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "localPath": "scraped/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "publicPath": "/scraped/C08EEB5E-7C04-4308-BE95-542A99A0711B.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 47,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-45b2888b359aaa17d3daf446",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037688/milano-nail-spa/legacy-45b2888b359aaa17d3daf446.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-09.jpg",
-    "localPath": "scraped/9207e3d49a52.jpg",
-    "publicPath": "/scraped/9207e3d49a52.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3848-scaled.jpg",
+    "localPath": "scraped/IMG_3848-scaled.jpg",
+    "publicPath": "/scraped/IMG_3848-scaled.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 48,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-e0854a412f665d1c0ca1cba7",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037689/milano-nail-spa/legacy-e0854a412f665d1c0ca1cba7.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-10.jpg",
-    "localPath": "scraped/39f471ddf4f5.jpg",
-    "publicPath": "/scraped/39f471ddf4f5.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D0C5DA28-0770-44C4-932F-3C10C1F27A6B.jpeg",
+    "localPath": "scraped/D0C5DA28-0770-44C4-932F-3C10C1F27A6B.jpeg",
+    "publicPath": "/scraped/D0C5DA28-0770-44C4-932F-3C10C1F27A6B.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 49,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-887bd7568912bf0b0a0990fe",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037690/milano-nail-spa/legacy-887bd7568912bf0b0a0990fe.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-11.jpg",
-    "localPath": "scraped/e8a5032822fa.jpg",
-    "publicPath": "/scraped/e8a5032822fa.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/A7D7C3CE-B464-4B4E-B312-BA5CE5045F9F.jpeg",
+    "localPath": "scraped/A7D7C3CE-B464-4B4E-B312-BA5CE5045F9F.jpeg",
+    "publicPath": "/scraped/A7D7C3CE-B464-4B4E-B312-BA5CE5045F9F.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 50,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-69e55ac496c2c2f6dd6f6c00",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037691/milano-nail-spa/legacy-69e55ac496c2c2f6dd6f6c00.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-gallery-12.jpg",
-    "localPath": "scraped/52dfa595388b.jpg",
-    "publicPath": "/scraped/52dfa595388b.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3824.jpeg",
+    "localPath": "scraped/IMG_3824.jpeg",
+    "publicPath": "/scraped/IMG_3824.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 51,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-61b5bf08b387bfa83c815d6a",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037692/milano-nail-spa/legacy-61b5bf08b387bfa83c815d6a.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-charity-thumbnail.jpg",
-    "localPath": "scraped/7702fb159785.jpg",
-    "publicPath": "/scraped/7702fb159785.jpg",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_3779.jpeg",
+    "localPath": "scraped/IMG_3779.jpeg",
+    "publicPath": "/scraped/IMG_3779.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 52,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-7b3636473bc1cfca2d272d88",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037692/milano-nail-spa/legacy-7b3636473bc1cfca2d272d88.jpg"
+    "collection": "gallery-items"
   },
   {
-    "sourceUrl": "https://milanonailspaflowermound.com/template07/images/milanonailflowermound/milano-nail-spa-flower-mound-logo-foot.png",
-    "localPath": "scraped/b0a3c14b44b9.png",
-    "publicPath": "/scraped/b0a3c14b44b9.png",
-    "alt": "Milano Nail Spa Flower Mound",
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/5B874B6B-D3BB-4651-8110-022DC63D2538.jpeg",
+    "localPath": "scraped/5B874B6B-D3BB-4651-8110-022DC63D2538.jpeg",
+    "publicPath": "/scraped/5B874B6B-D3BB-4651-8110-022DC63D2538.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
     "sortOrder": 53,
-    "collection": "gallery-items",
-    "cloudinaryPublicId": "milano-nail-spa/legacy-10b63d1f29920030c5f248d4",
-    "cloudinaryUrl": "https://res.cloudinary.com/gm8cc9qz/image/upload/v1787037693/milano-nail-spa/legacy-10b63d1f29920030c5f248d4.png"
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_0439-scaled.jpeg",
+    "localPath": "scraped/IMG_0439-scaled.jpeg",
+    "publicPath": "/scraped/IMG_0439-scaled.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 54,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/D451519F-A177-4B54-9770-5224FD70C990.jpeg",
+    "localPath": "scraped/D451519F-A177-4B54-9770-5224FD70C990.jpeg",
+    "publicPath": "/scraped/D451519F-A177-4B54-9770-5224FD70C990.jpeg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 55,
+    "collection": "gallery-items"
+  },
+  {
+    "sourceUrl": "https://milanonailspaflowermound.com/wp-content/uploads/2026/09/IMG_6658-scaled.jpg",
+    "localPath": "scraped/IMG_6658-scaled.jpg",
+    "publicPath": "/scraped/IMG_6658-scaled.jpg",
+    "alt": "Milano Nail Spa Flower Mound nail design",
+    "sortOrder": 56,
+    "collection": "gallery-items"
   }
 ]

@@ -30,8 +30,8 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
             {selected.map((service) => (
               <li key={service.id} className="border-b border-border pb-3 last:border-0">
                 <p className="text-sm font-medium text-foreground">{service.name}</p>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-muted">{service.category}</p>
-                <div className="mt-1 flex justify-between text-xs text-muted">
+                <p className="text-sm text-muted">{service.category}</p>
+                <div className="mt-1 flex justify-between text-sm text-muted">
                   {service.durationMinutes ? <span>{service.durationMinutes} min</span> : <span />}
                   {service.price != null ? (
                     <span className="text-gold">${service.price}+</span>
@@ -45,21 +45,21 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
         )}
 
         {state.guestCount > 1 ? (
-          <p className="text-xs text-muted">
+          <p className="text-sm text-muted">
             Clients: <span className="text-foreground">{state.guestCount}</span>
           </p>
         ) : null}
 
         {state.staffName ? (
-          <p className="text-xs text-muted">
+          <p className="text-sm text-muted">
             Staff: <span className="text-foreground">{state.staffName}</span>
           </p>
         ) : state.staffMode === 'any' && selected.length ? (
-          <p className="text-xs text-muted">Staff: Any available</p>
+          <p className="text-sm text-muted">Staff: Any available</p>
         ) : null}
 
         {state.date && state.time ? (
-          <p className="text-xs text-muted">
+          <p className="text-sm text-muted">
             When:{' '}
             <span className="text-foreground">
               {state.date} · {state.time}
@@ -71,7 +71,7 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
       {(total != null || duration != null) && (
         <div className="mt-4 border-t border-border pt-4">
           {duration != null && (
-            <p className="text-xs text-muted">
+            <p className="text-sm text-muted">
               Est. duration: <span className="text-foreground">{duration} min</span>
             </p>
           )}
