@@ -94,9 +94,10 @@ export function ServiceIconGrid({
         return (
           <Link
             key={item.title}
+            data-reveal
             href={item.href}
             className={cn(
-              'hairline-cell group flex cursor-pointer flex-col items-center px-4 py-6 text-center transition-colors hover:bg-surface sm:px-5 sm:py-8',
+              'hairline-cell press group flex cursor-pointer flex-col items-center px-4 py-6 text-center sm:px-5 sm:py-8',
               hideIcons && 'justify-center',
             )}
             onClick={() => {

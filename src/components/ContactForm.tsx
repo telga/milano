@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import { Corners } from '@/components/Corners'
+import { Button } from '@/components/ui/button'
 import { BUSINESS } from '@/lib/constants'
 
 type ContactFormProps = {
@@ -35,8 +37,9 @@ export function ContactForm({ email = BUSINESS.email, services = [] }: ContactFo
   }
 
   return (
-    <form onSubmit={handleSubmit} className="luxury-card p-5 sm:p-8">
-      <div className="space-y-4 sm:space-y-5">
+    <form onSubmit={handleSubmit} data-reveal className="luxury-card hallmark p-6 sm:p-10">
+      <Corners className="[--corner-inset:3px] [--corner-size:1.75rem] sm:[--corner-size:2.25rem]" />
+      <div className="relative space-y-4 sm:space-y-5">
         <div>
           <label className="field-label" htmlFor="contact-name">
             Full Name
@@ -76,15 +79,12 @@ export function ContactForm({ email = BUSINESS.email, services = [] }: ContactFo
         </div>
       </div>
 
-      <button
-        type="submit"
-        className="mt-6 h-11 w-full bg-gold text-[11px] font-medium uppercase tracking-[0.24em] text-background transition-colors hover:bg-gold-light"
-      >
+      <Button type="submit" className="relative mt-7 w-full">
         Send Message
-      </button>
+      </Button>
 
       {sent && (
-        <p className="mt-4 text-xs text-muted" role="status">
+        <p className="relative mt-4 text-xs text-muted" role="status">
           Your email draft is ready. If nothing opened, write to{' '}
           <a href={`mailto:${email}`} className="text-gold hover:underline">
             {email}

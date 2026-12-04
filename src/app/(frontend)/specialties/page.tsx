@@ -1,5 +1,6 @@
 import { BookButton } from '@/components/BookButton'
 import { ContentCardGrid } from '@/components/ContentCards'
+import { Relief } from '@/components/Relief'
 import { PageHero } from '@/components/SiteImage'
 import { resolveBookingHref } from '@/lib/booking'
 import { getSiteSettings, getSlotsMapSafe, getSpecialties } from '@/lib/data'
@@ -28,7 +29,8 @@ export default async function SpecialtiesPage() {
         subtitle="Best Nail Design For You"
         slot={slots['specialties-hero']}
       />
-      <section className="section-pad">
+      <section className="sheet relief-host section-pad">
+        <Relief variant="panel" className="-right-96 -top-40 w-[46rem] lg:-right-72 lg:w-[56rem]" />
         <div className="container-luxury">
           <ContentCardGrid items={specialties} basePath="/specialties" />
           {!specialties.length && (

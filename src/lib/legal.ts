@@ -1,0 +1,93 @@
+/** Legal pages as published on the client's WordPress site (archived Dec 2026). */
+export type LegalBlock = {
+  type: 'h2' | 'h3' | 'p' | 'li'
+  text: string
+  /** Rendered as a link after the text (the WordPress page linked these). */
+  link?: { label: string; href: string }
+}
+
+export type LegalDocument = { title: string; blocks: LegalBlock[] }
+
+export const TERMS_OF_SERVICE: LegalDocument = {
+  title: 'Terms of Service',
+  blocks: [
+    { type: 'p', text: 'Effective Date: 1/1/26' },
+    { type: 'h2', text: '1. Introduction' },
+    { type: 'p', text: 'Welcome to Milano Nail Spa Flower Mound. These Terms of Service govern your use of our services, including appointment booking, salon communications, and related point-of-sale (POS) services.' },
+    { type: 'p', text: 'By using our services, you agree to these Terms of Service. If you do not agree, please do not use the applicable services.' },
+    { type: 'h2', text: '2. Appointment Booking and Service Communications' },
+    { type: 'p', text: 'Milano Nail Spa Flower Mound may use the contact information you provide to manage appointments, communicate appointment changes, respond to inquiries, and provide information related to services you request.' },
+    { type: 'p', text: 'You are responsible for providing accurate contact information and notifying us if your contact information changes.' },
+    { type: 'h2', text: '3. SMS Messaging Terms' },
+    { type: 'h3', text: '3.1 SMS Programs' },
+    { type: 'p', text: 'Milano Nail Spa Flower Mound offers optional SMS messaging programs, which may include:' },
+    { type: 'li', text: 'Transactional Messages: Appointment confirmations, appointment reminders, appointment changes, and notifications related to POS services or other transactions.' },
+    { type: 'li', text: 'Marketing Messages: Promotions, special offers, discounts, and other marketing communications.' },
+    { type: 'h3', text: '3.2 Consent to Receive Messages' },
+    { type: 'p', text: 'By providing your phone number and selecting the applicable SMS consent checkbox, you agree to receive the corresponding category of text messages from Milano Nail Spa Flower Mound.' },
+    { type: 'p', text: 'Marketing SMS consent and transactional SMS consent are separate and optional. You may consent to one category without consenting to the other. Consent to receive marketing messages is not a condition of purchase.' },
+    { type: 'h3', text: '3.3 Message Frequency and Rates' },
+    { type: 'p', text: 'Message frequency may vary depending on your appointments, transactions, and communication preferences. Message and data rates may apply according to your wireless carrier and mobile plan.' },
+    { type: 'h3', text: '3.4 Opt-Out Instructions' },
+    { type: 'p', text: 'You may opt out of SMS messages at any time by replying STOP to a message. After opting out, you may receive a confirmation of your request, and we will stop sending the applicable category of messages, except where otherwise permitted by law.' },
+    { type: 'p', text: 'For assistance, reply HELP or contact Milano Nail Spa Flower Mound through its website or customer support channel.' },
+    { type: 'h3', text: '3.5 Participating Carriers' },
+    { type: 'p', text: 'Wireless carriers are not liable for delayed or undelivered messages. Message delivery may depend on your wireless carrier, network availability, and other factors outside our control.' },
+    { type: 'h3', text: '3.6 Privacy of SMS Information' },
+    { type: 'p', text: 'SMS consent records and opt-in information will not be sold or shared with third parties for their own marketing purposes. Such information may be shared with service providers, messaging platforms, and wireless carriers as necessary to deliver messages and operate our services.' },
+    { type: 'p', text: 'For more information, please review our', link: { label: 'Privacy Policy', href: '/privacy-policy' } },
+    { type: 'h2', text: '4. Privacy Policy' },
+    { type: 'p', text: 'Your use of our services is also subject to our Privacy Policy, which explains how we collect, use, retain, and protect personal information.' },
+    { type: 'p', text: 'Privacy Policy:', link: { label: 'Privacy Policy', href: '/privacy-policy' } },
+    { type: 'h2', text: '5. Acceptable Use' },
+    { type: 'p', text: 'You agree to provide accurate information when using our services and not to misuse our booking systems, communication channels, or other services. We may take reasonable measures to protect our systems and prevent fraud, abuse, or unauthorized activity.' },
+    { type: 'h2', text: '6. Service Availability' },
+    { type: 'p', text: 'We make reasonable efforts to maintain the availability of our booking and communication services. However, services may occasionally be unavailable because of maintenance, technical issues, carrier interruptions, or other circumstances beyond our control.' },
+    { type: 'h2', text: '7. Limitation of Liability' },
+    { type: 'p', text: 'To the extent permitted by applicable law, Milano Nail Spa Flower Mound is not responsible for delays or failures in SMS delivery caused by wireless carriers, network outages, or other third-party systems beyond our reasonable control.' },
+    { type: 'p', text: 'Nothing in these Terms excludes or limits any rights or remedies that cannot legally be excluded or limited.' },
+    { type: 'h2', text: '8. Changes to These Terms' },
+    { type: 'p', text: 'We may update these Terms of Service from time to time. Updated terms will be posted on the applicable website with a revised effective date. Your continued use of our services after an update constitutes acceptance of the revised terms to the extent permitted by applicable law.' },
+    { type: 'h2', text: '9. Contact Us' },
+    { type: 'p', text: 'If you have questions about these Terms of Service or our SMS messaging programs, please contact Milano Nail Spa Flower Mound through its website or customer support channel.' },
+    { type: 'p', text: 'Privacy Policy:', link: { label: 'Privacy Policy', href: '/privacy-policy' } },
+  ],
+}
+
+export const PRIVACY_POLICY: LegalDocument = {
+  title: 'Privacy Policy',
+  blocks: [
+    { type: 'p', text: 'Effective Date: 05/19/23' },
+    { type: 'p', text: 'At Milano Nail Spa Flower Mound, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, and safeguard the information you provide when using our mobile application, Milano Nail Spa Flower Mound.' },
+    { type: 'h2', text: '1. Information We Collect' },
+    { type: 'h3', text: '1.1 Personal Information' },
+    { type: 'p', text: 'When you use ABC Salon System at Milano Nail Spa Flower Mound, we may collect personal information that you voluntarily provide, such as your name, email address, phone number, and any other information you choose to share with us.' },
+    { type: 'h3', text: '1.2 Usage Information' },
+    { type: 'p', text: 'We may also collect non-personal information about your use of the app, including device information, app usage data, and analytical information.' },
+    { type: 'h2', text: '2. Use of Collected Information' },
+    { type: 'p', text: 'We may use the personal information you provide to us for the following purposes:' },
+    { type: 'li', text: 'To provide you with access to the features and functionalities of ABC Salon System at Milano Nail Spa Flower Mound.' },
+    { type: 'li', text: 'To communicate with you and respond to your inquiries, feedback, or support requests.' },
+    { type: 'li', text: 'To personalize your experience and improve the app\'s usability.' },
+    { type: 'li', text: 'To send you important updates, notifications, and marketing communications related to Milano Nail Spa Flower Mound, only if you have opted in to receive such communications.' },
+    { type: 'h2', text: '3. Data Security' },
+    { type: 'p', text: 'We take appropriate measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction. We use industry-standard security technologies and procedures to safeguard your data.' },
+    { type: 'h2', text: '4. Data Retention' },
+    { type: 'p', text: 'We will retain your personal information for as long as necessary to fulfill the purposes outlined in this Privacy Policy, unless a longer retention period is required or permitted by law.' },
+    { type: 'h2', text: '5. Third-Party Services' },
+    { type: 'p', text: 'Milano Nail Spa Flower Mound may integrate with third-party services or include links to external websites or applications. This Privacy Policy does not cover the privacy practices of these third parties. We encourage you to review the privacy policies of any third-party services or websites you interact with.' },
+    { type: 'h2', text: '6. Children\'s Privacy' },
+    { type: 'p', text: 'Milano Nail Spa Flower Mound is not intended for use by individuals under the age of 13. We do not knowingly collect personal information from children. If you believe we have inadvertently collected personal information from a child, please contact us immediately.' },
+    { type: 'h2', text: '7. Changes to this Privacy Policy' },
+    { type: 'p', text: 'We may update this Privacy Policy from time to time. Any changes will be effective when we post the revised Privacy Policy within the ABC SALON SYSTEM app. We encourage you to review this Privacy Policy periodically.' },
+    { type: 'h2', text: '8. Your Choices' },
+    { type: 'li', text: 'Access and Correction: You may request access to and correction of your personal information.' },
+    { type: 'li', text: 'Opt-Out: You may opt out of receiving marketing communications from us by following the unsubscribe instructions provided in those communications.' },
+    { type: 'li', text: 'Cookies: You can manage your cookie preferences through your browser settings. However, disabling cookies may affect your experience on our app.' },
+    { type: 'h2', text: '9. Sharing Policy' },
+    { type: 'p', text: 'All the above categories exclude text messaging opt-in data and consent; this information will not be shared with third parties.' },
+    { type: 'p', text: 'SMS Opt-In Sharing Policy: We will not share your SMS opt-in data with third parties for purposes unrelated to providing services. Your SMS opt-in status may be shared only with third parties that help us deliver messages, such as platform providers, phone companies, and messaging vendors.' },
+    { type: 'h2', text: '10. Contact Us' },
+    { type: 'p', text: 'If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us at:', link: { label: 'Contact Us', href: '/contact' } },
+  ],
+}

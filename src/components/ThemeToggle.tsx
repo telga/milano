@@ -3,6 +3,7 @@
 import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import { Button } from '@/components/ui/button'
 import { applyTheme, clearStoredTheme, getSystemTheme, type Theme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
@@ -45,15 +46,14 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="utility"
+      size="icon"
       onClick={toggle}
       disabled={!mounted}
       data-theme-ready={mounted ? 'true' : 'false'}
-      className={cn(
-        'inline-flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:border-gold hover:text-gold disabled:opacity-60',
-        className,
-      )}
+      className={cn(className)}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
     >
@@ -62,6 +62,6 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       ) : (
         <Moon className="h-4 w-4" aria-hidden />
       )}
-    </button>
+    </Button>
   )
 }

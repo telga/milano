@@ -39,7 +39,6 @@ For a **free shareholder demo** (`*.vercel.app`, no custom domain), follow [HOW_
 From local machine with production `DATABASE_URI`:
 
 ```bash
-npm run scrape
 npm run migrate:images   # optional Cloudinary
 DATABASE_URI="..." npm run seed
 ```

@@ -1,6 +1,7 @@
 import { MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 
+import { Button } from '@/components/ui/button'
 import type { SiteSetting } from '@/payload-types'
 import { BUSINESS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
@@ -77,16 +78,12 @@ export function AboutConnect({ links, className }: AboutConnectProps) {
   return (
     <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center', className)}>
       {actions.map((action) => (
-        <a
-          key={action.key}
-          href={action.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2.5 border border-gold px-5 py-3 text-[10px] uppercase tracking-[0.22em] text-gold transition-colors hover:bg-gold hover:text-background sm:w-auto"
-        >
-          {action.icon}
-          {action.label}
-        </a>
+        <Button key={action.key} asChild variant="outline" className="w-full gap-2.5 px-6 sm:w-auto">
+          <a href={action.href} target="_blank" rel="noopener noreferrer">
+            {action.icon}
+            {action.label}
+          </a>
+        </Button>
       ))}
     </div>
   )

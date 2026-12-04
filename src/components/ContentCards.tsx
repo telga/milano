@@ -16,21 +16,23 @@ export function ContentCardGrid({
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <article key={item.id} className="luxury-card overflow-hidden">
+        <article key={item.id} data-reveal className="luxury-card frame-hover">
           {item.image && (
-            <div className="relative aspect-[4/3]">
-              <Image
-                src={getMediaUrl(item.image)}
-                alt={getMediaAlt(item.image, item.title)}
-                fill
-                className="object-cover"
-                sizes="(max-width:768px) 100vw, 33vw"
-              />
+            <div className="px-3 pt-3 sm:px-4 sm:pt-4">
+              <div className="mount-print aspect-[4/3]">
+                <Image
+                  src={getMediaUrl(item.image)}
+                  alt={getMediaAlt(item.image, item.title)}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:768px) 100vw, 33vw"
+                />
+              </div>
             </div>
           )}
           <div className="p-5 sm:p-6">
             <div className="gold-rule mb-4" />
-            <h2 className="font-display text-xl text-foreground">{item.title}</h2>
+            <h2 className="t-display text-xl text-foreground">{item.title}</h2>
             {'subtitle' in item && item.subtitle && (
               <p className="mt-1 text-sm text-gold/90">{item.subtitle}</p>
             )}
@@ -50,20 +52,22 @@ export function BlogCardGrid({ posts }: { posts: BlogPost[] }) {
   return (
     <div className="grid gap-8 md:grid-cols-2">
       {posts.map((post) => (
-        <article key={post.id} className="group luxury-card overflow-hidden">
+        <article key={post.id} data-reveal className="group luxury-card frame-hover">
           {post.featuredImage && (
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={getMediaUrl(post.featuredImage)}
-                alt={getMediaAlt(post.featuredImage, post.title)}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width:768px) 100vw, 50vw"
-              />
+            <div className="px-3 pt-3 sm:px-4 sm:pt-4">
+              <div className="mount-print aspect-[16/10]">
+                <Image
+                  src={getMediaUrl(post.featuredImage)}
+                  alt={getMediaAlt(post.featuredImage, post.title)}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:768px) 100vw, 50vw"
+                />
+              </div>
             </div>
           )}
           <div className="p-5 sm:p-6">
-            <h2 className="font-display text-xl text-foreground transition-colors group-hover:text-gold sm:text-2xl">
+            <h2 className="t-display text-xl text-foreground transition-colors group-hover:text-gold sm:text-2xl">
               <Link href={`/blog/${post.slug}`}>{post.title}</Link>
             </h2>
             {post.excerpt && (
@@ -71,7 +75,7 @@ export function BlogCardGrid({ posts }: { posts: BlogPost[] }) {
             )}
             <Link
               href={`/blog/${post.slug}`}
-              className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold"
+              className="link-gold mt-5"
             >
               Read More <ArrowRight className="h-3 w-3" />
             </Link>

@@ -1,4 +1,5 @@
 import { BlogCardGrid } from '@/components/ContentCards'
+import { Relief } from '@/components/Relief'
 import { PageHero } from '@/components/SiteImage'
 import { getBlogPosts, getSlotsMapSafe } from '@/lib/data'
 import { buildPageMetadata } from '@/lib/seo'
@@ -16,7 +17,8 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero title="Blog" subtitle="Stories from Milano Nail Spa" slot={slots['blog-hero']} />
-      <section className="section-pad">
+      <section className="sheet relief-host section-pad">
+        <Relief variant="seal" monogram className="-right-64 -top-56 w-[34rem] lg:-right-48 lg:w-[42rem]" />
         <div className="container-luxury">
           <BlogCardGrid posts={posts} />
         </div>

@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/index', destination: '/', permanent: true },
+      { source: '/about-us', destination: '/about', permanent: true },
+      { source: '/contact-us', destination: '/contact', permanent: true },
+      { source: '/promotion', destination: '/promotions', permanent: true },
+      {
+        source: '/distinctive-features-of-milano-nail-spa-in-flower-mound',
+        destination: '/blog/distinctive-features-of-milano-nail-spa-in-flower-mound',
+        permanent: true,
+      },
       {
         source: '/detailed-article',
         destination: '/blog/distinctive-features-of-milano-nail-spa-in-flower-mound',

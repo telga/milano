@@ -3,6 +3,7 @@ import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { BookButton } from '@/components/BookButton'
 import { ContactForm } from '@/components/ContactForm'
 import { PageHero } from '@/components/SiteImage'
+import { Relief } from '@/components/Relief'
 import { SectionHeading } from '@/components/SectionHeading'
 import { SocialLinks } from '@/components/SocialLinks'
 import { resolveBookingHref } from '@/lib/booking'
@@ -39,7 +40,8 @@ export default async function ContactPage() {
     <>
       <PageHero title="Get in Touch" subtitle="For any inquiries" slot={slots['contact-hero']} />
 
-      <section className="section-pad">
+      <section className="sheet relief-host section-pad">
+        <Relief variant="panel" className="-bottom-72 -left-96 w-[46rem] lg:-left-72 lg:w-[56rem]" />
         <div className="container-luxury grid gap-10 lg:grid-cols-2 lg:gap-12 lg:items-start">
           <div>
             <SectionHeading as="h2" title="Send a" accent="Message." />
@@ -51,7 +53,7 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <aside className="luxury-card overflow-hidden">
+          <aside data-reveal className="luxury-card overflow-hidden">
             <div className="space-y-8 p-5 sm:p-8">
               <div>
                 <SectionHeading as="h2" title="Visit" accent="Us." />

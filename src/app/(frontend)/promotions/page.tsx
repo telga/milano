@@ -1,5 +1,6 @@
 import { BookButton } from '@/components/BookButton'
 import { ContentCardGrid } from '@/components/ContentCards'
+import { Relief } from '@/components/Relief'
 import { PageHero } from '@/components/SiteImage'
 import { resolveBookingHref } from '@/lib/booking'
 import { getPromotions, getSiteSettings, getSlotsMapSafe } from '@/lib/data'
@@ -28,7 +29,8 @@ export default async function PromotionsPage() {
         subtitle="Exceptional value with monthly promotions and seasonal discounts"
         slot={slots['promotions-hero']}
       />
-      <section className="section-pad">
+      <section className="sheet relief-host section-pad">
+        <Relief variant="seal" monogram className="-right-64 -top-56 w-[34rem] lg:-right-48 lg:w-[42rem]" />
         <div className="container-luxury">
           <ContentCardGrid items={promotions} basePath="/promotions" />
           {!promotions.length && (

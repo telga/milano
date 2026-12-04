@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { BookButton } from '@/components/BookButton'
+import { Relief } from '@/components/Relief'
 import { SocialLinks } from '@/components/SocialLinks'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS, NAV_LINKS } from '@/lib/constants'
@@ -30,10 +31,14 @@ export function Footer({
   const bookHref = bookingHref || resolveBookingHref(null)
 
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="container-luxury grid gap-10 py-14 lg:grid-cols-4">
+    <footer className="sheet relief-host bg-surface">
+      <Relief variant="seal" className="-bottom-64 -right-56 w-[32rem] lg:-bottom-72 lg:-right-40 lg:w-[40rem]" />
+      <div data-reveal className="container-luxury grid gap-10 py-14 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <p className="font-display text-2xl font-semibold tracking-[0.16em] text-gold">MILANO NAIL SPA</p>
+          <p className="letterpress font-display text-2xl font-semibold tracking-[0.16em] text-gold">MILANO NAIL SPA</p>
+          <div className="rule-ornament mt-3 w-20" aria-hidden>
+            <i />
+          </div>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{BUSINESS.tagline}</p>
           <SocialLinks links={socialLinks} className="mt-6" />
           <div className="mt-6">
@@ -42,7 +47,7 @@ export function Footer({
         </div>
 
         <div>
-          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold">Explore</p>
+          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold-ink">Explore</p>
           <ul className="space-y-2.5">
             {visibleLinks.map((link) => (
               <li key={link.href}>
@@ -58,7 +63,7 @@ export function Footer({
         </div>
 
         <div>
-          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold">Contact</p>
+          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold-ink">Contact</p>
           <ul className="space-y-3 text-sm text-muted">
             <li>{address}</li>
             <li>
@@ -75,9 +80,19 @@ export function Footer({
         </div>
       </div>
 
-      <div className="border-t border-border py-5 text-center text-[11px] tracking-wide text-foreground/45">
+      <div className="container-luxury pb-5 text-center text-[11px] tracking-wide text-foreground/45">
+        <div className="engraved mb-5" aria-hidden />
         <p>© {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
-        <p className="mt-1.5">Developed by Brian Nguyen</p>
+        <p className="mt-1.5">
+          <Link href="/privacy-policy" className="hover:text-gold">
+            Privacy Policy
+          </Link>
+          {' · '}
+          <Link href="/terms-of-service" className="hover:text-gold">
+            Terms of Service
+          </Link>
+        </p>
+        <p className="mt-1.5">Developed by <a href="https://briangn.runs-on.dev">Brian Nguyen</a></p>
       </div>
     </footer>
   )

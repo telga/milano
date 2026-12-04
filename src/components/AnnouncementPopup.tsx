@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
+import { Corners } from '@/components/Corners'
 import { getMediaUrl } from '@/lib/media'
 import type { PopupAnnouncement } from '@/payload-types'
 
@@ -59,19 +60,17 @@ export function AnnouncementPopup({ announcement, siteLogoUrl, phone }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="popup-announcement-title"
       onClick={dismiss}
     >
       <article
-        className="relative max-h-[90vh] w-full max-w-2xl cursor-pointer overflow-y-auto border border-gold/50 bg-surface shadow-[var(--shadow-soft)]"
+        className="animate-rise-in relative max-h-[90vh] w-full max-w-2xl cursor-pointer overflow-y-auto border border-gold/50 bg-surface shadow-[var(--shadow-soft)]"
         onClick={dismiss}
       >
-        <span className="pointer-events-none absolute left-3 top-3 h-8 w-8 border-l border-t border-gold/70" />
-        <span className="pointer-events-none absolute right-3 top-3 h-8 w-8 border-r border-t border-gold/70" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-8 w-8 border-b border-l border-gold/70" />
+        <Corners only={['tl', 'tr', 'bl']} className="[--corner-size:2.25rem]" />
 
         <div
           className="pointer-events-none absolute bottom-0 right-0 h-16 w-16 bg-gradient-to-tl from-gold via-gold-light to-gold/80 opacity-90"

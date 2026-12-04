@@ -116,8 +116,19 @@ test.describe('Milano Nail Spa public site', () => {
     await expect(page).toHaveURL(/\/about\/?$/)
     await expect(page.getByRole('heading', { name: /Where Passion Meets/i })).toBeVisible()
     await expect(page.getByRole('heading', { name: /The Salon/i })).toBeVisible()
-    await expect(page.getByText(/Spacious Sanctuary/i)).toBeVisible()
+    await expect(page.getByText(/Tailored Hand Grooming/i)).toBeVisible()
     await expect(page.getByRole('link', { name: /Google Maps/i })).toBeVisible()
+  })
+
+  test('legal pages and old WordPress URLs carry over', async ({ page }) => {
+    await page.goto('/privacy-policy')
+    await expect(page.getByRole('heading', { name: 'Privacy Policy', level: 1 })).toBeVisible()
+    await page.goto('/terms-of-service')
+    await expect(page.getByRole('heading', { name: /SMS Messaging Terms/i })).toBeVisible()
+    await page.goto('/about-us')
+    await expect(page).toHaveURL(/\/about\/?$/)
+    await page.goto('/contact-us')
+    await expect(page).toHaveURL(/\/contact\/?$/)
   })
 
   test('health endpoint', async ({ request }) => {
@@ -278,7 +289,7 @@ test.describe('Admin', () => {
     await expect(page.getByRole('switch', { name: /Use Milano booking page/i })).toBeVisible()
 
     // Shortcuts pinned above the sidebar nav
-    await expect(page.getByRole('link', { name: /Hours & contact/i }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: /Website Misc/i }).first()).toBeVisible()
   })
 
   test('service list reads in plain language', async ({ page }) => {

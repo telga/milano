@@ -81,12 +81,8 @@ export function GalleryGrid({
               key={item.value}
               type="button"
               onClick={() => setFilter(item.value)}
-              className={cn(
-                'border-b pb-1 text-[10px] uppercase tracking-[0.24em] transition-colors',
-                filter === item.value
-                  ? 'border-gold text-gold'
-                  : 'border-transparent text-muted hover:text-gold',
-              )}
+              aria-pressed={filter === item.value}
+              className="nav-link text-[10px] tracking-[0.24em]"
             >
               {item.label}
             </button>
@@ -104,17 +100,20 @@ export function GalleryGrid({
             return (
               <button
                 key={item.id}
+                data-reveal
                 type="button"
-                className="relative aspect-square overflow-hidden border border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                className="mount mount-slim frame-fill frame-hover aspect-square focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
                 onClick={() => setActiveIndex(index)}
               >
-                <Image
-                  src={src}
-                  alt={alt}
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                  sizes="(max-width:768px) 50vw, 33vw"
-                />
+                <span className="mount-print block">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:768px) 50vw, 33vw"
+                  />
+                </span>
               </button>
             )
           })}
@@ -123,7 +122,7 @@ export function GalleryGrid({
 
       {activeIndex !== null && filtered[activeIndex] && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+          className="animate-fade-in fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setActiveIndex(null)}

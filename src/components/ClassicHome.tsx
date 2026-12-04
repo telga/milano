@@ -4,18 +4,20 @@ import { ArrowRight, Check, Clock, Mail, MapPin, Phone, Sparkles, Star } from 'l
 import { AnnouncementPopup } from '@/components/AnnouncementPopup'
 import { AboutConnect } from '@/components/AboutConnect'
 import { BookButton } from '@/components/BookButton'
+import { Frame } from '@/components/Frame'
 import { BlogCardGrid, ContentCardGrid } from '@/components/ContentCards'
 import { ContactForm } from '@/components/ContactForm'
 import { GalleryGrid } from '@/components/GalleryGrid'
 import { ServiceAccordion } from '@/components/ServiceAccordion'
 import { ServiceIconGrid } from '@/components/ServiceIconGrid'
 import { HomeHero, PageHero, SlotImage } from '@/components/SiteImage'
+import { Relief } from '@/components/Relief'
 import { SectionHeading } from '@/components/SectionHeading'
 import { SocialLinks } from '@/components/SocialLinks'
 import { StatsRow } from '@/components/StatsRow'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS } from '@/lib/constants'
-import { SALON_EXPERIENCE } from '@/lib/salonExperience'
+import { ABOUT_TEXT, SALON_EXPERIENCE } from '@/lib/siteCopy'
 import {
   getActiveHomePopup,
   getBlogPosts,
@@ -102,7 +104,7 @@ export async function ClassicHome() {
         />
       </div>
 
-      <section className="section-pad">
+      <section className="sheet section-pad">
         <div className="container-luxury">
           <SectionHeading
             title="Excellence in Every"
@@ -122,18 +124,18 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="about" className="scroll-mt-24 border-y border-border bg-surface section-pad">
+      <section id="about" className="sheet relief-host scroll-mt-24 bg-surface section-pad">
+        <Relief variant="seal" className="-left-72 -top-52 w-[34rem] opacity-90 lg:-left-60 lg:w-[44rem]" />
         <div className="container-luxury grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading title="Where Passion Meets" accent="Perfection." />
             <p className="mt-6 leading-relaxed text-muted">
-              {aboutText ||
-                'Our nail salon is dedicated to bringing top-of-the-line products mixed with expert techniques to the nail salon industry.'}
+              {aboutText || ABOUT_TEXT}
             </p>
             <ul className="mt-8 space-y-5">
               {ABOUT_HIGHLIGHTS.map(({ title, body, icon: Icon }) => (
-                <li key={title} className="flex gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-gold/40 text-gold">
+                <li key={title} data-reveal className="flex gap-3">
+                  <span className="paper-boss mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gold">
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   <div>
@@ -151,28 +153,30 @@ export async function ClassicHome() {
               />
             </div>
           </div>
-          <div className="relative aspect-[4/5] w-full overflow-hidden border border-border sm:aspect-[16/11] lg:aspect-auto lg:min-h-[34rem]">
+          <Frame variant="gilt" fill offset className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-auto lg:min-h-[34rem]">
             <SlotImage slot={slots['about-grid-1']} sizes="(max-width:1024px) 100vw, 45vw" />
-          </div>
+          </Frame>
         </div>
-        <div className="container-luxury mt-14 border-t border-border pt-10">
-          <StatsRow />
+        <div className="container-luxury mt-14">
+          <div data-reveal className="molding px-5 py-9 sm:px-10 sm:py-11">
+            <StatsRow />
+          </div>
           <AboutConnect links={settings?.socialLinks} className="mt-10" />
         </div>
         <div className="container-luxury mt-14">
           <SectionHeading title="The Salon" accent="Experience." className="mb-8" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-border sm:aspect-[16/11] lg:aspect-auto lg:min-h-[24rem]">
+            <Frame variant="mount" fill className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-auto lg:min-h-[24rem]">
               <SlotImage
                 slot={slots['visit-us-hero'] || slots['about-grid-2']}
                 sizes="(max-width:1024px) 100vw, 45vw"
               />
-            </div>
+            </Frame>
             <div className="grid gap-4 sm:grid-cols-2">
               {SALON_EXPERIENCE.map((point) => (
-                <article key={point.title} className="luxury-card p-5 sm:p-6">
+                <article key={point.title} data-reveal className="luxury-card hallmark p-6 sm:p-7">
                   <div className="gold-rule mb-3" />
-                  <h3 className="font-display text-lg text-gold sm:text-xl">{point.title}</h3>
+                  <h3 className="t-display text-lg text-gold sm:text-xl">{point.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{point.body}</p>
                 </article>
               ))}
@@ -181,7 +185,7 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="promotions" className="scroll-mt-24 border-y border-border bg-surface section-pad">
+      <section id="promotions" className="sheet scroll-mt-24 bg-surface section-pad">
         <div className="container-luxury">
           <PageHero
             title="Promotions"
@@ -201,7 +205,7 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="specialties" className="scroll-mt-24 section-pad">
+      <section id="specialties" className="sheet scroll-mt-24 section-pad">
         <div className="container-luxury">
           <PageHero
             title="Specialties"
@@ -214,7 +218,7 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-24 border-y border-border bg-surface section-pad">
+      <section id="services" className="sheet scroll-mt-24 bg-surface section-pad">
         <div className="container-luxury">
           <SectionHeading title="Excellence in Every" accent="Service." className="mb-10" />
           <ServiceIconGrid
@@ -223,12 +227,12 @@ export async function ClassicHome() {
             hideIcons={settings?.hideServiceCardIcons || false}
           />
           <div className="mx-auto mt-14 max-w-4xl">
-            <ServiceAccordion groups={serviceGroups} />
+            <ServiceAccordion groups={serviceGroups} searchable phone={phone} />
           </div>
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-24 section-pad">
+      <section id="gallery" className="sheet scroll-mt-24 section-pad">
         <div className="container-luxury">
           <SectionHeading
             title="Artistry. Luxury."
@@ -240,7 +244,7 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="blog" className="scroll-mt-24 border-y border-border bg-surface section-pad">
+      <section id="blog" className="sheet scroll-mt-24 bg-surface section-pad">
         <div className="container-luxury">
           <PageHero title="Blog" subtitle="Stories from Milano Nail Spa" slot={slots['blog-hero']} />
           <div className="mt-12">
@@ -249,7 +253,8 @@ export async function ClassicHome() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 section-pad">
+      <section id="contact" className="sheet relief-host scroll-mt-24 section-pad">
+        <Relief variant="panel" className="-right-80 top-1/2 w-[46rem] -translate-y-1/2 lg:-right-60 lg:w-[56rem]" />
         <div className="container-luxury grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading title="We'd Love to Hear" accent="From You." />

@@ -1,6 +1,7 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { MetricsBeacon } from '@/components/metrics/MetricsBeacon'
+import { RevealRoot } from '@/components/Reveal'
 import { resolveBookingHref } from '@/lib/booking'
 import { getImageSlot, getSiteSettingsSafe } from '@/lib/data'
 import type { SiteSetting } from '@/payload-types'
@@ -22,6 +23,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
           <main>{children}</main>
           <Footer />
           <MetricsBeacon />
+          <RevealRoot />
         </>
       )
     }
@@ -48,6 +50,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         hiddenNavigationItems={hiddenNavigationItems}
       />
       <MetricsBeacon />
+      <RevealRoot />
     </>
   )
 }

@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
+/*
+ * Milano Flower Mound — "Gilt-edged stationery"
+ *
+ * The same material language as Milano Frisco (one key light from the upper
+ * left: lit top/left edges, warm shade down and to the right; embossed lips,
+ * recessed wells, engraved rules, chamfered mounts) set on Flower Mound's own
+ * stock: bright cream card, gold foil rather than bronze, Cormorant rather than
+ * Bodoni. The house motif is the lozenge from the Flower Mound seal.
+ */
+
 :root {
   --background: #f6f2eb;
   --foreground: #2f2a24;
-  --surface: #ffffff;
+  --surface: #fcfaf6;
   --muted: color-mix(in srgb, var(--foreground) 62%, transparent);
   --border: color-mix(in srgb, var(--gold) 30%, transparent);
   --line-width: 1px;
@@ -13,12 +23,40 @@
   --gold: #b5843a;
   --gold-light: #c9a45c;
   --gold-dark: #8f6526;
+  /* Gold for small type: deep enough to stay legible on cream. */
+  --gold-ink: #87601f;
   --slate: #2f2a24;
   --cream: #f3ece1;
   --overlay: color-mix(in srgb, #f6f2eb 80%, transparent);
   --overlay-strong: color-mix(in srgb, #f6f2eb 92%, transparent);
   --header-bg: color-mix(in srgb, var(--background) 92%, transparent);
   --shadow-soft: 0 18px 50px color-mix(in srgb, var(--foreground) 7%, transparent);
+
+  /* Card stock and light */
+  --card-face: #fdfbf7;
+  --stone: #ebe2d3;
+  --highlight: rgb(255 254 250 / 0.9);
+  --edge-shade: rgb(110 80 38 / 0.16);
+  --shade: rgb(110 80 38 / 0.13);
+  --shade-deep: rgb(90 62 26 / 0.26);
+  --occlusion: rgb(100 70 30 / 0.24);
+  --engrave-cut: rgb(110 80 38 / 0.18);
+  --engrave-lip: rgb(255 254 250 / 0.95);
+  /* Gold foil */
+  --foil-hi: #ecd29b;
+  --foil: #c4944b;
+  --foil-lo: #8f6526;
+  --gilt-a: #a5772f;
+  --gilt-b: #8d6324;
+  --gilt-ink: #fffaf0;
+  --sheen: rgb(255 253 246 / 0.75);
+  --relief-light: rgb(255 255 253 / 1);
+  --relief-shade: rgb(110 80 38 / 0.2);
+  /* Cotton paper, baked by scripts/render-textures.ts: fibre over a faint ripple. */
+  --paper: url('/textures/paper-fiber-light.webp'), url('/textures/paper-cockle-light.webp');
+  --light-pool: rgb(255 253 247 / 0.65);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
@@ -32,12 +70,34 @@
   --gold: #c9a45c;
   --gold-light: #dcbd7f;
   --gold-dark: #a8843d;
+  --gold-ink: #d2b06c;
   --slate: #f1ece2;
   --cream: #141210;
   --overlay: color-mix(in srgb, #0a0a0a 78%, transparent);
   --overlay-strong: color-mix(in srgb, #0a0a0a 92%, transparent);
   --header-bg: color-mix(in srgb, var(--background) 90%, transparent);
   --shadow-soft: 0 18px 50px color-mix(in srgb, #000 50%, transparent);
+
+  --card-face: #151412;
+  --stone: #1c1a17;
+  --highlight: rgb(255 238 205 / 0.07);
+  --edge-shade: rgb(0 0 0 / 0.6);
+  --shade: rgb(0 0 0 / 0.45);
+  --shade-deep: rgb(0 0 0 / 0.7);
+  --occlusion: rgb(0 0 0 / 0.55);
+  --engrave-cut: rgb(0 0 0 / 0.75);
+  --engrave-lip: rgb(255 238 205 / 0.08);
+  --foil-hi: #e2c88e;
+  --foil: #b8914a;
+  --foil-lo: #6e5224;
+  --gilt-a: #a37a33;
+  --gilt-b: #8a6526;
+  --gilt-ink: #fffaf0;
+  --sheen: rgb(255 236 205 / 0.06);
+  --relief-light: rgb(255 236 200 / 0.085);
+  --relief-shade: rgb(0 0 0 / 0.65);
+  --paper: url('/textures/paper-fiber-dark.webp'), url('/textures/paper-cockle-dark.webp');
+  --light-pool: rgb(255 228 186 / 0.035);
 }
 
 /* Apply theme line weight to Tailwind border utilities (light = thicker). */
@@ -75,6 +135,7 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
+  --color-gold-ink: var(--gold-ink);
   --color-cream: var(--cream);
   --font-sans: var(--font-dm-sans);
   --font-display: var(--font-cormorant);
@@ -85,7 +146,9 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image: var(--paper);
+  background-size: 240px 240px, 1000px 1000px;
   color: var(--foreground);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
@@ -115,6 +178,12 @@ body {
   outline-offset: 3px;
 }
 
+/* The search well shows focus with its own gold ring, so its input drops the
+   global outline (unlayered, as the global rule above is). */
+.search-well input:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -127,6 +196,108 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ─── Motion ─────────────────────────────────────────── */
+
+/* Scroll load-ins: the waiting state only. components/Reveal.tsx animates each
+   block from here and adds .is-in as it starts. */
+html.reveal-on [data-reveal]:not(.is-in),
+html.reveal-on [data-reveal-frame]:not(.is-in) {
+  opacity: 0;
+}
+
+/* Page opener: runs from the first paint, without waiting for JavaScript, and
+   replays on each client navigation since the opener is new DOM each time.
+   Lines set in order via --load-i. `backwards` fill: once done, nothing holds. */
+@keyframes load-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes load-press {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+[data-load] {
+  animation: load-rise 0.95s var(--ease-out) calc(60ms + var(--load-i, 0) * 90ms) backwards;
+}
+[data-load='press'] {
+  animation-name: load-press;
+  animation-duration: 1.2s;
+}
+/* Navigation settles down from the top edge, a shorter distance. */
+@keyframes load-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.nav-link[data-load] {
+  animation-name: load-settle;
+  animation-duration: 0.8s;
+}
+/* The hero frame rises into place while the photograph settles from a slight
+   enlargement — the same move as the scroll frames. */
+@keyframes load-frame {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes load-photo {
+  from {
+    transform: scale(1.08);
+  }
+}
+.load-frame {
+  animation: load-frame 1.15s var(--ease-out) 0.12s backwards;
+}
+.load-frame img {
+  animation: load-photo 1.9s var(--ease-out) 0.12s backwards;
+}
+@media (max-width: 1023px) {
+  [data-load] {
+    animation-duration: 0.7s;
+    animation-delay: calc(40ms + var(--load-i, 0) * 70ms);
+  }
+  .load-frame {
+    animation-duration: 0.85s;
+  }
+  .load-frame img {
+    animation-duration: 1.3s;
+  }
+}
+
+/* Overlays: the mobile menu, popup and lightbox. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out;
+}
+.animate-rise-in {
+  animation: rise-in 0.6s var(--ease-out);
+}
+.animate-drop-in {
+  animation: drop-in 0.4s var(--ease-out);
 }
 
 @keyframes accordion-down {
@@ -155,48 +326,962 @@ body {
   animation: accordion-up 0.2s ease-out;
 }
 
-.section-pad {
-  @apply py-12 md:py-20;
-}
+/* Components live in a layer so Tailwind utilities can still override them. */
+@layer components {
+  /* ─── Layout ─────────────────────────────────────────── */
 
-.container-luxury {
-  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
-}
+  .section-pad {
+    @apply py-12 md:py-20;
+  }
 
-.eyebrow {
-  @apply text-[9px] uppercase tracking-[0.26em] text-gold sm:text-[10px] sm:tracking-[0.32em];
-}
+  .container-luxury {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
 
-.luxury-card {
-  @apply border border-border bg-surface;
-}
+  /* ─── Type ───────────────────────────────────────────── */
 
-.gold-rule {
-  height: var(--line-width);
-  width: 3rem;
-  background: var(--gold);
-}
+  /* Display headings: Cormorant at a sturdier weight, balanced lines. The
+     accent is set in the italic, in gold. */
+  .t-display {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  :where(.t-display) em {
+    font-style: italic;
+    color: var(--gold);
+  }
 
-/* Per-cell borders (rather than gap-px over a filled parent) so a partial
-   last row never leaves a visible block of border colour. */
-.hairline-grid {
-  @apply grid;
-}
+  /* Eyebrows: short tracked capitals. */
+  .eyebrow {
+    @apply text-[10px] uppercase tracking-[0.26em] text-gold-ink sm:text-[11px] sm:tracking-[0.3em];
+  }
 
-.hairline-cell {
-  margin-bottom: calc(var(--line-width) * -1);
-  margin-right: calc(var(--line-width) * -1);
-  @apply border border-border;
-}
+  /* Type pressed into the stock: a lit lower lip. */
+  .letterpress {
+    text-shadow: 0 1px 0 var(--highlight);
+  }
 
-.field-label {
-  @apply mb-2 block text-[10px] uppercase tracking-[0.22em] text-muted;
-}
+  /* ─── Rules ──────────────────────────────────────────── */
 
-.field {
-  @apply w-full border border-border bg-transparent px-3 py-2.5 text-sm text-foreground transition-colors focus:border-gold focus:outline-none;
-}
+  /* Card accent: a gold hairline struck from a small lozenge. */
+  .gold-rule {
+    position: relative;
+    height: var(--line-width);
+    width: 3rem;
+    margin-left: 4px;
+    background: var(--gold);
+  }
+  .gold-rule::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: translateY(-50%) rotate(45deg);
+  }
 
-.link-gold {
-  @apply inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-gold transition-colors hover:text-gold-light;
+  /* Ornament rule: hairline, lozenge, hairline. Size with width. */
+  .rule-ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 7rem;
+    color: var(--gold);
+  }
+  .rule-ornament::before,
+  .rule-ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .rule-ornament > i {
+    width: 5px;
+    height: 5px;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  /* Engraved rule: a fine cut with a lit lower lip. */
+  .engraved {
+    height: 2px;
+    background:
+      linear-gradient(var(--engrave-cut), var(--engrave-cut)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--engrave-lip), var(--engrave-lip)) 0 1px / 100% 1px no-repeat;
+  }
+  /* The same cut along an element's lower edge, in place of border-bottom. */
+  .engraved-b {
+    background:
+      linear-gradient(var(--engrave-cut), var(--engrave-cut)) 0 calc(100% - 1px) / 100% 1px no-repeat,
+      linear-gradient(var(--engrave-lip), var(--engrave-lip)) 0 100% / 100% 1px no-repeat;
+  }
+
+  /* Sheet: sections are laid like sheets of cotton card. Each carries the
+     paper texture and a pool of key light from the upper left; where the sheet
+     above ends, its edge catches the light in a fine arris, turns down in a
+     shallow bevel, and casts a warm shadow onto this one. The tone comes from
+     the section's own background colour (bg-surface / bg-background). */
+  .sheet {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 60% 55% at 6% 0%, var(--light-pool), transparent 70%),
+      var(--paper);
+    background-size: auto, 240px 240px, 1000px 1000px;
+    background-repeat: no-repeat, repeat, repeat;
+  }
+  .sheet::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 26px;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      var(--highlight) 0 1px,
+      color-mix(in srgb, var(--edge-shade) 40%, transparent) 1px,
+      color-mix(in srgb, var(--edge-shade) 80%, transparent) 3px,
+      color-mix(in srgb, var(--shade) 75%, transparent) 3px,
+      color-mix(in srgb, var(--shade) 35%, transparent) 9px,
+      color-mix(in srgb, var(--shade) 12%, transparent) 16px,
+      transparent 26px
+    );
+  }
+
+  /* ─── Surfaces ───────────────────────────────────────── */
+
+  /* Pressed card: a hairline edge, a lit top-left lip and a soft shade below. */
+  .luxury-card {
+    position: relative;
+    border: var(--line-width) solid var(--border);
+    background: var(--surface);
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 0 color-mix(in srgb, var(--edge-shade) 55%, transparent),
+      0 1px 1px color-mix(in srgb, var(--edge-shade) 50%, transparent),
+      10px 18px 36px -30px var(--shade-deep);
+  }
+
+  /* Hallmark frame: the pressed card with a second, inner gold hairline, as on
+     a printed card's border. Use sparingly — for the few framed moments. */
+  .hallmark {
+    isolation: isolate;
+  }
+  .hallmark::before {
+    content: '';
+    position: absolute;
+    inset: var(--hallmark-inset, 6px);
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+    box-shadow: 1px 1px 0 var(--highlight);
+  }
+
+  /* Recessed well: debossed into the card. */
+  .pressed-in {
+    background: color-mix(in srgb, var(--stone) 45%, var(--surface));
+    box-shadow:
+      inset 1px 1px 3px var(--shade),
+      inset -1px -1px 0 var(--highlight);
+  }
+
+  /* ─── Photo frames (<Frame>) ─────────────────────────
+     The Frisco frames on Flower Mound's stock: rectangular throughout, the
+     trim in gold foil rather than champagne.
+       .gilt / .gilt-inner     the moulded frame: a raised card moulding, a
+                               channel cut around the picture, a gold-foil
+                               trim, and the photograph sunk into a well
+       .mount / .mount-print   a print on a raised mat with a gold hairline
+       .frame-fill             the picture fills the frame's height (for
+                               frames sized by min-height, not aspect ratio)
+       .offset-stack           the frame stands proud of the page
+       .frame-hover            the photograph drifts closer on hover */
+  .gilt,
+  .mount {
+    position: relative;
+    background: linear-gradient(150deg, var(--card-face) 40%, color-mix(in srgb, var(--stone) 40%, var(--card-face)));
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 0 var(--edge-shade),
+      0 1px 1px var(--edge-shade),
+      12px 20px 36px -28px var(--shade-deep);
+  }
+  .gilt {
+    --frame-pad: clamp(16px, 1.6vw, 22px);
+    padding: var(--frame-pad);
+  }
+  .mount {
+    --frame-pad: clamp(10px, 1.3vw, 16px);
+    padding: var(--frame-pad);
+  }
+  .gilt-inner,
+  .mount-print {
+    position: relative;
+    overflow: hidden;
+    background: var(--stone);
+  }
+  /* Rings, outward from the picture: foil trim and its lit lip, the channel
+     and its bevel, the inner moulding step, and a last fine foil line. */
+  .gilt-inner {
+    box-shadow:
+      0 0 0 1px var(--foil),
+      0 0 0 2px color-mix(in srgb, var(--foil-hi) 70%, transparent),
+      0 0 0 6px color-mix(in srgb, var(--stone) 70%, var(--card-face)),
+      -1px -1px 0 6px var(--edge-shade),
+      1px 1px 0 6px var(--highlight),
+      0 0 0 10px var(--card-face),
+      -1px -1px 0 10px var(--highlight),
+      1px 1px 0 10px var(--edge-shade),
+      0 0 0 12px color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  .mount-print {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--stone) 60%, var(--card-face)),
+      -1px -1px 0 4px var(--edge-shade),
+      1px 1px 0 4px var(--highlight);
+  }
+  .gilt-inner::after,
+  .mount-print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+      inset 2px 3px 9px var(--occlusion),
+      inset -1px -1px 0 rgb(255 250 240 / 0.16);
+  }
+  .frame-fill > .gilt-inner,
+  .frame-fill > .mount-print {
+    position: absolute;
+    inset: var(--frame-pad);
+  }
+  /* A slimmer mat for tiles in a grid. */
+  .mount-slim {
+    --frame-pad: 6px;
+  }
+  .offset-stack::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 4px 6px 8px color-mix(in srgb, var(--occlusion) 70%, transparent);
+  }
+  .frame-hover img {
+    transition: transform 1.2s var(--ease-out);
+  }
+  .frame-hover:hover img {
+    transform: scale(1.025);
+  }
+
+  /* Panel molding: a raised band framing a composition, as on a door panel.
+     The band is drawn on pseudo-elements, so the sheet shows through the field. */
+  .molding {
+    --band: 12px;
+    position: relative;
+    isolation: isolate;
+  }
+  .molding::before,
+  .molding::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .molding::before {
+    inset: 0;
+    box-shadow:
+      -1px -1px 0 var(--highlight),
+      1px 1px 0 var(--edge-shade),
+      inset 0 0 0 var(--band) color-mix(in srgb, var(--card-face) 60%, transparent),
+      3px 5px 8px -6px var(--occlusion);
+  }
+  .molding::after {
+    inset: var(--band);
+    box-shadow:
+      -1px -1px 0 var(--edge-shade),
+      1px 1px 0 var(--highlight),
+      inset 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+  @media (max-width: 639px) {
+    .molding {
+      --band: 8px;
+    }
+  }
+
+  /* Plinth: a raised panel of deeper card stock, for the closing invitation. */
+  .plinth {
+    position: relative;
+    isolation: isolate;
+    background-color: color-mix(in srgb, var(--stone) 70%, var(--card-face));
+    background-image: var(--paper);
+    background-size: 240px 240px, 1000px 1000px;
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 0 color-mix(in srgb, var(--edge-shade) 70%, transparent),
+      0 1px 1px color-mix(in srgb, var(--edge-shade) 60%, transparent),
+      12px 20px 40px -28px var(--shade-deep);
+  }
+
+  /* Menu cover: a softly debossed card with a double engraved border, like
+     the cover of a printed treatment menu, holding the services menu. */
+  .stationery {
+    position: relative;
+    isolation: isolate;
+    background: color-mix(in srgb, var(--stone) 30%, var(--background));
+    box-shadow:
+      inset 2px 3px 9px color-mix(in srgb, var(--shade) 60%, transparent),
+      inset -1px -1px 0 var(--highlight),
+      -1px -1px 0 color-mix(in srgb, var(--edge-shade) 60%, transparent),
+      1px 1px 0 var(--highlight);
+  }
+  .stationery::before,
+  .stationery::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow:
+      inset 1px 1px 0 color-mix(in srgb, var(--edge-shade) 80%, transparent),
+      1px 1px 0 var(--highlight);
+  }
+  .stationery::before {
+    inset: 12px;
+  }
+  .stationery::after {
+    inset: 18px;
+    opacity: 0.6;
+  }
+  @media (min-width: 640px) {
+    .stationery::before {
+      inset: 16px;
+    }
+    .stationery::after {
+      inset: 22px;
+    }
+  }
+
+  /* Raised paper boss: a disc of the same stock, bevelled toward the light,
+     with a fine gold ring set inside it (the header monogram). */
+  .paper-boss {
+    background: radial-gradient(circle at 35% 30%, var(--card-face), color-mix(in srgb, var(--stone) 55%, var(--card-face)) 80%);
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 1px var(--edge-shade),
+      inset 0 0 0 3px color-mix(in srgb, var(--card-face) 50%, transparent),
+      inset 0 0 0 4px color-mix(in srgb, var(--gold) 70%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent),
+      3px 5px 9px -5px var(--occlusion);
+  }
+
+  /* Gold coin for small icon links: struck foil, lit upper left. */
+  .coin {
+    color: var(--gilt-ink);
+    background: radial-gradient(circle at 32% 28%, var(--foil-hi), var(--foil) 48%, var(--foil-lo));
+    box-shadow:
+      inset 1px 1px 0 rgb(255 248 228 / 0.55),
+      inset -1px -1px 0 rgb(60 36 8 / 0.3),
+      inset 0 0 0 3px color-mix(in srgb, var(--foil) 40%, transparent),
+      2px 3px 6px -3px var(--occlusion);
+    transition: filter 0.2s ease, translate 0.25s var(--ease-out);
+  }
+  .coin:hover {
+    filter: brightness(1.06);
+    translate: 0 -1px;
+  }
+
+  /* Blind emboss for marks set on the page (the seal). */
+  .emboss-mark {
+    filter: drop-shadow(-0.6px -0.6px 0 var(--highlight)) drop-shadow(0.8px 0.8px 0 var(--edge-shade));
+  }
+
+  /* Numeral lozenge: a small pressed diamond with a gold hairline, the numeral
+     upright in its well. */
+  .lozenge-num {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--gold-ink);
+  }
+  .lozenge-num::before {
+    content: '';
+    position: absolute;
+    inset: 17%;
+    z-index: -1;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--card-face), color-mix(in srgb, var(--stone) 50%, var(--card-face)));
+    box-shadow:
+      inset 1px 1px 0 var(--highlight),
+      inset -1px -1px 0 var(--edge-shade),
+      0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent),
+      2px 2px 5px -2px var(--occlusion);
+  }
+
+  /* Relief (<Relief>): blind-embossed motifs pressed into the page behind a
+     section's content. The host section is `relief-host`. */
+  .relief-host {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .relief {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    max-width: none;
+  }
+  .relief-fade-radial {
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  }
+  .relief-fade-left {
+    -webkit-mask-image: linear-gradient(90deg, #000 15%, transparent 85%);
+    mask-image: linear-gradient(90deg, #000 15%, transparent 85%);
+  }
+  .relief-fade-right {
+    -webkit-mask-image: linear-gradient(270deg, #000 15%, transparent 85%);
+    mask-image: linear-gradient(270deg, #000 15%, transparent 85%);
+  }
+  .relief-fade-bottom {
+    -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 95%);
+    mask-image: linear-gradient(180deg, #000 25%, transparent 95%);
+  }
+  /* On a surface-toned section the embossed M takes that tone. */
+  .bg-surface .relief {
+    --relief-face: var(--surface);
+  }
+
+  /* Embossed corner ornaments (<Corners>), set just inside a framed card. */
+  .corners {
+    position: absolute;
+    inset: var(--corner-inset, 10px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .corner {
+    position: absolute;
+    width: var(--corner-size, 2.25rem);
+    height: var(--corner-size, 2.25rem);
+  }
+  .corner-tl {
+    top: 0;
+    left: 0;
+  }
+  .corner-tr {
+    top: 0;
+    right: 0;
+  }
+  .corner-bl {
+    bottom: 0;
+    left: 0;
+  }
+  .corner-br {
+    bottom: 0;
+    right: 0;
+  }
+
+  /* Header: the same cream stock as the page, a faint cotton grain, and a lower
+     edge of one recessed line under one highlight, casting a short shadow. */
+  .header-paper {
+    isolation: isolate;
+    background-color: var(--header-bg);
+    background-image:
+      linear-gradient(0deg, var(--engrave-cut) 0 1px, var(--highlight) 1px 2px, transparent 2px),
+      var(--paper);
+    background-size: auto, 240px 240px, 1000px 1000px;
+    background-repeat: no-repeat, repeat, repeat;
+  }
+  .header-paper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+    pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--shade) 70%, transparent), transparent);
+  }
+
+  /* Hairline grid cells. Per-cell borders (rather than gap-px over a filled
+     parent) so a partial last row never leaves a visible block of border. */
+  .hairline-grid {
+    @apply grid;
+  }
+  .hairline-cell {
+    margin-bottom: calc(var(--line-width) * -1);
+    margin-right: calc(var(--line-width) * -1);
+    @apply border border-border;
+    transition:
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  /* Tactile cell: on hover the card presses into the page. */
+  .hairline-cell.press:hover,
+  .hairline-cell.press:focus-visible {
+    background: color-mix(in srgb, var(--stone) 38%, var(--surface));
+    box-shadow:
+      inset 2px 2px 6px var(--shade),
+      inset -1px -1px 0 var(--highlight);
+  }
+
+  /* Stats set apart by engraved rules on wide screens. */
+  @media (min-width: 1024px) {
+    .stat-cell + .stat-cell {
+      position: relative;
+    }
+    .stat-cell + .stat-cell::before {
+      content: '';
+      position: absolute;
+      left: -1rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background:
+        linear-gradient(var(--engrave-cut), var(--engrave-cut)) 0 0 / 1px 100% no-repeat,
+        linear-gradient(var(--engrave-lip), var(--engrave-lip)) 1px 0 / 1px 100% no-repeat;
+    }
+  }
+
+  /* ─── Buttons: gilt-edged card mounts ─────────────────
+     The Milano mount (shared with Frisco), on Flower Mound's stock. One
+     chamfered silhouette, three layers that all follow it:
+       ::before        the raised card lip, lit from the upper left
+       ::after         the centre, seated a little below the lip
+       .btn-engrave    the recess edge and a fine engraved contour
+     The button itself carries only the contact shadow and the focus ring.
+       --c corner cut   --mat lip width   --i contour inset
+
+       .btn-gilt     gold-foil centre — the primary action
+       .btn-ivory    card centre with a gold contour — the quieter action
+       .btn-utility  Menu, Theme and other controls, at its smallest
+       .btn-ghost    a plain text action, no mount */
+  .btn {
+    --c: 6px;
+    --mat: 3px;
+    --i: 4px;
+    --k: var(--c);
+    --k2: calc(var(--c) - var(--mat) * 0.414);
+    --lip-angle: 155deg;
+    --center-a: color-mix(in srgb, var(--stone) 18%, var(--card-face));
+    --center-b: color-mix(in srgb, var(--stone) 38%, var(--card-face));
+    --recess: color-mix(in srgb, var(--occlusion) 38%, transparent);
+    --reflect: color-mix(in srgb, var(--highlight) 75%, transparent);
+    --cut: color-mix(in srgb, var(--edge-shade) 85%, transparent);
+    --cut-lip: var(--highlight);
+    --lift: color-mix(in srgb, var(--occlusion) 45%, transparent);
+    --sweep: var(--sheen);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    white-space: nowrap;
+    border: 0;
+    background: none;
+    color: var(--gold-ink);
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding-top: 0.08em;
+    filter: drop-shadow(0 1px 0.5px color-mix(in srgb, var(--edge-shade) 80%, transparent))
+      drop-shadow(0 3px 4px var(--lift));
+    transition:
+      color 0.2s ease,
+      filter 0.25s ease,
+      translate 0.25s var(--ease-out);
+  }
+  .btn::before,
+  .btn::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    clip-path: polygon(
+      0 var(--k),
+      var(--k) 0,
+      calc(100% - var(--k)) 0,
+      100% var(--k),
+      100% calc(100% - var(--k)),
+      calc(100% - var(--k)) 100%,
+      var(--k) 100%,
+      0 calc(100% - var(--k))
+    );
+  }
+  /* The lip: matte card, a lit top-left arris and a shaded lower-right one. */
+  .btn::before {
+    inset: 0;
+    z-index: -3;
+    background:
+      linear-gradient(180deg, var(--highlight) 0 1px, transparent 1px),
+      linear-gradient(90deg, var(--highlight) 0 1px, transparent 1px),
+      linear-gradient(0deg, var(--edge-shade) 0 1px, transparent 1px),
+      linear-gradient(270deg, var(--edge-shade) 0 1px, transparent 1px),
+      linear-gradient(
+        var(--lip-angle),
+        color-mix(in srgb, white 35%, var(--card-face)) 0%,
+        var(--card-face) 45%,
+        color-mix(in srgb, var(--stone) 45%, var(--card-face)) 100%
+      );
+  }
+  .dark .btn::before {
+    background:
+      linear-gradient(180deg, var(--highlight) 0 1px, transparent 1px),
+      linear-gradient(90deg, var(--highlight) 0 1px, transparent 1px),
+      linear-gradient(0deg, var(--edge-shade) 0 1px, transparent 1px),
+      linear-gradient(270deg, var(--edge-shade) 0 1px, transparent 1px),
+      linear-gradient(var(--lip-angle), #23201c 0%, var(--card-face) 50%, #0f0e0c 100%);
+  }
+  /* The centre: a shallow shadow under the upper lip, a faint reflected light
+     at the lower edge, a band of light (--sweep) that crosses it on hover. */
+  .btn::after {
+    --k: var(--k2);
+    inset: var(--mat);
+    z-index: -2;
+    background-image:
+      linear-gradient(105deg, transparent 38%, var(--sweep) 50%, transparent 62%),
+      linear-gradient(180deg, var(--recess) 0, transparent 5px),
+      linear-gradient(90deg, color-mix(in srgb, var(--recess) 50%, transparent) 0, transparent 4px),
+      linear-gradient(0deg, var(--reflect) 0 1px, transparent 3px),
+      linear-gradient(172deg, var(--center-a), var(--center-b));
+    background-size: 300% 100%, auto, auto, auto, auto;
+    background-position: 100% 0, 0 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    transition: background-position 0.9s var(--ease-out);
+  }
+  .btn-engrave {
+    position: absolute;
+    inset: var(--mat);
+    z-index: -1;
+    pointer-events: none;
+    filter: drop-shadow(0.75px 0.75px 0 var(--cut-lip));
+  }
+  .btn-engrave::before,
+  .btn-engrave::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  /* The recess edge, where the centre drops below the lip. */
+  .btn-engrave::before {
+    background: var(--cut);
+    clip-path: polygon(
+      evenodd,
+      0 50%,
+      0 var(--k2),
+      var(--k2) 0,
+      calc(100% - var(--k2)) 0,
+      100% var(--k2),
+      100% calc(100% - var(--k2)),
+      calc(100% - var(--k2)) 100%,
+      var(--k2) 100%,
+      0 calc(100% - var(--k2)),
+      0 50%,
+      1px 50%,
+      1px calc(1px + var(--k2) - 0.414px),
+      calc(1px + var(--k2) - 0.414px) 1px,
+      calc(100% - 1px - var(--k2) + 0.414px) 1px,
+      calc(100% - 1px) calc(1px + var(--k2) - 0.414px),
+      calc(100% - 1px) calc(100% - 1px - var(--k2) + 0.414px),
+      calc(100% - 1px - var(--k2) + 0.414px) calc(100% - 1px),
+      calc(1px + var(--k2) - 0.414px) calc(100% - 1px),
+      1px calc(100% - 1px - var(--k2) + 0.414px),
+      1px 50%
+    );
+  }
+  /* The engraved contour; gilt and ivory lay it in gold. */
+  .btn-engrave::after {
+    --j: calc(var(--k2) - 0.414 * var(--i));
+    --j1: calc(var(--j) - 0.414px);
+    background: var(--contour, var(--cut));
+    clip-path: polygon(
+      evenodd,
+      var(--i) 50%,
+      var(--i) calc(var(--i) + var(--j)),
+      calc(var(--i) + var(--j)) var(--i),
+      calc(100% - var(--i) - var(--j)) var(--i),
+      calc(100% - var(--i)) calc(var(--i) + var(--j)),
+      calc(100% - var(--i)) calc(100% - var(--i) - var(--j)),
+      calc(100% - var(--i) - var(--j)) calc(100% - var(--i)),
+      calc(var(--i) + var(--j)) calc(100% - var(--i)),
+      var(--i) calc(100% - var(--i) - var(--j)),
+      var(--i) 50%,
+      calc(var(--i) + 1px) 50%,
+      calc(var(--i) + 1px) calc(var(--i) + 1px + var(--j1)),
+      calc(var(--i) + 1px + var(--j1)) calc(var(--i) + 1px),
+      calc(100% - var(--i) - 1px - var(--j1)) calc(var(--i) + 1px),
+      calc(100% - var(--i) - 1px) calc(var(--i) + 1px + var(--j1)),
+      calc(100% - var(--i) - 1px) calc(100% - var(--i) - 1px - var(--j1)),
+      calc(100% - var(--i) - 1px - var(--j1)) calc(100% - var(--i) - 1px),
+      calc(var(--i) + 1px + var(--j1)) calc(100% - var(--i) - 1px),
+      calc(var(--i) + 1px) calc(100% - var(--i) - 1px - var(--j1)),
+      calc(var(--i) + 1px) 50%
+    );
+  }
+  .btn-arrow {
+    width: 1rem;
+    height: 0.5625rem;
+    flex-shrink: 0;
+    margin-top: -0.08em;
+    transition: translate 0.25s var(--ease-out);
+  }
+
+  /* Hover: the mount lifts a hair, the light sweeps across the centre, the
+     arrow steps forward. Press: the lip settles and the centre sinks. */
+  .btn:hover {
+    --lip-angle: 165deg;
+    --recess: color-mix(in srgb, var(--occlusion) 50%, transparent);
+    --lift: color-mix(in srgb, var(--occlusion) 70%, transparent);
+    translate: 0 -1px;
+  }
+  .btn:hover::after {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  .btn:hover .btn-arrow {
+    translate: 3px 0;
+  }
+  .btn:active:not(:disabled) {
+    --lift: transparent;
+    --recess: color-mix(in srgb, var(--occlusion) 70%, transparent);
+    --reflect: transparent;
+    translate: 0 0;
+  }
+  .btn:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+    outline-offset: 3px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    pointer-events: none;
+    opacity: 0.55;
+    filter: none;
+  }
+
+  /* Sizes: the cut, lip and contour scale together. */
+  .btn-sm {
+    --c: 5px;
+    --mat: 3px;
+    --i: 3.5px;
+    gap: 0.5rem;
+  }
+  .btn-lg {
+    --c: 7px;
+    --mat: 4px;
+    --i: 5px;
+    font-size: 0.75rem;
+  }
+
+  /* Ivory: the card mount with a gold contour; on hover the centre warms. */
+  .btn-ivory {
+    --contour: color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  .btn-ivory:hover {
+    --center-a: color-mix(in srgb, var(--gold) 7%, color-mix(in srgb, var(--stone) 14%, var(--card-face)));
+    --contour: color-mix(in srgb, var(--gold) 90%, transparent);
+  }
+
+  /* Gilt: the same mount with a gold-foil centre and a pale foil contour,
+     tooled in like a bookbinding. The label stays ivory. */
+  .btn-gilt {
+    --center-a: var(--gilt-a);
+    --center-b: var(--gilt-b);
+    --recess: rgb(40 22 2 / 0.32);
+    --reflect: rgb(255 236 200 / 0.18);
+    --cut: rgb(50 30 6 / 0.45);
+    --cut-lip: rgb(40 22 2 / 0.35);
+    --sweep: rgb(255 240 210 / 0.22);
+    --contour: linear-gradient(100deg, var(--foil) 0%, var(--foil-hi) 50%, var(--foil) 100%);
+    color: var(--gilt-ink);
+  }
+  .btn-gilt:hover {
+    --center-a: color-mix(in srgb, var(--gilt-a) 92%, white);
+    --recess: rgb(40 22 2 / 0.4);
+  }
+  .btn-gilt .btn-arrow {
+    color: var(--foil-hi);
+  }
+
+  /* Utility controls: the ivory mount at its smallest, barely any lift. */
+  .btn-utility {
+    --c: 4px;
+    --mat: 3px;
+    --i: 3px;
+    --lift: color-mix(in srgb, var(--occlusion) 22%, transparent);
+    color: var(--foreground);
+  }
+  .btn-utility:hover {
+    --lift: color-mix(in srgb, var(--occlusion) 36%, transparent);
+    color: var(--gold-ink);
+    translate: 0 0;
+  }
+
+  .btn-ghost {
+    filter: none;
+  }
+  .btn-ghost::before,
+  .btn-ghost::after,
+  .btn-ghost .btn-engrave {
+    display: none;
+  }
+  .btn-ghost:hover {
+    translate: 0 0;
+  }
+
+  /* ─── Links & controls ───────────────────────────────── */
+
+  /* Navigation: tracked capitals. A gold rule draws out from the
+     centre on hover; the current page holds it, with the seal's lozenge set
+     at its middle. Also used for filter tabs (aria-pressed). */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    padding: 0.5rem 0.125rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--foreground) 72%, transparent);
+    transition: color 0.2s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0.2em;
+    bottom: 0.125rem;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--ease-out);
+  }
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 0.1em);
+    bottom: calc(0.125rem - 2.5px);
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border: 1px solid var(--gold);
+    background: var(--background);
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.3s var(--ease-out) 0.08s;
+    z-index: 1;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'],
+  .nav-link[aria-pressed='true'] {
+    color: var(--gold-ink);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after,
+  .nav-link[aria-pressed='true']::after {
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current='page']::before,
+  .nav-link[aria-pressed='true']::before {
+    transform: rotate(45deg) scale(1);
+  }
+
+  /* Text link: tracked capitals over a gold hairline with a lit lip. */
+  .link-gold {
+    @apply inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-gold-ink transition-colors hover:text-gold;
+    padding-bottom: 4px;
+    background:
+      linear-gradient(color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--gold) 55%, transparent)) 0 calc(100% - 1px) / 100% 1px no-repeat,
+      linear-gradient(var(--highlight), var(--highlight)) 0 100% / 100% 1px no-repeat;
+  }
+  .link-gold svg {
+    transition: translate 0.2s ease;
+  }
+  .link-gold:hover svg {
+    translate: 2px 0;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[10px] uppercase tracking-[0.22em] text-muted;
+  }
+
+  /* Field: a shallow well pressed into the card. */
+  .field {
+    @apply w-full border border-border px-3 py-2.5 text-sm text-foreground transition-[border-color,box-shadow] focus:border-gold focus:outline-none;
+    background-color: color-mix(in srgb, var(--stone) 22%, var(--surface));
+    box-shadow:
+      inset 1px 1px 3px var(--shade),
+      inset -1px -1px 0 var(--highlight);
+  }
+  /* Search well: a recessed field across the menu, with a gold focus ring. */
+  .search-well {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding-inline: 1rem 0.375rem;
+    border: var(--line-width) solid var(--border);
+    background-color: color-mix(in srgb, var(--stone) 26%, var(--surface));
+    box-shadow:
+      inset 2px 2px 5px var(--shade),
+      inset -1px -1px 0 var(--highlight);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .search-well:focus-within {
+    border-color: var(--gold);
+    box-shadow:
+      inset 2px 2px 5px var(--shade),
+      inset -1px -1px 0 var(--highlight),
+      0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent);
+  }
+  .search-well input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--foreground);
+  }
+  .search-well input::placeholder {
+    color: color-mix(in srgb, var(--muted) 80%, transparent);
+  }
+  .search-well input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  /* Search hit: a soft gold wash with a foil underline. */
+  mark.hit {
+    color: inherit;
+    background: color-mix(in srgb, var(--gold) 22%, transparent);
+    border-radius: 1px;
+    box-shadow: 0 1px 0 var(--gold);
+  }
+
+  .field:focus {
+    box-shadow:
+      inset 1px 1px 3px var(--shade),
+      inset -1px -1px 0 var(--highlight),
+      0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent);
+  }
 }
