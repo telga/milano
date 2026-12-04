@@ -77,10 +77,13 @@ export default async function AboutPage() {
             </Frame>
           </div>
           <div>
-            <SectionHeading eyebrow="No. 01" title="The Salon" accent="Experience." />
+            <SectionHeading eyebrow="No. 01" title="A Fresh Breath of Air for" accent="Your Routine." />
             <p data-reveal className="lede mt-6">
               {ABOUT_INTRO}
             </p>
+            <h3 data-reveal className="t-display t-h3 mt-12">
+              Simple Essentials Done <em>Perfectly.</em>
+            </h3>
             <p data-reveal className="mt-4 text-base leading-relaxed text-muted">
               {SALON_EXPERIENCE_INTRO}
             </p>
