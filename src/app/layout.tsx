@@ -25,11 +25,7 @@ export const metadata: Metadata = {
   description:
     'Luxury nail salon in Flower Mound, TX. Manicures, pedicures, nail art, lashes, and waxing.',
   metadataBase: new URL(getSiteUrl()),
-  icons: {
-    icon: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
-    shortcut: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
-    apple: '/scraped/cropped-FAVICON-Milano-Nail-Spa-Flower-Mound.png',
-  },
+  // Icons come from app/favicon.ico, icon.png and apple-icon.png (the old site's favicon).
 }
 
 export default function RootLayout({
