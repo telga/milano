@@ -98,7 +98,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* The story, on the house green */}
+      {/* The story, on the house bronze */}
       <section className="band section-pad overflow-hidden">
         <div className="container-luxury grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <Frame variant="petal" plate className="mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none">
@@ -111,7 +111,7 @@ export default async function HomePage() {
             <h2 data-reveal className="t-display t-h2 mt-5">
               Where Passion Meets <em>Perfection.</em>
             </h2>
-            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.75] text-on-green-muted md:text-lg">
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.75] text-on-bronze-muted md:text-lg">
               {settings?.aboutText || ABOUT_TEXT}
             </p>
             <div data-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

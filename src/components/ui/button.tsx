@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * Pill buttons (see `.btn` in globals.css). "default" is the solid house
- * green (gold in dark mode), "outline" a hairline pill, "utility" the round
+ * bronze (gold in dark mode), "outline" a hairline pill, "utility" the round
  * header controls.
  */
 const buttonVariants = cva('btn', {

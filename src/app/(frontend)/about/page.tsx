@@ -150,7 +150,7 @@ export default async function AboutPage() {
               smileofcompassion.com <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
-          <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-on-green-muted">
+          <div className="space-y-5 text-[1.0625rem] leading-[1.75] text-on-bronze-muted">
             {CHARITY_STORY.map((paragraph) => (
               <p data-reveal key={paragraph.slice(0, 40)}>
                 {paragraph}

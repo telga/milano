@@ -10,7 +10,7 @@ export function Wordmark({ className, inverted }: { className?: string; inverted
         aria-hidden
         className={cn(
           'petal flex h-10 w-10 items-center justify-center border font-display text-xl leading-none [--petal:1rem_0.15rem]',
-          inverted ? 'border-on-green/40 text-on-green' : 'border-gold/60 text-gold-ink',
+          inverted ? 'border-on-bronze/40 text-on-bronze' : 'border-gold/60 text-gold-ink',
         )}
       >
         M
@@ -19,7 +19,7 @@ export function Wordmark({ className, inverted }: { className?: string; inverted
         <span
           className={cn(
             'font-display text-[1.625rem] font-semibold tracking-[0.01em]',
-            inverted ? 'text-on-green' : 'text-foreground',
+            inverted ? 'text-on-bronze' : 'text-foreground',
           )}
         >
           Milano
@@ -27,7 +27,7 @@ export function Wordmark({ className, inverted }: { className?: string; inverted
         <span
           className={cn(
             'mt-1 text-xs font-medium uppercase tracking-[0.16em]',
-            inverted ? 'text-on-green-muted' : 'text-muted',
+            inverted ? 'text-on-bronze-muted' : 'text-muted',
           )}
         >
           Nail Spa · Flower Mound

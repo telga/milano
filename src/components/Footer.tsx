@@ -34,7 +34,7 @@ export function Footer({
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <Wordmark inverted />
-            <p className="t-display t-h3 mt-8 max-w-sm text-on-green">
+            <p className="t-display t-h3 mt-8 max-w-sm text-on-bronze">
               The original Milano, <em>since 2023.</em>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -45,25 +45,25 @@ export function Footer({
 
           <div>
             <p className="eyebrow">Visit</p>
-            <ul className="mt-5 space-y-3 text-base text-on-green-muted">
+            <ul className="mt-5 space-y-3 text-base text-on-bronze-muted">
               <li>
                 <a
                   href={BUSINESS.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-start gap-1.5 text-on-green hover:underline"
+                  className="inline-flex items-start gap-1.5 text-on-bronze hover:underline"
                 >
                   {address}
                   <ArrowUpRight className="mt-1 h-4 w-4 shrink-0" aria-hidden />
                 </a>
               </li>
               <li>
-                <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-on-green hover:underline">
+                <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-on-bronze hover:underline">
                   {phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center break-all hover:text-on-green hover:underline">
+                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center break-all hover:text-on-bronze hover:underline">
                   {email}
                 </a>
               </li>
@@ -77,7 +77,7 @@ export function Footer({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-on-green-muted transition-colors hover:text-on-green"
+                    className="inline-flex min-h-11 items-center text-base text-on-bronze-muted transition-colors hover:text-on-bronze"
                   >
                     {link.label}
                   </Link>
@@ -87,16 +87,16 @@ export function Footer({
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-on-green-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-on-bronze-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {BUSINESS.name}</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
-            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-on-green">
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-on-bronze">
               Privacy Policy
             </Link>
-            <Link href="/terms-of-service" className="inline-flex min-h-11 items-center hover:text-on-green">
+            <Link href="/terms-of-service" className="inline-flex min-h-11 items-center hover:text-on-bronze">
               Terms of Service
             </Link>
-            <a href="https://briangn.runs-on.dev" className="inline-flex min-h-11 items-center hover:text-on-green">
+            <a href="https://briangn.runs-on.dev" className="inline-flex min-h-11 items-center hover:text-on-bronze">
               Site by Brian Nguyen
             </a>
           </p>

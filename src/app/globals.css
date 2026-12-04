@@ -4,7 +4,7 @@
  * Milano Flower Mound — "The Original"
  *
  * The first Milano, so the house style reads as an heirloom kept current:
- * bone paper and deep bottle-green ink, gold used sparingly as a hallmark,
+ * bone paper and deep bronze ink, gold used sparingly as a hallmark,
  * arched windows for photographs, and ledger numbering ("No. 01") for
  * chapters. Flat surfaces, no faux emboss. Cormorant for display, DM Sans for
  * reading, sized for phones first.
@@ -25,15 +25,15 @@
   /* Gold for small type: deep enough to pass contrast on bone. */
   --gold-ink: #7a5717;
 
-  /* The house green: bands, primary actions. */
-  --green: #26392e;
-  --green-deep: #1b2a21;
-  --on-green: #f3ecdf;
-  --on-green-muted: #c3c9bd;
+  /* The house bronze: bands, primary actions. */
+  --bronze: #4a331d;
+  --bronze-deep: #36240f;
+  --on-bronze: #f6eddc;
+  --on-bronze-muted: #dccaa9;
 
-  --primary: var(--green);
-  --primary-hover: var(--green-deep);
-  --on-primary: var(--on-green);
+  --primary: var(--bronze);
+  --primary-hover: var(--bronze-deep);
+  --on-primary: var(--on-bronze);
 
   --shadow-soft: 0 24px 60px -24px rgb(31 28 24 / 0.28);
   /* Elevation: things sit at three heights above the paper. */
@@ -47,23 +47,23 @@
 }
 
 .dark {
-  --background: #121412;
-  --surface: #1a1d1a;
+  --background: #14110d;
+  --surface: #1d1914;
   --foreground: #eee8dd;
   --muted: #aca497;
   --border: #2f342f;
   --border-strong: #4a5049;
-  --stone: #242824;
+  --stone: #2a241b;
 
   --gold: #c9a45c;
   --gold-light: #dcbd7f;
   --gold-dark: #a8843d;
   --gold-ink: #d4b06c;
 
-  --green: #1c2b22;
-  --green-deep: #142019;
-  --on-green: #eee8dd;
-  --on-green-muted: #aeb6aa;
+  --bronze: #2c2014;
+  --bronze-deep: #20170d;
+  --on-bronze: #eee8dd;
+  --on-bronze-muted: #c9b89b;
 
   --primary: #c9a45c;
   --primary-hover: #dcbd7f;
@@ -87,9 +87,9 @@
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
   --color-gold-ink: var(--gold-ink);
-  --color-green: var(--green);
-  --color-on-green: var(--on-green);
-  --color-on-green-muted: var(--on-green-muted);
+  --color-bronze: var(--bronze);
+  --color-on-bronze: var(--on-bronze);
+  --color-on-bronze-muted: var(--on-bronze-muted);
   --font-sans: var(--font-dm-sans);
   --font-display: var(--font-cormorant);
 }
@@ -109,7 +109,7 @@ body {
   line-height: 1.6;
 }
 
-/* Ambient light: a warm pool from the upper right and a green shade low left,
+/* Ambient light: a warm pool from the upper right and a bronze shade low left,
    fixed to the window so the page scrolls through the light. */
 body::before {
   content: '';
@@ -119,7 +119,7 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(55rem 38rem at 92% -8%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 70%),
-    radial-gradient(48rem 36rem at -8% 108%, color-mix(in srgb, var(--green) 11%, transparent), transparent 70%);
+    radial-gradient(48rem 36rem at -8% 108%, color-mix(in srgb, var(--bronze) 11%, transparent), transparent 70%);
 }
 
 .theme-image-dark {
@@ -268,20 +268,20 @@ html.reveal-on [data-reveal-frame]:not(.is-in) {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
 
-  /* A full-bleed band in the house green, lit from the top and shaded low,
+  /* A full-bleed band in the house bronze, lit from the top and shaded low,
      with the paper above casting onto it. */
   .band {
     position: relative;
     background:
       radial-gradient(70rem 36rem at 15% -10%, rgb(255 255 255 / 0.07), transparent 65%),
       radial-gradient(60rem 32rem at 100% 110%, rgb(0 0 0 / 0.28), transparent 70%),
-      var(--green);
+      var(--bronze);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.06),
       inset 0 36px 50px -44px rgb(0 0 0 / 0.6);
-    color: var(--on-green);
-    --muted: var(--on-green-muted);
-    --border: color-mix(in srgb, var(--on-green) 18%, transparent);
+    color: var(--on-bronze);
+    --muted: var(--on-bronze-muted);
+    --border: color-mix(in srgb, var(--on-bronze) 18%, transparent);
     --gold-ink: var(--gold-light);
   }
 
@@ -400,7 +400,7 @@ html.reveal-on [data-reveal-frame]:not(.is-in) {
     inset: 0;
     z-index: -1;
     border-radius: var(--r);
-    background: var(--plate, var(--green));
+    background: var(--plate, var(--bronze));
     translate: 0.875rem 0.875rem;
   }
   .band .frame-plate {
@@ -533,10 +533,10 @@ html.reveal-on [data-reveal-frame]:not(.is-in) {
     border-color: var(--foreground);
     background: color-mix(in srgb, var(--foreground) 5%, transparent);
   }
-  /* On the green band the primary reverses to paper. */
+  /* On the bronze band the primary reverses to paper. */
   .band .btn-primary {
-    background: var(--on-green);
-    color: var(--green);
+    background: var(--on-bronze);
+    color: var(--bronze);
   }
   .band .btn-primary:hover {
     background: #fff;
@@ -546,8 +546,8 @@ html.reveal-on [data-reveal-frame]:not(.is-in) {
     color: #141612;
   }
   .band .btn-outline {
-    border-color: color-mix(in srgb, var(--on-green) 45%, transparent);
-    color: var(--on-green);
+    border-color: color-mix(in srgb, var(--on-bronze) 45%, transparent);
+    color: var(--on-bronze);
   }
   .btn-utility {
     color: var(--foreground);
