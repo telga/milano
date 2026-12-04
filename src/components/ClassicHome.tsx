@@ -15,6 +15,7 @@ import { HomeHero, PageHero, SlotImage } from '@/components/SiteImage'
 import { SectionHeading } from '@/components/SectionHeading'
 import { SocialLinks } from '@/components/SocialLinks'
 import { StatsRow } from '@/components/StatsRow'
+import { LOGO_SRC } from '@/components/Wordmark'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS } from '@/lib/constants'
 import { ABOUT_TEXT, SALON_EXPERIENCE } from '@/lib/siteCopy'
@@ -63,7 +64,7 @@ export async function ClassicHome() {
     ? getMediaUrl(settings.logo)
     : slots.logo?.image
       ? getMediaUrl(slots.logo.image)
-      : undefined
+      : LOGO_SRC
 
   const phone = settings?.phone || BUSINESS.phone
   const email = settings?.email || BUSINESS.email

@@ -35,14 +35,6 @@ export function Footer({
       <div className="container-luxury py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
           <div>
-            {/* eslint-disable-next-line @next/next/no-img-element -- small fixed brand mark */}
-            <img
-              src="/scraped/Logo-Milano-Nail-Spa-Flower.png"
-              alt=""
-              width={72}
-              height={72}
-              className="mb-6 h-[72px] w-[72px]"
-            />
             <Wordmark inverted />
             <p className="t-display t-h3 mt-8 max-w-sm text-on-bronze">
               The original Milano, <em>since 2023.</em>

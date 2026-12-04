@@ -1,20 +1,16 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { cn } from '@/lib/utils'
 
-/** "Milano" over a small-caps locality line, with the founding mark. */
+/** The salon's logo from the original site (gold seal, transparent background). */
+export const LOGO_SRC = '/scraped/Logo-Milano-Nail-Spa-Flower.png'
+
+/** The original Milano logo beside "Milano" over a small-caps locality line. */
 export function Wordmark({ className, inverted }: { className?: string; inverted?: boolean }) {
   return (
     <Link href="/" className={cn('group inline-flex min-h-11 items-center gap-3', className)}>
-      <span
-        aria-hidden
-        className={cn(
-          'petal flex h-10 w-10 items-center justify-center border font-display text-xl leading-none [--petal:1rem_0.15rem]',
-          inverted ? 'border-on-bronze/40 text-on-bronze' : 'border-gold/60 text-gold-ink',
-        )}
-      >
-        M
-      </span>
+      <Image src={LOGO_SRC} alt="" width={48} height={48} priority className="h-12 w-12 shrink-0" />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
