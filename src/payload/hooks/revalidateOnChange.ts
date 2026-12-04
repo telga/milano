@@ -1,47 +1,30 @@
-import type { CollectionAfterChangeHook, GlobalAfterChangeHook } from 'payload'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from 'payload'
 
-import { getSiteUrl } from '@/lib/siteUrl'
-
-const REVALIDATE_COLLECTIONS = new Set([
-  'site-image-slots',
-  'service-categories',
-  'services',
-  'promotions',
-  'specialties',
-  'reviews',
-  'gallery-items',
-  'blog-posts',
-  'popup-announcements',
-  'media',
-])
-
-const revalidate = async (tags: string[]) => {
-  const secret = process.env.REVALIDATION_SECRET
-  const baseUrl = getSiteUrl()
-
-  if (!secret) return
-
+/**
+ * Admin saves run inside Next route handlers, so purge the cache in-process.
+ * The previous self-POST to /api/revalidate silently did nothing whenever
+ * REVALIDATION_SECRET or NEXT_PUBLIC_SERVER_URL was unset or wrong.
+ */
+const revalidate = (tags: string[]) => {
   try {
-    await fetch(`${baseUrl}/api/revalidate`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-revalidation-secret': secret,
-      },
-      body: JSON.stringify({ tags }),
-    })
+    tags.forEach((tag) => revalidateTag(tag))
+    revalidatePath('/', 'layout')
   } catch {
-    // Non-fatal during local dev
+    // Outside a Next request (seed scripts via tsx) there is no cache to purge.
   }
 }
 
 export const revalidateOnChange: CollectionAfterChangeHook = ({ collection, doc }) => {
-  if (!REVALIDATE_COLLECTIONS.has(collection.slug)) return doc
+  revalidate(['site-content', collection.slug])
+  return doc
+}
 
-  void revalidate(['site-content', collection.slug])
+export const revalidateOnDelete: CollectionAfterDeleteHook = ({ collection, doc }) => {
+  revalidate(['site-content', collection.slug])
   return doc
 }
 
 export const revalidateGlobalOnChange: GlobalAfterChangeHook = ({ global }) => {
-  void revalidate(['site-content', global.slug])
+  revalidate(['site-content', global.slug])
 }

@@ -2,7 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { authenticated } from '@/payload/access'
 import { friendlyList, photoCell, slugify } from '@/payload/adminFields'
-import { revalidateOnChange } from '@/payload/hooks/revalidateOnChange'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 import { getSiteUrl } from '@/lib/siteUrl'
 
 const ensurePublishedAt: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
@@ -128,5 +128,6 @@ export const BlogPosts: CollectionConfig = {
   hooks: {
     beforeChange: [ensurePublishedAt],
     afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
 }

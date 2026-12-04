@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { anyone, authenticated, hideFromEditors } from '@/payload/access'
 import { friendlyList } from '@/payload/adminFields'
 import { cloudinaryDeliveryUrl } from '@/lib/cloudinary/config'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -35,6 +36,10 @@ export const Media: CollectionConfig = {
       }
       return d.url || null
     },
+  },
+  hooks: {
+    afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {

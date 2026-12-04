@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/payload/access'
 import { displayOrderField, friendlyList, publishedCheckbox } from '@/payload/adminFields'
-import { revalidateOnChange } from '@/payload/hooks/revalidateOnChange'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
@@ -63,5 +63,6 @@ export const Reviews: CollectionConfig = {
   ],
   hooks: {
     afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
 }

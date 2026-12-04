@@ -2,7 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/payload/access'
 import { friendlyList, yesNoCell } from '@/payload/adminFields'
-import { revalidateOnChange } from '@/payload/hooks/revalidateOnChange'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 /**
  * The website requires both `active` and `published`. Staff only see one switch,
@@ -191,5 +191,6 @@ export const PopupAnnouncements: CollectionConfig = {
   hooks: {
     beforeChange: [mirrorPublishedToActive],
     afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
 }

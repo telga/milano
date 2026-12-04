@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/payload/access'
 import { displayOrderField, friendlyList, photoCell, publishedCheckbox } from '@/payload/adminFields'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 export const Promotions: CollectionConfig = {
   slug: 'promotions',
@@ -23,6 +24,10 @@ export const Promotions: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
+  },
+  hooks: {
+    afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {
