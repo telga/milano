@@ -47,7 +47,7 @@ export function BookingStaffStep({
           </span>
           <span>
             <span className="block text-sm font-medium">I&apos;ll choose my staff</span>
-            <span className="mt-1 block text-xs text-muted">Pick your preferred technician</span>
+            <span className="mt-1 block text-sm text-muted">Pick your preferred technician</span>
           </span>
         </button>
 
@@ -69,7 +69,7 @@ export function BookingStaffStep({
           </span>
           <span>
             <span className="block text-sm font-medium">Any available staff</span>
-            <span className="mt-1 block text-xs text-muted">First opening that fits your time</span>
+            <span className="mt-1 block text-sm text-muted">First opening that fits your time</span>
           </span>
         </button>
       </div>

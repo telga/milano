@@ -7,9 +7,9 @@ import type { SiteImageSlot } from '@/payload-types'
 export function LegalPage({ doc, slot }: { doc: LegalDocument; slot?: SiteImageSlot | null }) {
   return (
     <>
-      <PageHero title={doc.title} subtitle="Milano Nail Spa Flower Mound" slot={slot} />
-      <section className="sheet section-pad">
-        <div className="container-luxury max-w-3xl space-y-4 leading-relaxed text-muted">
+      <PageHero eyebrow="Policies" title={doc.title} subtitle="Milano Nail Spa Flower Mound" slot={slot} />
+      <section className="section-pad">
+        <div className="container-luxury prose-heirloom max-w-3xl space-y-5">
           {doc.blocks.map((block, i) => {
             const text = (
               <>
@@ -17,7 +17,7 @@ export function LegalPage({ doc, slot }: { doc: LegalDocument; slot?: SiteImageS
                 {block.link && (
                   <>
                     {' '}
-                    <Link href={block.link.href} className="text-gold hover:underline">
+                    <Link href={block.link.href} className="text-gold-ink underline underline-offset-4">
                       {block.link.label}
                     </Link>
                   </>
@@ -26,20 +26,20 @@ export function LegalPage({ doc, slot }: { doc: LegalDocument; slot?: SiteImageS
             )
             if (block.type === 'h2')
               return (
-                <h2 key={i} className="t-display pt-6 text-2xl text-foreground">
+                <h2 key={i} className="t-display t-h3 pt-8 text-foreground">
                   {text}
                 </h2>
               )
             if (block.type === 'h3')
               return (
-                <h3 key={i} className="pt-2 text-sm uppercase tracking-[0.18em] text-gold-ink">
+                <h3 key={i} className="pt-2 text-lg font-medium text-foreground">
                   {text}
                 </h3>
               )
             if (block.type === 'li')
               return (
                 <p key={i} className="flex gap-3">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                  <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
                   <span>{text}</span>
                 </p>
               )

@@ -39,7 +39,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <Header bookingHref={bookingHref} hiddenNavigationItems={hiddenNavigationItems} />
+      <Header bookingHref={bookingHref} phone={phone} hiddenNavigationItems={hiddenNavigationItems} />
       <main>{children}</main>
       <Footer
         phone={phone}

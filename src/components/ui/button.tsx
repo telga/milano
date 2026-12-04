@@ -1,30 +1,28 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { Slot, Slottable } from '@radix-ui/react-slot'
+import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
 /**
- * Buttons are gilt-edged card mounts (see `.btn` in globals.css): one
- * chamfered silhouette, a raised card lip, a recessed centre and an engraved
- * contour. "default" is the gold-foil mount, "outline" the ivory card mount
- * with a gold contour, "utility" the same mount at its smallest for header
- * controls.
+ * Pill buttons (see `.btn` in globals.css). "default" is the solid house
+ * green (gold in dark mode), "outline" a hairline pill, "utility" the round
+ * header controls.
  */
 const buttonVariants = cva('btn', {
   variants: {
     variant: {
-      default: 'btn-gilt',
-      outline: 'btn-ivory',
-      ghost: 'btn-ghost text-foreground hover:text-gold',
-      slate: 'btn-gilt',
+      default: 'btn-primary',
+      outline: 'btn-outline',
+      ghost: 'btn-ghost',
+      slate: 'btn-primary',
       utility: 'btn-utility',
     },
     size: {
-      default: 'h-11 px-8',
-      sm: 'btn-sm h-9 px-5',
-      lg: 'btn-lg h-12 px-10',
-      icon: 'h-9 w-9 p-0',
+      default: 'min-h-12 px-7',
+      sm: 'min-h-11 px-5 text-sm',
+      lg: 'min-h-14 px-8 text-base',
+      icon: 'h-11 w-11 p-0',
     },
   },
   defaultVariants: {
@@ -39,15 +37,9 @@ export interface ButtonProps
   asChild?: boolean
 }
 
-export function Button({ className, variant, size, asChild = false, children, ...props }: ButtonProps) {
+export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : 'button'
-  return (
-    <Comp className={cn(buttonVariants({ variant, size, className }))} {...props}>
-      {/* The engraved contour layer; with asChild it is merged into the child. */}
-      <span aria-hidden className="btn-engrave" />
-      <Slottable>{children}</Slottable>
-    </Comp>
-  )
+  return <Comp className={cn(buttonVariants({ variant, size, className }))} {...props} />
 }
 
 export { buttonVariants }

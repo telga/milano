@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
-import { X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 import { getMediaAlt, getMediaUrl } from '@/lib/media'
 import type { GalleryItem } from '@/payload-types'
@@ -54,10 +54,16 @@ export function GalleryGrid({
     return typeof limit === 'number' ? next.slice(0, limit) : next
   }, [items, filter, showFilters, limit])
 
+  const count = filtered.length
+  const step = (delta: number) =>
+    setActiveIndex((i) => (i === null ? i : (i + delta + count) % count))
+
   useEffect(() => {
     if (activeIndex === null) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveIndex(null)
+      if (e.key === 'ArrowRight') setActiveIndex((i) => (i === null ? i : (i + 1) % count))
+      if (e.key === 'ArrowLeft') setActiveIndex((i) => (i === null ? i : (i - 1 + count) % count))
     }
     window.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
@@ -66,7 +72,7 @@ export function GalleryGrid({
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prev
     }
-  }, [activeIndex])
+  }, [activeIndex, count])
 
   if (!items.length) {
     return <p className="text-center text-muted">Gallery photos coming soon.</p>
@@ -75,14 +81,14 @@ export function GalleryGrid({
   return (
     <>
       {showFilters && (
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:mb-10 sm:gap-x-6">
+        <div className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:mb-10 sm:flex-wrap sm:px-0">
           {FILTERS.map((item) => (
             <button
               key={item.value}
               type="button"
               onClick={() => setFilter(item.value)}
               aria-pressed={filter === item.value}
-              className="nav-link text-[10px] tracking-[0.24em]"
+              className="chip"
             >
               {item.label}
             </button>
@@ -93,7 +99,7 @@ export function GalleryGrid({
       {filtered.length === 0 ? (
         <p className="text-center text-muted">No gallery photos in this category yet.</p>
       ) : (
-        <div className={cn('grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3', className)}>
+        <div className={cn('grid grid-flow-dense grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4', className)}>
           {filtered.map((item, index) => {
             const src = getMediaUrl(item.image)
             const alt = getMediaAlt(item.image, item.caption || 'Gallery image')
@@ -102,16 +108,21 @@ export function GalleryGrid({
                 key={item.id}
                 data-reveal
                 type="button"
-                className="mount mount-slim frame-fill frame-hover aspect-square focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                aria-label={`Open photo ${index + 1} of ${filtered.length}`}
+                className={cn(
+                  'photo rounded-md',
+                  // Every fifth photo takes a tall slot so the wall reads as a mosaic, not a grid.
+                  index % 5 === 0 ? 'row-span-2 aspect-[1/2]' : 'aspect-square',
+                )}
                 onClick={() => setActiveIndex(index)}
               >
-                <span className="mount-print block">
+                <span className="absolute inset-0">
                   <Image
                     src={src}
                     alt={alt}
                     fill
                     className="object-cover"
-                    sizes="(max-width:768px) 50vw, 33vw"
+                    sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw"
                   />
                 </span>
               </button>
@@ -125,22 +136,49 @@ export function GalleryGrid({
           className="animate-fade-in fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
           role="dialog"
           aria-modal="true"
+          aria-label="Photo viewer"
           onClick={() => setActiveIndex(null)}
         >
           <button
             type="button"
-            className="absolute right-4 top-4 text-white hover:text-gold"
+            className="absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full text-white hover:bg-white/10"
             onClick={() => setActiveIndex(null)}
-            aria-label="Close lightbox"
+            aria-label="Close photo"
           >
-            <X className="h-8 w-8" />
+            <X className="h-7 w-7" />
           </button>
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                className="absolute bottom-6 left-1/2 flex h-12 w-12 -translate-x-[120%] items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 sm:bottom-auto sm:left-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  step(-1)
+                }}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                type="button"
+                className="absolute bottom-6 left-1/2 flex h-12 w-12 translate-x-[20%] items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 sm:bottom-auto sm:left-auto sm:right-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  step(1)
+                }}
+                aria-label="Next photo"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
           <Image
             src={getMediaUrl(filtered[activeIndex].image)}
             alt={getMediaAlt(filtered[activeIndex].image)}
             width={1200}
             height={1600}
-            className="max-h-[90vh] w-auto object-contain"
+            className="max-h-[78vh] w-auto rounded-sm object-contain sm:max-h-[88vh]"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

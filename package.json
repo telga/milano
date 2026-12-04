@@ -15,7 +15,6 @@
     "seed": "tsx scripts/seed-content.ts",
     "fix:images": "tsx scripts/fix-image-slots.ts",
     "probe:abc-booking": "tsx scripts/probe-abc-booking.ts",
-    "render:textures": "tsx scripts/render-textures.ts",
     "test:unit": "tsx --test tests/unit/**/*.test.ts",
     "test:e2e": "playwright test"
   },

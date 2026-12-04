@@ -383,7 +383,7 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
             </div>
           )}
 
-          <p className="mt-8 text-center text-xs leading-relaxed text-muted lg:hidden">
+          <p className="mt-8 text-center text-sm leading-relaxed text-muted lg:hidden">
             Appointments are confirmed by SMS from Milano Nail Spa.
           </p>
         </div>

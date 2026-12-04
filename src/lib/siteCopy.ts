@@ -46,6 +46,9 @@ export const DISTINCTIVE_FEATURES = [
   'Eyelash extensions and professional waxing, from eyebrow shaping to full-body waxing',
 ]
 
+/** The charity's site, linked from the WordPress post. */
+export const CHARITY_URL = 'http://www.smileofcompassion.com/'
+
 /** Blog post charity section (Smile of Compassion Projects). */
 export const CHARITY_STORY = [
   'Above all, a substantial portion of our proceeds is dedicated to charitable endeavors. LEO Company, the owner of Milano Nail Spa in Flower Mound, is affiliated with a group of friends who shared refuge in a Malaysian camp more than 35 years ago. Ten years ago, we established the non-profit organization Smile of Compassion Projects, dedicated to helping disadvantaged communities throughout Vietnam.',

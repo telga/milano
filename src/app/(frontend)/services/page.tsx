@@ -1,17 +1,11 @@
 import { BookButton } from '@/components/BookButton'
-import { PageHero } from '@/components/SiteImage'
-import { Relief } from '@/components/Relief'
 import { SectionHeading } from '@/components/SectionHeading'
 import { ServiceAccordion } from '@/components/ServiceAccordion'
 import { ServiceIconGrid } from '@/components/ServiceIconGrid'
+import { PageHero } from '@/components/SiteImage'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS } from '@/lib/constants'
-import {
-  getServiceCategories,
-  getServicesByCategory,
-  getSiteSettings,
-  getSlotsMapSafe,
-} from '@/lib/data'
+import { getServiceCategories, getServicesByCategory, getSiteSettings, getSlotsMapSafe } from '@/lib/data'
 import { buildPageMetadata } from '@/lib/seo'
 
 export const revalidate = 60
@@ -33,36 +27,34 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <PageHero title="Services" subtitle="We Have Many Services" slot={slots['services-hero']} />
+      <PageHero
+        eyebrow="The Menu"
+        title="Services"
+        subtitle="Every ritual we offer, from express manicures to the Champagne & Rose volcano pedicure."
+        slot={slots['services-hero']}
+      >
+        <BookButton bookingHref={bookingHref} label="Book Appointment" className="w-full sm:w-auto" />
+      </PageHero>
 
-      <section className="sheet relief-host section-pad">
-        <Relief variant="panel" className="-right-96 -top-40 w-[46rem] lg:-right-72 lg:w-[56rem]" />
+      <section className="section-pad">
         <div className="container-luxury">
           <SectionHeading
+            eyebrow="No. 01 — Index"
             title="Excellence in Every"
             accent="Service."
-            aside={
-              <p className="max-w-xl text-sm leading-relaxed text-muted">
-                Browse our full treatment menu, then book the service that fits your style.
-              </p>
-            }
+            aside={<p className="lede">Choose a category to jump straight to it in the full menu below.</p>}
             className="mb-10"
           />
-          <ServiceIconGrid
-            categories={categories}
-            hideIcons={settings?.hideServiceCardIcons || false}
-          />
+          <ServiceIconGrid categories={categories} hideIcons={settings?.hideServiceCardIcons || false} />
         </div>
       </section>
 
-      <section id="menu" className="sheet scroll-mt-28 section-pad">
+      <section id="menu" className="border-t border-border bg-surface section-pad">
         <div className="container-luxury max-w-4xl">
-          <div data-reveal className="stationery px-5 py-10 sm:px-12 sm:py-14 md:px-16">
-            <SectionHeading title="Complete" accent="Menu." className="mb-10" />
-            <ServiceAccordion groups={groups} searchable phone={settings?.phone || BUSINESS.phone} />
-          </div>
-          <div className="mt-12 text-center">
-            <BookButton bookingHref={bookingHref} label="Book Appointment" />
+          <SectionHeading eyebrow="No. 02 — Every Ritual" title="Complete" accent="Menu." className="mb-10" />
+          <ServiceAccordion groups={groups} searchable phone={settings?.phone || BUSINESS.phone} />
+          <div className="mt-12 flex justify-center">
+            <BookButton bookingHref={bookingHref} size="lg" label="Book Appointment" className="w-full sm:w-auto" />
           </div>
         </div>
       </section>

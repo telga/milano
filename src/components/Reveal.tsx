@@ -13,7 +13,7 @@ import { useLayoutEffect, useRef } from 'react'
  *   data-reveal-frame  a picture frame: it rises a little further while its
  *                      photograph settles from a slight enlargement
  *
- * The page opener (`data-load`, `.load-frame`) is animated by CSS from the very
+ * The page opener (`data-load`, `.load-photo`) is animated by CSS from the very
  * first paint instead, so the hero never waits on JavaScript.
  *
  * Content is visible in the server HTML. On the first load anything already on
@@ -47,7 +47,7 @@ function play(nodes: HTMLElement[], start = 0) {
       { duration: ((compact ? 0.65 : 0.9) + (frame ? 0.2 : 0)) * 1000, delay, easing: EASE, fill: 'backwards' },
     )
 
-    const photo = frame ? node.querySelector<HTMLElement>('.gilt-inner img, .mount-print img') : null
+    const photo = frame ? node.querySelector<HTMLElement>('.photo img') : null
     photo?.animate([{ transform: `scale(${compact ? 1.04 : 1.08})` }, { transform: 'scale(1)' }], {
       duration: compact ? 1100 : 1600,
       delay,

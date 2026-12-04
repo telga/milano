@@ -49,36 +49,19 @@ export function AboutConnect({ links, className }: AboutConnectProps) {
   const instagram = links?.find((link) => link.platform === 'instagram')?.url
 
   const actions: Action[] = [
-    facebook
-      ? {
-          key: 'facebook',
-          label: 'Facebook',
-          href: facebook,
-          icon: <FacebookIcon className="h-4 w-4" />,
-        }
-      : null,
+    facebook ? { key: 'facebook', label: 'Facebook', href: facebook, icon: <FacebookIcon className="h-4 w-4" /> } : null,
     instagram
-      ? {
-          key: 'instagram',
-          label: 'Instagram',
-          href: instagram,
-          icon: <InstagramIcon className="h-4 w-4" />,
-        }
+      ? { key: 'instagram', label: 'Instagram', href: instagram, icon: <InstagramIcon className="h-4 w-4" /> }
       : null,
-    {
-      key: 'maps',
-      label: 'Google Maps',
-      href: BUSINESS.mapsUrl,
-      icon: <MapPin className="h-4 w-4" aria-hidden />,
-    },
+    { key: 'maps', label: 'Google Maps', href: BUSINESS.mapsUrl, icon: <MapPin className="h-4 w-4" aria-hidden /> },
   ].filter(Boolean) as Action[]
 
   if (!actions.length) return null
 
   return (
-    <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center', className)}>
+    <div className={cn('flex flex-wrap gap-3', className)}>
       {actions.map((action) => (
-        <Button key={action.key} asChild variant="outline" className="w-full gap-2.5 px-6 sm:w-auto">
+        <Button key={action.key} asChild variant="outline">
           <a href={action.href} target="_blank" rel="noopener noreferrer">
             {action.icon}
             {action.label}

@@ -1,11 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Clock, MapPin, Phone } from 'lucide-react'
 
 import { BookButton } from '@/components/BookButton'
-import { Frame } from '@/components/Frame'
-import { Relief } from '@/components/Relief'
-import { SealBadge } from '@/components/SealBadge'
+import { BUSINESS } from '@/lib/constants'
 import { getMediaAlt, getMediaUrl } from '@/lib/media'
 import { load } from '@/lib/motion'
 import type { SiteImageSlot } from '@/payload-types'
@@ -60,100 +58,67 @@ export function SlotImage({
   )
 }
 
-type FeatureTileProps = {
-  href: string
-  title: string
-  subtitle?: string
-  slot?: SiteImageSlot | null
-  fallbackSrc?: string
-}
-
-export function FeatureTile({ href, title, subtitle, slot, fallbackSrc }: FeatureTileProps) {
-  return (
-    <Link href={href} className="group relative aspect-[4/5] overflow-hidden border border-border">
-      <SlotImage slot={slot} fallbackSrc={fallbackSrc} sizes="(max-width:768px) 50vw, 25vw" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--overlay-strong)] via-[var(--overlay)]/35 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-5">
-        <p className="t-display text-xl text-foreground transition-colors group-hover:text-gold">
-          {title}
-        </p>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-        <span className="link-gold mt-3 opacity-0 transition-opacity group-hover:opacity-100">
-          View Details <ArrowRight className="h-3 w-3" />
-        </span>
-      </div>
-    </Link>
-  )
-}
-
 type PageHeroProps = {
   title: string
   subtitle?: string
+  /** Small label above the title. */
+  eyebrow?: string
   slot?: SiteImageSlot | null
   fallbackSrc?: string
   children?: React.ReactNode
-  size?: 'compact' | 'full'
 }
 
+/** Inner-page opener: the title on the paper, the photograph in an arched window. */
 export function PageHero({
   title,
   subtitle,
+  eyebrow = 'Milano · Flower Mound',
   slot,
   fallbackSrc,
   children,
-  size = 'compact',
 }: PageHeroProps) {
-  const isCompact = size === 'compact'
-
   return (
-    <section
-      className={cn(
-        'relative flex items-end overflow-hidden border-b border-border',
-        isCompact ? 'min-h-[15rem] max-h-[360px]' : 'min-h-[20rem] md:min-h-[52vh]',
-      )}
-    >
-      <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="100vw" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--overlay-strong)] via-[var(--overlay)] to-transparent" />
-      <div
-        className={cn('container-luxury relative', isCompact ? 'py-10 md:py-16' : 'py-12 md:py-20')}
-      >
-        <h1
-          {...load(0)}
-          className={cn(
-            't-display max-w-3xl text-foreground',
-            isCompact ? 'text-[1.875rem] sm:text-4xl md:text-5xl' : 'text-3xl sm:text-4xl md:text-6xl',
-          )}
-        >
-          {title}
-        </h1>
-        <div {...load(1)} className="rule-ornament mt-4 w-20 sm:mt-5 sm:w-24" aria-hidden>
-          <i />
-        </div>
-        {subtitle && (
-          <p {...load(2)} className="mt-3 max-w-2xl text-sm text-muted sm:mt-4 sm:text-base md:text-lg">
-            {subtitle}
+    <section className="border-b border-border">
+      <div className="container-luxury grid items-end gap-8 pb-10 pt-10 sm:pt-14 md:grid-cols-[1fr_auto] md:gap-12 md:pb-14 lg:pt-20">
+        <div className="max-w-3xl">
+          <p {...load(0)} className="eyebrow">
+            {eyebrow}
           </p>
-        )}
-        {children && (
-          <div {...load(3)} className="mt-6 sm:mt-8">
-            {children}
-          </div>
-        )}
+          <h1 {...load(1)} className="t-display t-h1 mt-5 text-foreground">
+            {title}
+          </h1>
+          {subtitle && (
+            <p {...load(2)} className="lede mt-5 max-w-xl">
+              {subtitle}
+            </p>
+          )}
+          {children && (
+            <div {...load(3)} className="mt-8">
+              {children}
+            </div>
+          )}
+        </div>
+        <div
+          {...load(2)}
+          className="photo load-photo aspect-[16/9] w-full rounded-md md:aspect-[4/5] md:w-56 md:rounded-b-sm md:rounded-t-full lg:w-72"
+        >
+          <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:768px) 100vw, 18rem" />
+        </div>
       </div>
     </section>
   )
 }
 
-/** Keeps the seal centred on the hero's vertical split. */
-const SEAL_POSITION = 'absolute left-[1px] top-1/2 -translate-x-1/2 -translate-y-1/2'
-const SEAL_SIZE = 'h-48 w-48 xl:h-56 xl:w-56'
-const SEAL_SIZE_MOBILE = 'h-36 w-36 sm:h-44 sm:w-44'
+type HoursRow = { label: string; value: string }
 
 type HomeHeroProps = {
   slot?: SiteImageSlot | null
   fallbackSrc?: string
   bookingHref: string
   servicesHref?: string
+  phone?: string
+  address?: string
+  hours?: HoursRow[] | null
 }
 
 export function HomeHero({
@@ -161,98 +126,86 @@ export function HomeHero({
   fallbackSrc,
   bookingHref,
   servicesHref = '/services',
+  phone = BUSINESS.phone,
+  address = BUSINESS.address,
+  hours,
 }: HomeHeroProps) {
+  const firstHours = hours?.[0]
+
   return (
-    <section className="isolate border-b border-border">
-      <div className="relative grid lg:grid-cols-2">
-        <div className="relief-host flex items-center px-5 py-12 sm:px-8 sm:py-16 lg:py-24 lg:pr-14 lg:[padding-left:max(2rem,calc((100vw-80rem)/2+2rem))]">
-          <Relief
-            variant="lozenge"
-            className="-left-40 -top-24 w-[30rem] sm:w-[36rem] lg:-left-24 lg:-top-40 lg:w-[46rem]"
-          />
-          <div className="w-full max-w-xl">
-            <p {...load(0)} className="eyebrow">
-              Experience the Difference
-            </p>
-            <h1
-              {...load(1)}
-              className="t-display letterpress mt-5 text-[2.5rem] leading-[1.04] text-foreground sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-              <span className="block">Luxury</span>
-              <span className="block">
-                in <em>Every</em>
-              </span>
-              <span className="block">Detail.</span>
-            </h1>
-            <div {...load(2)} className="rule-ornament mt-6 w-24" aria-hidden>
-              <i />
-            </div>
-            <p {...load(3)} className="mt-6 max-w-sm text-sm leading-relaxed text-muted md:text-base">
-              From meticulous technique to premium products, we deliver an unmatched nail
-              experience.
-            </p>
-            <div {...load(4)} className="mt-8 flex flex-col items-start gap-5 sm:mt-10">
-              <BookButton
-                bookingHref={bookingHref}
-                size="lg"
-                label="Book Appointment"
-                variant="outline"
-                className="w-full sm:w-auto"
-              />
-              <Link href={servicesHref} className="link-gold text-[11px]">
-                View Services <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+    <section className="border-b border-border">
+      <div className="container-luxury grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-16">
+        <div>
+          <p {...load(0)} className="eyebrow">
+            The Original Milano · Est. 2023
+          </p>
+          <h1 {...load(1)} className="t-display t-hero mt-6 text-foreground">
+            Luxury in <em>Every</em> Detail.
+          </h1>
+          <p {...load(2)} className="lede mt-6 max-w-lg">
+            Flower Mound&apos;s first Milano: forty spa chairs, unhurried hands, and a menu of
+            rituals made to be savoured.
+          </p>
+          <div {...load(3)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BookButton bookingHref={bookingHref} size="lg" label="Book Appointment" className="w-full sm:w-auto" />
+            <Link href={servicesHref} className="link-gold justify-center sm:ml-3">
+              View the menu <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
 
-        {/* Photo + seam seal: desktop only */}
-        <div className="relative hidden min-h-[42rem] lg:block">
-          {/* The photograph hangs in the gilt frame; its left edge is the seam. */}
-          <Frame
-            variant="gilt"
-            fill
-            offset
-            reveal={false}
-            className="load-frame absolute inset-y-8 left-0 right-8 xl:inset-y-10 xl:right-10"
-          >
+        <div {...load(2)} className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="photo arch arch-keyline load-photo aspect-[4/5] w-full">
             <SlotImage
               slot={slot}
               fallbackSrc={fallbackSrc}
               priority
-              sizes="(max-width:1024px) 100vw, 50vw"
+              sizes="(max-width:1024px) 100vw, 45vw"
             />
-          </Frame>
-
-          <div {...load(3, 'press')} className={cn('pointer-events-none z-20', SEAL_POSITION)}>
-            <SealBadge className={cn('emboss-mark', SEAL_SIZE)} />
+          </div>
+          <div
+            aria-hidden
+            className="absolute -bottom-5 -left-3 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-gold/50 bg-background text-center shadow-[var(--shadow-soft)] sm:-left-6 sm:h-28 sm:w-28"
+          >
+            <span className="text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-muted">Est.</span>
+            <span className="num text-3xl leading-none text-gold-ink sm:text-4xl">2023</span>
           </div>
         </div>
       </div>
 
-      {/* Mobile / tablet: seal under the copy, no hero photo */}
-      <div {...load(5, 'press')} className="flex justify-center pb-10 pt-2 sm:pb-12 lg:hidden">
-        <SealBadge className={cn('emboss-mark', SEAL_SIZE_MOBILE)} />
-      </div>
-
-      <div {...load(6)} className="border-t border-border">
-        <div className="container-luxury grid grid-cols-3 py-4 sm:py-5">
-          {[
-            { step: '01', label: 'Choose Service' },
-            { step: '02', label: 'Select Time' },
-            { step: '03', label: 'Relax & Enjoy' },
-          ].map((item, index) => (
-            <div
-              key={item.step}
-              className={cn(
-                'flex flex-col items-center gap-1.5 text-center text-[9px] uppercase tracking-[0.2em] sm:flex-row sm:gap-3 sm:text-left sm:text-[10px] sm:tracking-[0.26em]',
-                index > 0 && 'border-l border-border sm:pl-8',
-              )}
-            >
-              <span className="lozenge-num">{item.step}</span>
-              <span className="text-muted">{item.label}</span>
+      <div {...load(4)} className="border-t border-border bg-surface">
+        <ul className="container-luxury grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+          <li className="flex items-center gap-4 py-5 md:pr-6">
+            <Clock className="h-5 w-5 shrink-0 text-gold" aria-hidden />
+            <div>
+              <p className="text-sm text-muted">{firstHours?.label || 'Monday – Saturday'}</p>
+              <p className="font-medium">{firstHours?.value || '9:00 AM – 7:00 PM'}</p>
             </div>
-          ))}
-        </div>
+          </li>
+          <li className="md:px-6">
+            <a
+              href={BUSINESS.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 py-5 hover:text-gold-ink"
+            >
+              <MapPin className="h-5 w-5 shrink-0 text-gold" aria-hidden />
+              <div>
+                <p className="text-sm text-muted">Find us</p>
+                <p className="font-medium">{address.split(',').slice(0, 2).join(',')}</p>
+              </div>
+            </a>
+          </li>
+          <li className="md:pl-6">
+            <a href={`tel:${phone.replace(/\D/g, '')}`} className="flex items-center gap-4 py-5 hover:text-gold-ink">
+              <Phone className="h-5 w-5 shrink-0 text-gold" aria-hidden />
+              <div>
+                <p className="text-sm text-muted">Call the salon</p>
+                <p className="font-medium">{phone}</p>
+              </div>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   )

@@ -25,7 +25,7 @@ export function RichTextRenderer({ content, className }: RichTextProps) {
     switch (n.type) {
       case 'paragraph':
         return (
-          <p key={index} className="mb-4 leading-relaxed text-muted">
+          <p key={index} className="mb-5">
             {children}
           </p>
         )
@@ -33,14 +33,14 @@ export function RichTextRenderer({ content, className }: RichTextProps) {
         const tag = n.tag === 'h3' ? 'h3' : n.tag === 'h4' ? 'h4' : 'h2'
         const Tag = tag
         return (
-          <Tag key={index} className="mb-3 mt-8 font-display text-gold">
+          <Tag key={index} className="t-display t-h3 mb-3 mt-10 text-foreground">
             {children}
           </Tag>
         )
       }
       case 'list':
         return (
-          <ul key={index} className="mb-4 list-disc space-y-2 pl-6 text-muted">
+          <ul key={index} className="mb-5 list-disc space-y-2 pl-6 marker:text-gold">
             {children}
           </ul>
         )
@@ -54,5 +54,5 @@ export function RichTextRenderer({ content, className }: RichTextProps) {
   const root = lexical.root as Record<string, unknown>
   const nodes = Array.isArray(root.children) ? root.children : []
 
-  return <div className={className}>{nodes.map((node, i) => renderNode(node, i))}</div>
+  return <div className={`prose-heirloom ${className ?? ''}`}>{nodes.map((node, i) => renderNode(node, i))}</div>
 }

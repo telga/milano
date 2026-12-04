@@ -24,7 +24,7 @@ export function BookingProgress({ current }: BookingProgressProps) {
               className={cn(
                 'col-span-2 flex flex-col items-center gap-1.5 text-center sm:col-span-1 sm:col-start-auto',
                 idx === 3 && 'col-start-2',
-                active && 'text-gold',
+                active && 'text-gold-ink',
                 done && !active && 'text-foreground/80',
                 !done && !active && 'text-muted',
               )}
@@ -32,14 +32,14 @@ export function BookingProgress({ current }: BookingProgressProps) {
               <span
                 className={cn(
                   'flex h-11 w-11 items-center justify-center rounded-full border font-display text-base sm:h-12 sm:w-12 sm:text-lg',
-                  active && 'border-gold bg-gold/10 text-gold',
+                  active && 'border-gold bg-gold/10 text-gold-ink',
                   done && !active && 'border-gold/50 text-gold/80',
                   !done && !active && 'border-border',
                 )}
               >
                 {item.number}
               </span>
-              <span className="max-w-[6.5rem] text-[9px] uppercase leading-tight tracking-[0.16em] sm:max-w-none sm:text-[9px] sm:tracking-[0.22em]">
+              <span className="max-w-[6.5rem] text-xs font-medium leading-tight sm:max-w-none sm:text-sm">
                 {item.label}
               </span>
             </li>

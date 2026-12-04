@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 import { BookButton } from '@/components/BookButton'
-import { Relief } from '@/components/Relief'
 import { SocialLinks } from '@/components/SocialLinks'
+import { Wordmark } from '@/components/Wordmark'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS, NAV_LINKS } from '@/lib/constants'
 import type { SiteSetting } from '@/payload-types'
@@ -24,75 +25,82 @@ export function Footer({
   socialLinks,
   hiddenNavigationItems,
 }: FooterProps) {
-  const visibleLinks = NAV_LINKS.filter(
-    (link) => !hiddenNavigationItems?.includes(link.anchor),
-  )
-
+  const visibleLinks = NAV_LINKS.filter((link) => !hiddenNavigationItems?.includes(link.anchor))
   const bookHref = bookingHref || resolveBookingHref(null)
 
   return (
-    <footer className="sheet relief-host bg-surface">
-      <Relief variant="seal" className="-bottom-64 -right-56 w-[32rem] lg:-bottom-72 lg:-right-40 lg:w-[40rem]" />
-      <div data-reveal className="container-luxury grid gap-10 py-14 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <p className="letterpress font-display text-2xl font-semibold tracking-[0.16em] text-gold">MILANO NAIL SPA</p>
-          <div className="rule-ornament mt-3 w-20" aria-hidden>
-            <i />
+    <footer className="band">
+      <div className="container-luxury py-16 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            <Wordmark inverted />
+            <p className="t-display t-h3 mt-8 max-w-sm text-on-green">
+              The original Milano, <em>since 2023.</em>
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <BookButton bookingHref={bookHref} label="Book an Appointment" />
+              <SocialLinks links={socialLinks} />
+            </div>
           </div>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{BUSINESS.tagline}</p>
-          <SocialLinks links={socialLinks} className="mt-6" />
-          <div className="mt-6">
-            <BookButton bookingHref={bookHref} variant="outline" label="Book Appointment" />
-          </div>
-        </div>
 
-        <div>
-          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold-ink">Explore</p>
-          <ul className="space-y-2.5">
-            {visibleLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-muted transition-colors hover:text-gold"
+          <div>
+            <p className="eyebrow">Visit</p>
+            <ul className="mt-5 space-y-3 text-base text-on-green-muted">
+              <li>
+                <a
+                  href={BUSINESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-1.5 text-on-green hover:underline"
                 >
-                  {link.label}
-                </Link>
+                  {address}
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0" aria-hidden />
+                </a>
               </li>
-            ))}
-          </ul>
+              <li>
+                <a href={`tel:${phone.replace(/\D/g, '')}`} className="inline-flex min-h-11 items-center text-on-green hover:underline">
+                  {phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center break-all hover:text-on-green hover:underline">
+                  {email}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav aria-label="Footer">
+            <p className="eyebrow">Explore</p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6">
+              {visibleLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-base text-on-green-muted transition-colors hover:text-on-green"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div>
-          <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-gold-ink">Contact</p>
-          <ul className="space-y-3 text-sm text-muted">
-            <li>{address}</li>
-            <li>
-              <a href={`tel:${phone.replace(/\D/g, '')}`} className="hover:text-gold">
-                {phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${email}`} className="hover:text-gold">
-                {email}
-              </a>
-            </li>
-          </ul>
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-on-green-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {BUSINESS.name}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-on-green">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="inline-flex min-h-11 items-center hover:text-on-green">
+              Terms of Service
+            </Link>
+            <a href="https://briangn.runs-on.dev" className="inline-flex min-h-11 items-center hover:text-on-green">
+              Site by Brian Nguyen
+            </a>
+          </p>
         </div>
-      </div>
-
-      <div className="container-luxury pb-5 text-center text-[11px] tracking-wide text-foreground/45">
-        <div className="engraved mb-5" aria-hidden />
-        <p>© {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
-        <p className="mt-1.5">
-          <Link href="/privacy-policy" className="hover:text-gold">
-            Privacy Policy
-          </Link>
-          {' · '}
-          <Link href="/terms-of-service" className="hover:text-gold">
-            Terms of Service
-          </Link>
-        </p>
-        <p className="mt-1.5">Developed by <a href="https://briangn.runs-on.dev">Brian Nguyen</a></p>
       </div>
     </footer>
   )

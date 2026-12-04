@@ -3,7 +3,6 @@
 import { Phone, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
-import { Corners } from '@/components/Corners'
 import {
   Accordion,
   AccordionContent,
@@ -131,11 +130,11 @@ export function ServiceAccordion({ groups, searchable = false, phone }: ServiceA
     <div>
       {searchable && (
         <div role="search" className="mb-8 sm:mb-10">
-          <label htmlFor={searchId} className="eyebrow mb-3 block">
+          <label htmlFor={searchId} className="field-label">
             Find a treatment
           </label>
           <div className="search-well">
-            <Search className="h-4 w-4 shrink-0 text-gold" aria-hidden />
+            <Search className="h-5 w-5 shrink-0 text-gold" aria-hidden />
             <input
               ref={inputRef}
               id={searchId}
@@ -161,26 +160,25 @@ export function ServiceAccordion({ groups, searchable = false, phone }: ServiceA
               <button
                 type="button"
                 onClick={clear}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold-ink"
+                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-muted transition-colors hover:text-foreground"
               >
-                <X className="h-3.5 w-3.5" aria-hidden />
+                <X className="h-4 w-4" aria-hidden />
                 Clear<span className="sr-only"> search</span>
               </button>
             )}
           </div>
-          <p id={`${searchId}-status`} aria-live="polite" className="mt-3 text-xs text-muted">
+          <p id={`${searchId}-status`} aria-live="polite" className="mt-3 text-sm text-muted">
             {status}
           </p>
         </div>
       )}
 
       {matched.length === 0 ? (
-        <div className="luxury-card hallmark px-6 py-12 text-center sm:px-12">
-          <Corners className="[--corner-inset:3px] [--corner-size:1.75rem]" />
-          <p className="t-display relative text-2xl leading-tight sm:text-[1.75rem]">
+        <div className="luxury-card px-6 py-12 text-center sm:px-12">
+          <p className="t-display t-h3 relative">
             Nothing on the menu matches <em>“{query.trim()}”</em>.
           </p>
-          <p className="relative mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
+          <p className="relative mx-auto mt-4 max-w-md text-base leading-relaxed text-muted">
             Try a shorter word, or browse the full menu. Not sure what to choose? The team will
             help you decide.
           </p>
@@ -190,7 +188,7 @@ export function ServiceAccordion({ groups, searchable = false, phone }: ServiceA
             </button>
             {phone && (
               <a href={`tel:${phone.replace(/\D/g, '')}`} className="link-gold">
-                <Phone className="h-3 w-3" aria-hidden /> Call {phone}
+                <Phone className="h-4 w-4" aria-hidden /> Call {phone}
               </a>
             )}
           </div>
@@ -212,41 +210,41 @@ export function ServiceAccordion({ groups, searchable = false, phone }: ServiceA
                   <span className="flex flex-wrap items-baseline gap-x-3">
                     <Hl text={category.name} terms={terms} />
                     {searching && (
-                      <span className="font-sans text-[10px] font-normal uppercase tracking-[0.2em] text-muted">
+                      <span className="font-sans text-sm font-normal normal-case tracking-normal text-muted">
                         {services.length} {services.length === 1 ? 'match' : 'matches'}
                       </span>
                     )}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <ul className="space-y-6">
+                  <ul className="ledger">
                     {services.map((service) => (
-                      <li key={service.id} className="border-l border-gold/40 pl-4">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="font-display text-xl leading-snug text-foreground sm:text-2xl">
+                      <li key={service.id} className="py-5 first:pt-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <h3 className="font-display text-[1.375rem] font-medium leading-snug text-foreground sm:text-2xl">
                             <Hl text={service.name} terms={terms} />
                           </h3>
                           <div className="flex items-center gap-3">
                             {service.durationMinutes ? (
-                              <span className="text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                              <span className="num text-lg text-gold-ink">
                                 {service.durationMinutes} min
                               </span>
                             ) : null}
                             {service.showPrice && service.price != null ? (
-                              <span className="text-sm text-gold">${service.price}</span>
+                              <span className="num text-lg text-gold-ink">${service.price}</span>
                             ) : null}
                           </div>
                         </div>
                         {service.description && (
-                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                          <p className="mt-2 text-base leading-relaxed text-muted">
                             <Hl text={service.description} terms={terms} />
                           </p>
                         )}
                         {service.bullets && service.bullets.length > 0 && (
-                          <ul className="mt-3 space-y-1.5 text-sm text-muted">
+                          <ul className="mt-3 space-y-2 text-base text-muted">
                             {service.bullets.map((bullet, i) => (
-                              <li key={i} className="flex gap-2">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden />
+                              <li key={i} className="flex gap-3">
+                                <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
                                 <span>
                                   <Hl text={bulletText(bullet)} terms={terms} />
                                 </span>
