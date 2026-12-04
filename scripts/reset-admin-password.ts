@@ -16,6 +16,9 @@ if (!password || password.length < 8) {
   process.exit(1)
 }
 
+// Never let this one-off script alter tables: with NODE_ENV unset Payload would push the
+// dev schema, which can drop production-only columns such as media.cloudinaryPublicId.
+process.env.PAYLOAD_MIGRATING = 'true'
 const payload = await getPayload({ config })
 const users = await payload.find({ collection: 'users', limit: 100, depth: 0, overrideAccess: true })
 console.log('Logins:', users.docs.map((u) => `${u.username ?? u.email} (${u.role})`).join(', '))
