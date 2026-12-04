@@ -2,7 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/payload/access'
 import { friendlyList, yesNoCell } from '@/payload/adminFields'
-import { revalidateOnChange } from '@/payload/hooks/revalidateOnChange'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 /**
  * The website requires both `active` and `published`. Staff only see one switch,
@@ -27,7 +27,7 @@ export const PopupAnnouncements: CollectionConfig = {
     listSearchableFields: ['title', 'headline'],
     group: 'Marketing',
     description:
-      'A popup shown once to each homepage visitor. Only one announcement should be turned on at a time. It can be text, a picture (such as a flyer), or both.',
+      'A popup shown every time someone opens the homepage. Only one announcement should be turned on at a time. It can be text, a picture (such as a flyer), or both.',
   },
   access: {
     read: anyone,
@@ -191,5 +191,6 @@ export const PopupAnnouncements: CollectionConfig = {
   hooks: {
     beforeChange: [mirrorPublishedToActive],
     afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
 }

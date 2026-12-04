@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '@/payload/access'
 import { displayOrderField, friendlyList, publishedCheckbox, slugify } from '@/payload/adminFields'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 export const ServiceCategories: CollectionConfig = {
   slug: 'service-categories',
@@ -23,6 +24,10 @@ export const ServiceCategories: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
+  },
+  hooks: {
+    afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {

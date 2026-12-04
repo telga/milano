@@ -9,6 +9,7 @@ import {
   publishedCheckbox,
   yesNoCell,
 } from '@/payload/adminFields'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -30,6 +31,10 @@ export const Services: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
+  },
+  hooks: {
+    afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
   fields: [
     {

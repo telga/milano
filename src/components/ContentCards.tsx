@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import { getMediaAlt, getMediaUrl } from '@/lib/media'
 import type { BlogPost, Promotion, Specialty } from '@/payload-types'
@@ -36,7 +37,14 @@ export function ContentCardGrid({
               {'subtitle' in item && item.subtitle && (
                 <p className="mt-1 text-base text-muted">{item.subtitle}</p>
               )}
-              {item.body && <p className="mt-3 text-base leading-relaxed text-muted">{item.body}</p>}
+              {'details' in item && item.details ? (
+                <RichText
+                  data={item.details}
+                  className="mt-3 space-y-3 text-base leading-relaxed text-muted [&_a]:text-gold-ink [&_a]:underline [&_a]:underline-offset-2 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-gold"
+                />
+              ) : (
+                item.body && <p className="mt-3 text-base leading-relaxed text-muted">{item.body}</p>
+              )}
             </div>
           </div>
         </article>

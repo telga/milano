@@ -13,35 +13,15 @@ type Props = {
   phone?: string
 }
 
-function storageKey(announcement: PopupAnnouncement) {
-  const version = announcement.updatedAt || String(announcement.id)
-  return `milano-popup-dismissed-${announcement.id}-${version}`
-}
-
+/** Admin-managed homepage notice. Opens on every load of the homepage; closing it only hides it for that visit. */
 export function AnnouncementPopup({ announcement, siteLogoUrl, phone }: Props) {
   const [visible, setVisible] = useState(false)
 
-  const dismiss = () => {
-    if (!announcement) {
-      setVisible(false)
-      return
-    }
-    try {
-      localStorage.setItem(storageKey(announcement), '1')
-    } catch {
-      // ignore
-    }
-    setVisible(false)
-  }
+  const dismiss = () => setVisible(false)
 
+  // Opened after mount (not during SSR) so the dialog never mismatches hydration.
   useEffect(() => {
-    if (!announcement) return
-    try {
-      const dismissed = localStorage.getItem(storageKey(announcement))
-      if (!dismissed) setVisible(true)
-    } catch {
-      setVisible(true)
-    }
+    if (announcement) setVisible(true)
   }, [announcement])
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated, adminOnly, hideFromEditors } from '@/payload/access'
 import { friendlyList, photoCell, yesNoCell } from '@/payload/adminFields'
-import { revalidateOnChange } from '@/payload/hooks/revalidateOnChange'
+import { revalidateOnChange, revalidateOnDelete } from '@/payload/hooks/revalidateOnChange'
 
 /** Ordered slot IDs for sequential unique image assignment during scrape/seed */
 export const SLOT_ASSIGNMENT_ORDER = [
@@ -156,5 +156,6 @@ export const SiteImageSlots: CollectionConfig = {
   ],
   hooks: {
     afterChange: [revalidateOnChange],
+    afterDelete: [revalidateOnDelete],
   },
 }
