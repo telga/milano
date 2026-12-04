@@ -9,6 +9,7 @@ import { Frame } from '@/components/Frame'
 import { GalleryGrid } from '@/components/GalleryGrid'
 import { SectionHeading } from '@/components/SectionHeading'
 import { ServiceIconGrid } from '@/components/ServiceIconGrid'
+import { ReviewsSection } from '@/components/ReviewsSection'
 import { HomeHero, SlotImage } from '@/components/SiteImage'
 import { StatsRow } from '@/components/StatsRow'
 import { resolveBookingHref } from '@/lib/booking'
@@ -17,6 +18,7 @@ import {
   getActiveHomePopup,
   getBlogPosts,
   getGalleryItems,
+  getReviews,
   getServiceCategories,
   getSiteSettings,
   getSlotsMapSafe,
@@ -37,13 +39,14 @@ export default async function HomePage() {
     return <ClassicHome />
   }
 
-  const [slots, settings, galleryItems, blogPosts, popup, categories] = await Promise.all([
+  const [slots, settings, galleryItems, blogPosts, popup, categories, reviews] = await Promise.all([
     getSlotsMapSafe(),
     getSiteSettings().catch(() => null),
     getGalleryItems().catch(() => []),
     getBlogPosts().catch(() => []),
     getActiveHomePopup(),
     getServiceCategories().catch(() => []),
+    getReviews().catch(() => []),
   ])
 
   const bookingHref = resolveBookingHref(settings)
@@ -149,10 +152,12 @@ export default async function HomePage() {
         </section>
       )}
 
+      <ReviewsSection reviews={reviews} eyebrow="No. 04 — Testimonials" />
+
       {blogPosts.length > 0 && (
         <section className="border-t border-border bg-surface section-pad">
           <div className="container-luxury">
-            <SectionHeading eyebrow="No. 04 — Journal" title="Latest" accent="Stories." className="mb-10" />
+            <SectionHeading eyebrow="No. 05 — Journal" title="Latest" accent="Stories." className="mb-10" />
             <BlogCardGrid posts={blogPosts.slice(0, 2)} />
           </div>
         </section>

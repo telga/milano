@@ -19,6 +19,7 @@ import { ServiceCategories } from './src/collections/ServiceCategories'
 import { Services } from './src/collections/Services'
 import { SiteImageSlots } from './src/collections/SiteImageSlots'
 import { Specialties } from './src/collections/Specialties'
+import { Reviews } from './src/collections/Reviews'
 import { Users } from './src/collections/Users'
 import { SiteSettings } from './src/globals/SiteSettings'
 
@@ -72,6 +73,7 @@ export default buildConfig({
     PopupAnnouncements,
     Promotions,
     Specialties,
+    Reviews,
     BlogPosts,
     Users,
     MetricsEvents,

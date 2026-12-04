@@ -64,6 +64,14 @@ test.describe('Milano Nail Spa public site', () => {
     await expect(page.getByRole('link', { name: /Book (Now|Appointment)/i }).first()).toBeVisible()
   })
 
+  test('home shows Google reviews and footer shows hours', async ({ page }) => {
+    await page.goto('/')
+    const reviews = page.getByRole('region', { name: 'Customer reviews' })
+    await expect(reviews.getByRole('heading', { name: /What Our Customers/i })).toBeVisible()
+    await expect(reviews.getByRole('listitem')).toHaveCount(10)
+    await expect(page.locator('footer').getByText('Monday – Saturday')).toBeVisible()
+  })
+
   test('theme follows the device default', async ({ page }) => {
     await page.goto('/')
     const dialog = page.locator('[role="dialog"]')
@@ -118,7 +126,7 @@ test.describe('Milano Nail Spa public site', () => {
     await page.goto('/visit-us')
     await expect(page).toHaveURL(/\/about\/?$/)
     await expect(page.getByRole('heading', { name: /Where Passion Meets/i })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /The Salon/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /A Fresh Breath of Air/i })).toBeVisible()
     await expect(page.getByText(/Tailored Hand Grooming/i)).toBeVisible()
     await expect(page.getByRole('link', { name: /Google Maps/i })).toBeVisible()
   })

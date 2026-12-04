@@ -8,6 +8,7 @@ import { Frame } from '@/components/Frame'
 import { BlogCardGrid, ContentCardGrid } from '@/components/ContentCards'
 import { ContactForm } from '@/components/ContactForm'
 import { GalleryGrid } from '@/components/GalleryGrid'
+import { ReviewsSection } from '@/components/ReviewsSection'
 import { ServiceAccordion } from '@/components/ServiceAccordion'
 import { ServiceIconGrid } from '@/components/ServiceIconGrid'
 import { HomeHero, PageHero, SlotImage } from '@/components/SiteImage'
@@ -21,6 +22,7 @@ import {
   getActiveHomePopup,
   getBlogPosts,
   getGalleryItems,
+  getReviews,
   getPromotions,
   getServiceCategories,
   getServicesByCategory,
@@ -41,6 +43,7 @@ export async function ClassicHome() {
     serviceGroups,
     categories,
     popup,
+    reviews,
   ] = await Promise.all([
     getSlotsMapSafe(),
     getSiteSettings().catch(() => null),
@@ -51,6 +54,7 @@ export async function ClassicHome() {
     getServicesByCategory().catch(() => []),
     getServiceCategories().catch(() => []),
     getActiveHomePopup(),
+    getReviews().catch(() => []),
   ])
 
   const aboutText = settings?.aboutText
@@ -64,10 +68,7 @@ export async function ClassicHome() {
   const phone = settings?.phone || BUSINESS.phone
   const email = settings?.email || BUSINESS.email
   const address = settings?.address || BUSINESS.address
-  const hours = settings?.hours || [
-    { label: 'Mon – Sat', value: '9:00 AM – 7:00 PM' },
-    { label: 'Sunday', value: '10:00 AM – 5:00 PM' },
-  ]
+  const hours = settings?.hours || BUSINESS.hours
 
   return (
     <>
@@ -130,7 +131,7 @@ export async function ClassicHome() {
           <AboutConnect links={settings?.socialLinks} className="mt-10" />
         </div>
         <div className="container-luxury mt-14">
-          <SectionHeading title="The Salon" accent="Experience." className="mb-8" />
+          <SectionHeading title="Simple Essentials Done" accent="Perfectly." className="mb-8" />
           <div className="grid items-start gap-10 lg:grid-cols-2">
             <Frame className="aspect-[4/5] w-full sm:aspect-[16/11]">
               <SlotImage
@@ -211,6 +212,8 @@ export async function ClassicHome() {
           <GalleryGrid items={galleryItems} showFilters />
         </div>
       </section>
+
+      <ReviewsSection reviews={reviews} />
 
       <section id="blog" className="scroll-mt-24 border-y border-border bg-surface section-pad">
         <div className="container-luxury">

@@ -8,6 +8,7 @@ const REVALIDATE_COLLECTIONS = new Set([
   'services',
   'promotions',
   'specialties',
+  'reviews',
   'gallery-items',
   'blog-posts',
   'popup-announcements',

@@ -68,6 +68,16 @@ export interface Specialty {
   published?: boolean | null
 }
 
+export interface Review {
+  id: number
+  name: string
+  text: string
+  rating: number
+  date?: string | null
+  sortOrder?: number | null
+  published?: boolean | null
+}
+
 export interface GalleryItem {
   id: number
   image: Media | number

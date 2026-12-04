@@ -14,6 +14,7 @@ type FooterProps = {
   address?: string
   bookingHref?: string
   socialLinks?: SiteSetting['socialLinks']
+  hours?: SiteSetting['hours']
   hiddenNavigationItems?: SiteSetting['hiddenNavigationItems']
 }
 
@@ -23,6 +24,7 @@ export function Footer({
   address = BUSINESS.address,
   bookingHref,
   socialLinks,
+  hours = BUSINESS.hours,
   hiddenNavigationItems,
 }: FooterProps) {
   const visibleLinks = NAV_LINKS.filter((link) => !hiddenNavigationItems?.includes(link.anchor))
@@ -31,8 +33,16 @@ export function Footer({
   return (
     <footer className="band">
       <div className="container-luxury py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
           <div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- small fixed brand mark */}
+            <img
+              src="/scraped/Logo-Milano-Nail-Spa-Flower.png"
+              alt=""
+              width={72}
+              height={72}
+              className="mb-6 h-[72px] w-[72px]"
+            />
             <Wordmark inverted />
             <p className="t-display t-h3 mt-8 max-w-sm text-on-bronze">
               The original Milano, <em>since 2023.</em>
@@ -44,7 +54,7 @@ export function Footer({
           </div>
 
           <div>
-            <p className="eyebrow">Visit</p>
+            <p className="eyebrow">Contact</p>
             <ul className="mt-5 space-y-3 text-base text-on-bronze-muted">
               <li>
                 <a
@@ -68,6 +78,18 @@ export function Footer({
                 </a>
               </li>
             </ul>
+          </div>
+
+          <div>
+            <p className="eyebrow">Business Hours</p>
+            <dl className="mt-5 space-y-3 text-base">
+              {hours?.map((row) => (
+                <div key={row.label}>
+                  <dt className="text-on-bronze-muted">{row.label}</dt>
+                  <dd className="num text-lg text-on-bronze">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <nav aria-label="Footer">
