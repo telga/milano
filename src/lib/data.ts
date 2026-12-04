@@ -241,7 +241,11 @@ export async function getActiveHomePopup(): Promise<PopupAnnouncement | null> {
     return await unstable_cache(
       async () => {
         const payload = await getPayloadClient()
-        const today = new Date().toISOString().split('T')[0]
+        // Stored dates are full ISO timestamps; compare calendar days in the salon's zone,
+        // never the raw string against "YYYY-MM-DD" (that hid a popup on its own start date).
+        const salonDay = (d: Date | string) =>
+          new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(d))
+        const today = salonDay(new Date())
 
         const result = await payload.find({
           collection: 'popup-announcements',
@@ -260,8 +264,8 @@ export async function getActiveHomePopup(): Promise<PopupAnnouncement | null> {
         const docs = result.docs as PopupAnnouncement[]
 
         const eligible = docs.find((doc) => {
-          if (doc.startDate && doc.startDate > today) return false
-          if (doc.endDate && doc.endDate < today) return false
+          if (doc.startDate && salonDay(doc.startDate) > today) return false
+          if (doc.endDate && salonDay(doc.endDate) < today) return false
           return true
         })
 
