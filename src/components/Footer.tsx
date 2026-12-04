@@ -102,7 +102,9 @@ export function Footer({
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-sm text-on-bronze-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {BUSINESS.name}</p>
+          <p>
+            © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
+          </p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-on-bronze">
               Privacy Policy
@@ -110,9 +112,18 @@ export function Footer({
             <Link href="/terms-of-service" className="inline-flex min-h-11 items-center hover:text-on-bronze">
               Terms of Service
             </Link>
-            <a href="https://briangn.runs-on.dev" className="inline-flex min-h-11 items-center hover:text-on-bronze">
-              Site by Brian Nguyen
-            </a>
+            <span className="inline-flex min-h-11 items-center">
+              Developed by&nbsp;
+              <a
+                href="https://briangn.runs-on.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-gold-light underline decoration-gold-light/80 underline-offset-[3px] transition-colors hover:text-on-bronze hover:decoration-on-bronze"
+              >
+                Brian B.P. Nguyen
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </span>
           </p>
         </div>
       </div>
