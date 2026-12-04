@@ -162,7 +162,7 @@ Use this for important messages (price changes, holiday hours, etc.) that appear
 5. Optional **Start showing on** / **Stop showing after** dates to schedule it.
 6. Save.
 
-Visitors close the popup by **clicking anywhere** on it. It stays dismissed until you edit and save the announcement again.
+Visitors close the popup by **clicking anywhere** on it. It opens again every time the homepage loads.
 
 To turn it off without deleting: untick **Showing on website**.
 

@@ -39,7 +39,7 @@ const EDITOR_TASKS: Task[] = [
   },
   {
     title: 'Put a notice on the homepage',
-    description: 'Holiday hours or news, shown once as a popup.',
+    description: 'Holiday hours or news, shown as a popup on the homepage.',
     href: '/admin/collections/popup-announcements',
     action: 'Manage notices',
   },
