@@ -6,7 +6,7 @@ import { SITE_IMAGE_SLOTS } from '@/collections/SiteImageSlots'
 import { isCloudinaryConfigured } from '@/lib/cloudinary/config'
 import { SERVICE_CATEGORIES } from '@/lib/data/services'
 import { runFixImageSlots } from '@/lib/fix-image-slots'
-import { ABOUT_TEXT, BLOG_SLUG } from '@/lib/siteCopy'
+import { ABOUT_TEXT, BLOG_SLUG, GOOGLE_REVIEWS } from '@/lib/siteCopy'
 
 type ManifestEntry = {
   slot?: string
@@ -283,6 +283,23 @@ async function seedServiceCatalog(payload: Payload) {
   return { servicesHidden: hiddenServices.docs.length, categoriesHidden: hiddenCategories.docs.length }
 }
 
+/** Old home page Google reviews; matched by reviewer name so reruns update instead of duplicating. */
+async function seedReviews(payload: Payload) {
+  for (const [i, review] of GOOGLE_REVIEWS.entries()) {
+    const existing = await payload.find({
+      collection: 'reviews',
+      where: { name: { equals: review.name } },
+      limit: 1,
+    })
+    const data = { ...review, sortOrder: i, published: true }
+    if (existing.docs[0]) {
+      await payload.update({ collection: 'reviews', id: existing.docs[0].id, data })
+    } else {
+      await payload.create({ collection: 'reviews', data })
+    }
+  }
+}
+
 export async function backfillStaffUsernames(payload: Payload) {
   const users = await payload.find({ collection: 'users', limit: 100 })
   const updated: Array<{ id: number | string; username: string }> = []
@@ -350,6 +367,7 @@ export async function runSeed(payload: Payload) {
   })
 
   const catalog = await seedServiceCatalog(payload)
+  await seedReviews(payload)
 
   const manifestPath = join(process.cwd(), 'scripts', 'image-manifest.json')
   let manifest: ManifestEntry[] = []

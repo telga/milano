@@ -14,6 +14,7 @@ import type {
   GalleryItem,
   PopupAnnouncement,
   Promotion,
+  Review,
   Service,
   ServiceCategory,
   SiteImageSlot,
@@ -155,6 +156,24 @@ export async function getSpecialties(): Promise<Specialty[]> {
   } catch {
     return scrapedSpecialties()
   }
+}
+
+export async function getReviews(): Promise<Review[]> {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayloadClient()
+      const result = await payload.find({
+        collection: 'reviews',
+        where: { published: { equals: true } },
+        sort: 'sortOrder',
+        limit: 50,
+        depth: 0,
+      })
+      return result.docs as Review[]
+    },
+    ['reviews'],
+    cacheOpts,
+  )()
 }
 
 export async function getGalleryItems(): Promise<GalleryItem[]> {
