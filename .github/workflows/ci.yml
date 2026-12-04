@@ -47,9 +47,14 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npx playwright install chromium --with-deps
 
+      # The seed runs through the API, and only the dev server pushes the
+      # schema (push is off in production), so seed against `next dev`, then
+      # build and serve the seeded database.
       - name: Seed and start
         run: |
-          npm run seed
+          npx next dev -p 3001 > dev.log 2>&1 &
+          npx wait-on http://localhost:3001/api/health --timeout 180000
+          NEXT_PUBLIC_SERVER_URL=http://localhost:3001 npm run seed || { cat dev.log; exit 1; }
           npm run build
           npm run start &
           npx wait-on http://localhost:3000/api/health --timeout 120000
@@ -57,7 +62,9 @@ jobs:
           PAYLOAD_SECRET: ci-test-secret-minimum-32-characters-long
           NEXT_PUBLIC_SERVER_URL: http://localhost:3000
           REVALIDATION_SECRET: ci-revalidate-secret
+          SEED_SECRET: ci-seed-secret
 
       - run: npm run test:e2e
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3000
+          REVALIDATION_SECRET: ci-revalidate-secret

@@ -18,6 +18,9 @@ async function loginAsAdmin(page: Page) {
   const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
 
   await page.goto('/admin/login')
+  // Typing before React hydrates the form is silently wiped; Payload flags the
+  // form once it is interactive.
+  await page.locator('form[data-form-ready="true"]').waitFor()
   await page
     .locator('#field-username, input[name="username"], #field-email, input[name="email"]')
     .first()
@@ -266,17 +269,7 @@ test.describe('Admin', () => {
   })
 
   test('admin dashboard shows guided tasks after login', async ({ page }) => {
-    const username =
-      process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || 'admin@milanonailflowermound.com'
-    const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
-
-    await page.goto('/admin/login')
-    await page
-      .locator('#field-username, input[name="username"], #field-email, input[name="email"]')
-      .first()
-      .fill(username)
-    await page.locator('#field-password, input[name="password"]').first().fill(password)
-    await page.getByRole('button', { name: /^Login$/i }).click()
+    await loginAsAdmin(page)
 
     await expect(page.getByRole('heading', { name: /What would you like to update/i })).toBeVisible({
       timeout: 20000,
@@ -295,18 +288,7 @@ test.describe('Admin', () => {
   test('service list reads in plain language', async ({ page }) => {
     // Admin routes can exceed the default budget on a cold dev-server compile.
     test.slow()
-    const username =
-      process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || 'admin@milanonailflowermound.com'
-    const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
-
-    await page.goto('/admin/login')
-    await page
-      .locator('#field-username, input[name="username"], #field-email, input[name="email"]')
-      .first()
-      .fill(username)
-    await page.locator('#field-password, input[name="password"]').first().fill(password)
-    await page.getByRole('button', { name: /^Login$/i }).click()
-    await page.waitForURL(/\/admin(\/)?$/, { timeout: 20000 })
+    await loginAsAdmin(page)
 
     await page.goto('/admin/collections/services')
     await expect(page.locator('.milano-pill').first()).toBeVisible({ timeout: 20000 })
@@ -315,18 +297,7 @@ test.describe('Admin', () => {
 
   test('admin offers website display controls', async ({ page }) => {
     test.slow()
-    const username =
-      process.env.ADMIN_USERNAME || process.env.ADMIN_EMAIL || 'admin@milanonailflowermound.com'
-    const password = process.env.ADMIN_PASSWORD || 'ChangeMe123!'
-
-    await page.goto('/admin/login')
-    await page
-      .locator('#field-username, input[name="username"], #field-email, input[name="email"]')
-      .first()
-      .fill(username)
-    await page.locator('#field-password, input[name="password"]').first().fill(password)
-    await page.getByRole('button', { name: /^Login$/i }).click()
-    await page.waitForURL(/\/admin(\/)?$/, { timeout: 20000 })
+    await loginAsAdmin(page)
 
     await page.goto('/admin/collections/site-image-slots')
     await page.getByText('Home — Hero', { exact: true }).first().click()
