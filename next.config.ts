@@ -2,6 +2,8 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Dev only: let phones on the local network load the dev server (comma-separated hosts).
+  allowedDevOrigins: process.env.DEV_LAN_HOSTS?.split(',').filter(Boolean),
   images: {
     remotePatterns: [
       {

@@ -6,7 +6,9 @@ export function getBrowserSessionId(): string {
   if (typeof document === 'undefined') return ''
   const match = document.cookie.match(/(?:^|; )milano_sid=([^;]+)/)
   if (match?.[1]) return match[1]
-  const id = crypto.randomUUID()
+  // randomUUID only exists on secure origins (https/localhost); getRandomValues works everywhere,
+  // so a visitor on plain http (e.g. a phone on the LAN) doesn't crash the page.
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
   document.cookie = `milano_sid=${id}; path=/; max-age=86400; SameSite=Lax`
   return id
 }
