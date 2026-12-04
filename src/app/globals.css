@@ -31,6 +31,11 @@
   --on-bronze: #f6eddc;
   --on-bronze-muted: #dccaa9;
 
+  /* Ambient light (body::before). Gold barely registers on light paper, so
+     light mode runs the pools far stronger than dark mode does. */
+  --glow-warm: color-mix(in srgb, var(--gold-light) 42%, transparent);
+  --glow-soft: color-mix(in srgb, var(--gold-light) 28%, transparent);
+  --glow-shade: color-mix(in srgb, var(--bronze) 18%, transparent);
   --primary: var(--bronze);
   --primary-hover: var(--bronze-deep);
   --on-primary: var(--on-bronze);
@@ -65,6 +70,9 @@
   --on-bronze: #eee8dd;
   --on-bronze-muted: #c9b89b;
 
+  --glow-warm: color-mix(in srgb, var(--gold) 16%, transparent);
+  --glow-soft: color-mix(in srgb, var(--gold-light) 10%, transparent);
+  --glow-shade: color-mix(in srgb, var(--bronze) 14%, transparent);
   --primary: #c9a45c;
   --primary-hover: #dcbd7f;
   --on-primary: #141612;
@@ -124,9 +132,9 @@ body::after {
 body::before {
   inset: -20vh 0;
   background:
-    radial-gradient(55rem 38rem at 92% 6%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
-    radial-gradient(40rem 30rem at 4% 50%, color-mix(in srgb, var(--gold-light) 10%, transparent), transparent 70%),
-    radial-gradient(48rem 36rem at -6% 96%, color-mix(in srgb, var(--bronze) 14%, transparent), transparent 70%);
+    radial-gradient(55rem 38rem at 92% 6%, var(--glow-warm), transparent 70%),
+    radial-gradient(40rem 30rem at 4% 50%, var(--glow-soft), transparent 70%),
+    radial-gradient(48rem 36rem at -6% 96%, var(--glow-shade), transparent 70%);
 }
 body::after {
   background:
