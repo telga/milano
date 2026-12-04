@@ -100,7 +100,7 @@ export function ServiceIconGrid({
           <li key={item.title} data-reveal className="border-b border-border">
             <Link
               href={item.href}
-              className="group flex min-h-[4.5rem] items-center gap-4 py-5 sm:gap-5"
+              className="group -mx-3 flex min-h-[4.5rem] items-center gap-4 rounded-lg px-3 py-5 transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[var(--elev-2)] sm:gap-5"
               onClick={() => {
                 if (!hash?.startsWith('cat-')) return
                 window.dispatchEvent(new CustomEvent('milano:open-service', { detail: { hash } }))

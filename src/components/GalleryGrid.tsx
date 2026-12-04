@@ -110,7 +110,7 @@ export function GalleryGrid({
                 type="button"
                 aria-label={`Open photo ${index + 1} of ${filtered.length}`}
                 className={cn(
-                  'photo rounded-md',
+                  'photo lift rounded-lg shadow-[var(--elev-1)]',
                   // Every fifth photo takes a tall slot so the wall reads as a mosaic, not a grid.
                   index % 5 === 0 ? 'row-span-2 aspect-[1/2]' : 'aspect-square',
                 )}

@@ -53,8 +53,10 @@ export default async function AboutPage() {
               <BookButton bookingHref={bookingHref} label="Book Appointment" className="w-full sm:w-auto" />
             </div>
           </div>
-          <div {...load(2)} className="photo arch arch-keyline load-photo mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
-            <SlotImage slot={slots['about-grid-1']} priority sizes="(max-width:1024px) 90vw, 40vw" />
+          <div {...load(2)} className="mx-auto w-full max-w-md lg:max-w-none">
+            <Frame variant="petal" plate reveal={false} className="load-photo aspect-[4/5]">
+              <SlotImage slot={slots['about-grid-1']} priority sizes="(max-width:1024px) 90vw, 40vw" />
+            </Frame>
           </div>
         </div>
       </section>
@@ -70,7 +72,7 @@ export default async function AboutPage() {
       <section className="section-pad">
         <div className="container-luxury grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <Frame className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-[4/5]">
+            <Frame plate className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-[4/5]">
               <SlotImage slot={slots['visit-us-hero'] || slots['about-grid-2']} sizes="(max-width:1024px) 100vw, 40vw" />
             </Frame>
           </div>
@@ -104,7 +106,7 @@ export default async function AboutPage() {
             {(['about-grid-1', 'about-grid-2', 'about-grid-3', 'about-grid-4'] as const).map((id, i) => (
               <Frame
                 key={id}
-                variant={i % 2 === 0 ? 'arch' : 'rect'}
+                variant={i % 2 === 0 ? 'petal' : 'rect'}
                 className="aspect-[3/4] w-[70vw] shrink-0 snap-start sm:w-auto"
               >
                 <SlotImage slot={slots[id]} sizes="(max-width:640px) 70vw, 25vw" />

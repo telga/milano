@@ -19,7 +19,7 @@ export function ContentCardGrid({
       {items.map((item, index) => (
         <article key={item.id} data-reveal className="group">
           {item.image && (
-            <div className="photo arch aspect-[4/5]">
+            <div className="photo petal lift aspect-[4/5] shadow-[var(--elev-1)]">
               <Image
                 src={getMediaUrl(item.image)}
                 alt={getMediaAlt(item.image, item.title)}
@@ -55,7 +55,7 @@ export function BlogCardGrid({ posts }: { posts: BlogPost[] }) {
       {posts.map((post) => (
         <article key={post.id} data-reveal className="group relative">
           {post.featuredImage && (
-            <div className="photo aspect-[16/10] rounded-md">
+            <div className="photo lift aspect-[16/10] rounded-lg shadow-[var(--elev-1)]">
               <Image
                 src={getMediaUrl(post.featuredImage)}
                 alt={getMediaAlt(post.featuredImage, post.title)}

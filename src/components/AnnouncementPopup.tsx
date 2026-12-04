@@ -66,7 +66,7 @@ export function AnnouncementPopup({ announcement, siteLogoUrl, phone }: Props) {
       onClick={dismiss}
     >
       <article
-        className="animate-rise-in relative max-h-[90vh] w-full max-w-xl cursor-pointer overflow-y-auto rounded-t-[12rem] rounded-b-md border border-border bg-surface shadow-[var(--shadow-soft)]"
+        className="animate-rise-in relative max-h-[90vh] w-full max-w-xl cursor-pointer overflow-y-auto petal border border-border bg-surface shadow-[var(--elev-3)]"
         onClick={dismiss}
       >
         <div className="relative px-6 pb-10 pt-16 sm:px-12 sm:pb-12 sm:pt-20">

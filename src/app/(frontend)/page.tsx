@@ -101,7 +101,7 @@ export default async function HomePage() {
       {/* The story, on the house green */}
       <section className="band section-pad overflow-hidden">
         <div className="container-luxury grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <Frame variant="arch" keyline className="mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none">
+          <Frame variant="petal" plate className="mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none">
             <SlotImage slot={slots['about-grid-1']} sizes="(max-width:1024px) 90vw, 40vw" />
           </Frame>
           <div>
@@ -163,7 +163,7 @@ export default async function HomePage() {
         <div className="container-luxury">
           <div
             data-reveal
-            className="grid items-center gap-8 rounded-md border border-border px-6 py-12 text-center sm:px-12 md:grid-cols-[1fr_auto] md:text-left md:py-14"
+            className="petal grid items-center gap-8 border border-border bg-surface px-6 py-12 text-center shadow-[var(--elev-3)] sm:px-12 md:grid-cols-[1fr_auto] md:py-14 md:text-left"
           >
             <div>
               <p className="eyebrow">Your appointment awaits</p>

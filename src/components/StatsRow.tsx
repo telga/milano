@@ -19,7 +19,7 @@ export function StatsRow({ stats = SITE_STATS, className }: StatsRowProps) {
   return (
     <dl
       className={cn(
-        'grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3 lg:grid-cols-5',
+        'grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border shadow-[var(--elev-2)] sm:grid-cols-3 lg:grid-cols-5',
         className,
       )}
     >
@@ -28,7 +28,7 @@ export function StatsRow({ stats = SITE_STATS, className }: StatsRowProps) {
           key={stat.label}
           data-reveal
           className={cn(
-            'flex flex-col-reverse gap-1 bg-background px-5 py-6 sm:px-6',
+            'flex flex-col-reverse gap-1 bg-surface px-5 py-6 sm:px-6',
             // An odd count leaves the last cell alone on two columns: let it span.
             i === stats.length - 1 && stats.length % 2 === 1 && 'col-span-2 sm:col-span-1',
           )}

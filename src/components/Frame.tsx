@@ -1,29 +1,25 @@
 import { cn } from '@/lib/utils'
 
 type FrameProps = {
-  /** arch: the house arched window. rect: a softened rectangle. */
-  variant?: 'arch' | 'rect'
-  /** A thin keyline inset inside the arch. */
-  keyline?: boolean
+  /** petal: the house shape, two opposite corners swept round. rect: softened. */
+  variant?: 'petal' | 'rect'
+  /** An offset colour plate behind the photo that drifts on scroll. */
+  plate?: boolean
   /** Rise into place on scroll (see Reveal.tsx). Off for the page opener. */
   reveal?: boolean
+  /** Size the frame here (aspect ratio, width). */
   className?: string
   children: React.ReactNode
 }
 
-/** A photograph's window. Size it with an aspect ratio or height in className. */
-export function Frame({ variant = 'rect', keyline, reveal = true, className, children }: FrameProps) {
+/** A raised photograph. The picture is next/image with `fill`. */
+export function Frame({ variant = 'rect', plate, reveal = true, className, children }: FrameProps) {
   return (
     <div
       data-reveal-frame={reveal ? '' : undefined}
-      className={cn(
-        'photo',
-        variant === 'arch' ? 'arch' : 'rounded-md',
-        keyline && variant === 'arch' && 'arch-keyline',
-        className,
-      )}
+      className={cn('frame', variant === 'petal' && 'frame-petal', plate && 'frame-plate', className)}
     >
-      {children}
+      <div className="photo">{children}</div>
     </div>
   )
 }

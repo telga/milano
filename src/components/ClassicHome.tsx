@@ -121,7 +121,7 @@ export async function ClassicHome() {
               />
             </div>
           </div>
-          <Frame variant="arch" keyline className="mx-auto aspect-[4/5] w-full max-w-md">
+          <Frame variant="petal" plate className="mx-auto aspect-[4/5] w-full max-w-md">
             <SlotImage slot={slots['about-grid-1']} sizes="(max-width:1024px) 100vw, 45vw" />
           </Frame>
         </div>

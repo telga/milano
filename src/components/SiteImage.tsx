@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Clock, MapPin, Phone } from 'lucide-react'
 
 import { BookButton } from '@/components/BookButton'
+import { Frame } from '@/components/Frame'
 import { BUSINESS } from '@/lib/constants'
 import { getMediaAlt, getMediaUrl } from '@/lib/media'
 import { load } from '@/lib/motion'
@@ -98,11 +99,10 @@ export function PageHero({
             </div>
           )}
         </div>
-        <div
-          {...load(2)}
-          className="photo load-photo aspect-[16/9] w-full rounded-md md:aspect-[4/5] md:w-56 md:rounded-b-sm md:rounded-t-full lg:w-72"
-        >
-          <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:768px) 100vw, 18rem" />
+        <div {...load(2)} className="w-full pb-3 pr-3 md:w-56 lg:w-72">
+          <Frame variant="petal" plate reveal={false} className="load-photo aspect-[16/9] md:aspect-[4/5]">
+            <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:768px) 100vw, 18rem" />
+          </Frame>
         </div>
       </div>
     </section>
@@ -155,17 +155,12 @@ export function HomeHero({
         </div>
 
         <div {...load(2)} className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="photo arch arch-keyline load-photo aspect-[4/5] w-full">
-            <SlotImage
-              slot={slot}
-              fallbackSrc={fallbackSrc}
-              priority
-              sizes="(max-width:1024px) 100vw, 45vw"
-            />
-          </div>
+          <Frame variant="petal" plate reveal={false} className="load-photo aspect-[4/5] w-full">
+            <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:1024px) 100vw, 45vw" />
+          </Frame>
           <div
             aria-hidden
-            className="absolute -bottom-5 -left-3 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-gold/50 bg-background text-center shadow-[var(--shadow-soft)] sm:-left-6 sm:h-28 sm:w-28"
+            className="absolute -bottom-5 -left-3 z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-gold/50 bg-background text-center shadow-[var(--elev-3)] sm:-left-6 sm:h-28 sm:w-28"
           >
             <span className="text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-muted">Est.</span>
             <span className="num text-3xl leading-none text-gold-ink sm:text-4xl">2023</span>

@@ -9,7 +9,7 @@ export function Wordmark({ className, inverted }: { className?: string; inverted
       <span
         aria-hidden
         className={cn(
-          'arch flex h-11 w-9 items-end justify-center border pb-1 font-display text-xl leading-none',
+          'petal flex h-10 w-10 items-center justify-center border font-display text-xl leading-none [--petal:1rem_0.15rem]',
           inverted ? 'border-on-green/40 text-on-green' : 'border-gold/60 text-gold-ink',
         )}
       >

@@ -64,7 +64,7 @@ export function Header({ bookingHref, phone = BUSINESS.phone, hiddenNavigationIt
   const bookHref = bookingHref || resolveBookingHref(null)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border">
+    <header className="sticky top-0 z-50 border-b border-border shadow-[0_10px_30px_-22px_rgb(0_0_0/0.35)]">
       {/* Blur on its own layer: backdrop-filter on the header itself would trap
           the fixed mobile drawer inside the header's box. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-background/90 backdrop-blur-md" />
