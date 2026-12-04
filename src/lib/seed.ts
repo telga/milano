@@ -196,7 +196,15 @@ async function ensureCloudinaryMedia(
   }
 }
 
+/**
+ * Makes the published menu match SERVICE_CATEGORIES exactly. Categories and
+ * services the catalog no longer lists (e.g. the pre-migration template menu)
+ * are unpublished, not deleted, so an admin can bring one back from the list.
+ */
 async function seedServiceCatalog(payload: Payload) {
+  const categoryIds: number[] = []
+  const serviceIds: Array<number | string> = []
+
   for (const category of SERVICE_CATEGORIES) {
     const catDoc = await payload.find({
       collection: 'service-categories',
@@ -230,6 +238,7 @@ async function seedServiceCatalog(payload: Payload) {
       })
       categoryId = Number(created.id)
     }
+    categoryIds.push(categoryId)
 
     for (const [i, service] of category.services.entries()) {
       const existing = await payload.find({
@@ -253,11 +262,25 @@ async function seedServiceCatalog(payload: Payload) {
 
       if (existing.docs[0]) {
         await payload.update({ collection: 'services', id: existing.docs[0].id, data })
+        serviceIds.push(existing.docs[0].id)
       } else {
-        await payload.create({ collection: 'services', data })
+        const created = await payload.create({ collection: 'services', data })
+        serviceIds.push(created.id)
       }
     }
   }
+
+  const hiddenServices = await payload.update({
+    collection: 'services',
+    where: { and: [{ published: { equals: true } }, { id: { not_in: serviceIds } }] },
+    data: { published: false },
+  })
+  const hiddenCategories = await payload.update({
+    collection: 'service-categories',
+    where: { and: [{ published: { equals: true } }, { id: { not_in: categoryIds } }] },
+    data: { published: false },
+  })
+  return { servicesHidden: hiddenServices.docs.length, categoriesHidden: hiddenCategories.docs.length }
 }
 
 export async function backfillStaffUsernames(payload: Payload) {
@@ -326,7 +349,7 @@ export async function runSeed(payload: Payload) {
     },
   })
 
-  await seedServiceCatalog(payload)
+  const catalog = await seedServiceCatalog(payload)
 
   const manifestPath = join(process.cwd(), 'scripts', 'image-manifest.json')
   let manifest: ManifestEntry[] = []
@@ -518,6 +541,7 @@ We remain deeply committed to offering you a refined, relaxing, and truly luxuri
     mediaSkipped: !hasMedia,
     imagesImported: mediaByUrl.size,
     categories: SERVICE_CATEGORIES.length,
+    ...catalog,
     imageSlots: fixResult,
   }
 }
