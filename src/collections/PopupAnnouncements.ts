@@ -27,7 +27,7 @@ export const PopupAnnouncements: CollectionConfig = {
     listSearchableFields: ['title', 'headline'],
     group: 'Marketing',
     description:
-      'A popup shown once to each homepage visitor. Only one announcement should be turned on at a time.',
+      'A popup shown once to each homepage visitor. Only one announcement should be turned on at a time. It can be text, a picture (such as a flyer), or both.',
   },
   access: {
     read: anyone,
@@ -52,20 +52,33 @@ export const PopupAnnouncements: CollectionConfig = {
               },
             },
             {
+              name: 'image',
+              label: 'Picture (optional)',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'A flyer or photo shown at the top of the popup. For a picture-only popup, add a picture and leave Headline and Message empty.',
+              },
+              validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) => {
+                const hasText = [siblingData?.headline, siblingData?.body].some(
+                  (v) => typeof v === 'string' && v.trim(),
+                )
+                return value || hasText ? true : 'Add a picture, or a headline or message.'
+              },
+            },
+            {
               name: 'headline',
-              label: 'Headline',
+              label: 'Headline (optional with a picture)',
               type: 'text',
-              required: true,
-              defaultValue: 'IMPORTANT ANNOUNCEMENT',
               admin: {
                 description: 'The large gold text at the top of the popup.',
               },
             },
             {
               name: 'body',
-              label: 'Message',
+              label: 'Message (optional with a picture)',
               type: 'textarea',
-              required: true,
               admin: {
                 description: 'Main message. Press Enter twice between paragraphs.',
               },

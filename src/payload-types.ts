@@ -125,8 +125,9 @@ export interface SiteSetting {
 export interface PopupAnnouncement {
   id: number
   title: string
-  headline: string
-  body: string
+  image?: Media | number | null
+  headline?: string | null
+  body?: string | null
   highlightLine?: string | null
   signature?: string | null
   logo?: Media | number | null

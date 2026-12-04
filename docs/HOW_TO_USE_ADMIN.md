@@ -157,7 +157,7 @@ Use this for important messages (price changes, holiday hours, etc.) that appear
 
 1. Open **Marketing → Homepage Announcements**, or **Create an announcement** on the home screen.
 2. Click **Create New** or edit an existing one.
-3. On **What it says**, fill in **Headline**, **Message** (press Enter twice between paragraphs), optional **Gold callout line**, and **Closing / signature**.
+3. On **What it says**, fill in **Headline**, **Message** (press Enter twice between paragraphs), optional **Gold callout line**, and **Closing / signature**. For a picture-only popup (a flyer), add a **Picture** and leave Headline and Message empty.
 4. On **When it shows**, tick **Showing on website**. That single switch is all it takes.
 5. Optional **Start showing on** / **Stop showing after** dates to schedule it.
 6. Save.
