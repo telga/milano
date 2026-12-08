@@ -41,7 +41,7 @@ export default async function AboutPage() {
         <div className="container-luxury grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-20 lg:pt-16">
           <div>
             <p {...load(0)} className="eyebrow">
-              About · The Original Milano
+              About · Flower Mound
             </p>
             <h1 {...load(1)} className="t-display t-h1 mt-5">
               Where Passion Meets <em>Perfection.</em>
