@@ -5,7 +5,7 @@ import { ArrowRight, Clock, MapPin, Phone } from 'lucide-react'
 import { BookButton } from '@/components/BookButton'
 import { Frame } from '@/components/Frame'
 import { BUSINESS } from '@/lib/constants'
-import { getMediaAlt, getMediaUrl } from '@/lib/media'
+import { coverSizes, getMediaAlt, getMediaUrl } from '@/lib/media'
 import { load } from '@/lib/motion'
 import type { SiteImageSlot } from '@/payload-types'
 import { cn } from '@/lib/utils'
@@ -18,6 +18,8 @@ type SlotImageProps = {
   fill?: boolean
   priority?: boolean
   sizes?: string
+  /** The frame's width / height, so a cropped photo is loaded wide enough to stay sharp. */
+  ratio?: number
 }
 
 export function SlotImage({
@@ -28,6 +30,7 @@ export function SlotImage({
   fill = true,
   priority,
   sizes = '100vw',
+  ratio = 4 / 5,
 }: SlotImageProps) {
   const media = slot?.usePlaceholder ? null : slot?.image
   const src = getMediaUrl(media, fallbackSrc)
@@ -42,7 +45,7 @@ export function SlotImage({
         alt={imageAlt}
         fill={fill}
         priority={priority}
-        sizes={sizes}
+        sizes={coverSizes(sizes, media, ratio)}
         className={cn('object-cover', darkSrc && 'theme-image-light', className)}
       />
       {darkSrc && (
@@ -51,7 +54,7 @@ export function SlotImage({
           alt={alt || getMediaAlt(darkMedia, imageAlt)}
           fill={fill}
           priority={priority}
-          sizes={sizes}
+          sizes={coverSizes(sizes, darkMedia, ratio)}
           className={cn('theme-image-dark object-cover', className)}
         />
       )}
@@ -101,7 +104,14 @@ export function PageHero({
         </div>
         <div {...load(2)} className="w-full pb-3 pr-3 md:w-56 lg:w-72">
           <Frame variant="petal" plate reveal={false} className="load-photo aspect-[16/9] md:aspect-[4/5]">
-            <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:768px) 100vw, 18rem" />
+            {/* ponytail: the ratio is the phone shape; the 4:5 desktop window asks for 2x its 18rem instead. */}
+            <SlotImage
+              slot={slot}
+              fallbackSrc={fallbackSrc}
+              priority
+              ratio={16 / 9}
+              sizes="(max-width:768px) 100vw, 36rem"
+            />
           </Frame>
         </div>
       </div>

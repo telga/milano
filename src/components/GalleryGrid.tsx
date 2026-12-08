@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
-import { getMediaAlt, getMediaUrl } from '@/lib/media'
+import { coverSizes, getMediaAlt, getMediaUrl } from '@/lib/media'
 import type { GalleryItem } from '@/payload-types'
 import { cn } from '@/lib/utils'
 
@@ -122,7 +122,11 @@ export function GalleryGrid({
                     alt={alt}
                     fill
                     className="object-cover"
-                    sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw"
+                    sizes={coverSizes(
+                      '(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw',
+                      item.image,
+                      index % 5 === 0 ? 1 / 2 : 1,
+                    )}
                   />
                 </span>
               </button>
