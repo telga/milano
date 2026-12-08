@@ -1,10 +1,12 @@
 'use client'
 
+import * as Dialog from '@radix-ui/react-dialog'
+import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { X } from 'lucide-react'
-
+import { Button } from '@/components/ui/button'
 import { getMediaAlt, getMediaUrl } from '@/lib/media'
+import { cn } from '@/lib/utils'
 import type { PopupAnnouncement } from '@/payload-types'
 
 type Props = {
@@ -13,135 +15,113 @@ type Props = {
   phone?: string
 }
 
-/** Admin-managed homepage notice. Opens on every load of the homepage; closing it only hides it for that visit. */
+/**
+ * Admin-managed homepage notice, laid out as on Milano Frisco: a card that rises in
+ * at the bottom right (full width on phones) and leaves the page usable behind it.
+ * Opens on every load of the homepage; closing it only hides it for that visit.
+ */
 export function AnnouncementPopup({ announcement, siteLogoUrl, phone }: Props) {
   const [visible, setVisible] = useState(false)
-
-  const dismiss = () => setVisible(false)
 
   // Opened after mount (not during SSR) so the dialog never mismatches hydration.
   useEffect(() => {
     if (announcement) setVisible(true)
   }, [announcement])
 
-  useEffect(() => {
-    if (!visible) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') dismiss()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  })
-
-  if (!announcement || !visible) return null
+  if (!announcement) return null
 
   const logoSrc = announcement.logo ? getMediaUrl(announcement.logo) : siteLogoUrl
-
   const paragraphs = (announcement.body ?? '').split(/\n\n+/).filter(Boolean)
   const headline = announcement.headline?.trim()
   const image = announcement.image && typeof announcement.image === 'object' ? announcement.image : null
   const imageSrc = image ? getMediaUrl(image) : null
-  const imageAlt = getMediaAlt(image, headline || 'Announcement from Milano Nail Spa Flower Mound')
-
-  // Picture-only popup (a flyer): the picture is the card, with no letter framing around it.
-  if (imageSrc && !headline && !paragraphs.length) {
-    return (
-      <div
-        className="animate-fade-in fixed inset-0 z-[200] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Announcement"
-        onClick={dismiss}
-      >
-        <figure className="animate-rise-in relative max-h-[90vh] max-w-xl cursor-pointer overflow-hidden rounded-lg shadow-[var(--elev-3)]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded flyer of unknown size */}
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            width={image?.width ?? undefined}
-            height={image?.height ?? undefined}
-            className="block h-auto max-h-[90vh] w-full object-contain"
-          />
-          {/* Top-left: flyers usually put the logo top-right. */}
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Close announcement"
-            className="absolute left-2 top-2 flex h-11 w-11 items-center justify-center rounded-full bg-surface/90 text-foreground shadow-[var(--elev-1)]"
-          >
-            <X className="h-5 w-5" aria-hidden />
-          </button>
-        </figure>
-      </div>
-    )
-  }
+  // Picture-only popup (a flyer): no letter chrome around it.
+  const hasText = Boolean(headline || paragraphs.length)
 
   return (
-    <div
-      className="animate-fade-in fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={headline ? 'popup-announcement-title' : undefined}
-      aria-label={headline ? undefined : 'Announcement'}
-      onClick={dismiss}
-    >
-      <article
-        className="animate-rise-in relative max-h-[90vh] w-full max-w-xl cursor-pointer overflow-y-auto petal border border-border bg-surface shadow-[var(--elev-3)]"
-        onClick={dismiss}
-      >
-        <div className="relative px-6 pb-10 pt-16 sm:px-12 sm:pb-12 sm:pt-20">
-          {logoSrc && (
-            <div className="mb-6 flex flex-col items-center gap-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logoSrc} alt="" className="h-16 w-16 object-contain" />
-              {phone && <p className="text-sm text-gold-ink">{phone}</p>}
-              {announcement.instagramHandle && (
-                <p className="text-sm text-muted">{announcement.instagramHandle}</p>
+    <Dialog.Root open={visible} onOpenChange={setVisible}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="animate-fade-in fixed inset-0 z-[200] bg-black/40" />
+        <Dialog.Content
+          aria-describedby={paragraphs.length ? 'popup-announcement-body' : undefined}
+          className={cn(
+            'animate-rise-in fixed inset-x-4 bottom-4 z-[210] max-h-[85vh] overflow-y-auto sm:inset-x-auto sm:bottom-8 sm:right-8 sm:w-[30rem]',
+            hasText
+              ? 'rounded-lg border border-border border-t-4 border-t-gold bg-surface shadow-[var(--elev-3)]'
+              : 'rounded-lg border border-border bg-surface p-2 shadow-[var(--elev-3)]',
+          )}
+        >
+          <div className={hasText ? 'p-6 sm:p-8' : 'relative'}>
+            <div
+              className={cn(
+                'flex items-start justify-between gap-4',
+                // Top-left: flyers usually put the logo top-right.
+                !hasText && 'absolute left-2 top-2 z-10',
               )}
-            </div>
-          )}
-
-          <p className="text-center text-sm text-muted">Tap anywhere to close</p>
-
-          {imageSrc && (
-            // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded flyer of unknown size
-            <img
-              src={imageSrc}
-              alt={imageAlt}
-              width={image?.width ?? undefined}
-              height={image?.height ?? undefined}
-              className="mx-auto mt-4 block h-auto max-h-[50vh] w-full rounded-md object-contain"
-            />
-          )}
-
-          {headline && (
-            <h2
-              id="popup-announcement-title"
-              className="t-display t-h3 mt-4 text-center uppercase tracking-[0.08em] text-gold-ink"
             >
-              {headline}
-            </h2>
-          )}
+              {hasText && <p className="eyebrow">A note from Milano</p>}
+              <Dialog.Close asChild>
+                <Button
+                  type="button"
+                  variant="utility"
+                  size="icon"
+                  className={cn('shrink-0', hasText ? '-mr-2 -mt-2' : 'bg-surface/90 shadow-[var(--elev-1)]')}
+                  aria-label="Close notice"
+                >
+                  <X className="h-4 w-4" aria-hidden />
+                </Button>
+              </Dialog.Close>
+            </div>
 
-          <div className="mt-6 space-y-4 text-center text-base leading-relaxed text-foreground/90">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-            ))}
+            {imageSrc && (
+              <div className={hasText ? 'mt-4' : 'overflow-hidden rounded-md'}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded flyer of unknown size */}
+                <img
+                  src={imageSrc}
+                  alt={getMediaAlt(image, headline || 'Announcement from Milano Nail Spa Flower Mound')}
+                  width={image?.width ?? undefined}
+                  height={image?.height ?? undefined}
+                  className={cn('block h-auto w-full object-contain', hasText ? 'max-h-[40vh] rounded-md' : 'max-h-[75vh]')}
+                />
+              </div>
+            )}
+
+            {/* Radix needs a title for screen readers even when the popup is a picture. */}
+            <Dialog.Title className={headline ? 't-display t-h3 mt-4 text-foreground' : 'sr-only'}>
+              {headline || 'Announcement'}
+            </Dialog.Title>
+
+            {paragraphs.length > 0 && (
+              <div id="popup-announcement-body" className="mt-5 space-y-3 text-base leading-relaxed text-muted">
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+
+            {announcement.highlightLine && (
+              <p className="mt-5 font-display text-xl italic text-gold-ink">{announcement.highlightLine}</p>
+            )}
+
+            {hasText && (announcement.signature || logoSrc || phone || announcement.instagramHandle) && (
+              <div className="mt-6 flex items-end justify-between gap-4 border-t border-border pt-5">
+                <div className="text-sm">
+                  {announcement.signature && (
+                    <p className="whitespace-pre-line font-display text-lg italic text-foreground">{announcement.signature}</p>
+                  )}
+                  <p className="mt-1 text-xs text-muted">
+                    {[phone, announcement.instagramHandle].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+                {logoSrc && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logoSrc} alt="" className="h-12 w-12 object-contain" />
+                )}
+              </div>
+            )}
           </div>
-
-          {announcement.highlightLine && (
-            <p className="num mt-6 text-center text-xl text-gold-ink">
-              {announcement.highlightLine}
-            </p>
-          )}
-
-          {announcement.signature && (
-            <p className="mt-8 whitespace-pre-line text-center font-display text-xl italic text-gold-ink sm:text-2xl">
-              {announcement.signature}
-            </p>
-          )}
-        </div>
-      </article>
-    </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
