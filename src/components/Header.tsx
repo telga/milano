@@ -21,9 +21,7 @@ type HeaderProps = {
   hiddenNavigationItems?: SiteSetting['hiddenNavigationItems']
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
-
-/** Site header, laid out as on Milano Frisco: a numbered chapter index on desktop, a Menu sheet below it. */
+/** Site header, laid out as on Milano Frisco: a centred link row on desktop, a Menu sheet below it. */
 export function Header({ bookingHref, phone = BUSINESS.phone, hiddenNavigationItems }: HeaderProps) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -72,19 +70,15 @@ export function Header({ bookingHref, phone = BUSINESS.phone, hiddenNavigationIt
       <div className="container-luxury flex h-[var(--header-h)] items-center justify-between gap-6">
         <Wordmark className="shrink-0" />
 
-        {/* Desktop: a chapter index, a small gold number set over each label. */}
-        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
-          {visibleLinks.map((link, index) => (
+        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
+          {visibleLinks.map((link) => (
             <Link
               key={link.href}
               href={navHref(link, classic)}
               aria-current={isActive(link) ? 'page' : undefined}
               className="nav-chapter"
             >
-              <span className="nav-chapter-no" aria-hidden>
-                {pad(index + 1)}
-              </span>
-              <span className="nav-chapter-label">{link.label}</span>
+              {link.label}
             </Link>
           ))}
         </nav>
@@ -134,9 +128,8 @@ export function Header({ bookingHref, phone = BUSINESS.phone, hiddenNavigationIt
                           href={navHref(link, classic)}
                           onClick={() => setOpen(false)}
                           aria-current={isActive(link) ? 'page' : undefined}
-                          className="group flex items-baseline gap-5 py-4 transition-colors hover:text-gold-ink"
+                          className="group flex items-baseline py-4 transition-colors hover:text-gold-ink"
                         >
-                          <span className="num w-6 text-base text-gold-ink">{pad(index + 1)}</span>
                           <span
                             className={cn(
                               'font-display text-[2.4rem] font-medium leading-none tracking-[-0.01em] transition-transform duration-300 group-hover:translate-x-1.5',
