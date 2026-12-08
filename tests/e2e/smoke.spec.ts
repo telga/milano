@@ -116,7 +116,7 @@ test.describe('Milano Nail Spa public site', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     const mainNav = page.getByRole('navigation', { name: 'Main' })
-    await expect(mainNav.getByRole('link', { name: 'About Us' })).toBeVisible()
+    await expect(mainNav.getByRole('link', { name: 'About', exact: true })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: 'Services' })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: 'Contact' })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: 'Visit Us' })).toHaveCount(0)

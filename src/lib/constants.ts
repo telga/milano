@@ -17,12 +17,12 @@ export const BUSINESS = {
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home', anchor: 'home' },
-  { href: '/about', label: 'About Us', anchor: 'about' },
   { href: '/services', label: 'Services', anchor: 'services' },
   { href: '/specialties', label: 'Specialties', anchor: 'specialties' },
-  { href: '/promotions', label: 'Promotions', anchor: 'promotions' },
+  { href: '/promotions', label: 'Promo', anchor: 'promotions' },
   { href: '/gallery', label: 'Gallery', anchor: 'gallery' },
   { href: '/blog', label: 'Blog', anchor: 'blog' },
+  { href: '/about', label: 'About', anchor: 'about' },
   { href: '/contact', label: 'Contact', anchor: 'contact' },
 ] as const
 

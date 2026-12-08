@@ -202,12 +202,12 @@ export const SiteSettings: GlobalConfig = {
               hasMany: true,
               options: [
                 { label: 'Home', value: 'home' },
-                { label: 'About Us', value: 'about' },
-                { label: 'Promotions', value: 'promotions' },
-                { label: 'Specialties', value: 'specialties' },
                 { label: 'Services', value: 'services' },
+                { label: 'Specialties', value: 'specialties' },
+                { label: 'Promo', value: 'promotions' },
                 { label: 'Gallery', value: 'gallery' },
                 { label: 'Blog', value: 'blog' },
+                { label: 'About', value: 'about' },
                 { label: 'Contact', value: 'contact' },
               ],
               admin: {
