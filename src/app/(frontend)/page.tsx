@@ -32,8 +32,9 @@ export const revalidate = 60
 
 export const metadata = buildPageMetadata('Milano Nail Spa Flower Mound')
 
-/** How many categories the home index shows before "See the full menu". */
+/** How many categories the home index shows before "See the full menu" (fewer on phones). */
 const HOME_CATEGORY_COUNT = 8
+const HOME_CATEGORY_COUNT_MOBILE = 5
 
 export default async function HomePage() {
   if (isClassicLayout()) {
@@ -88,12 +89,17 @@ export default async function HomePage() {
             categories={categories}
             hideIcons={settings?.hideServiceCardIcons || false}
             limit={HOME_CATEGORY_COUNT}
+            mobileLimit={HOME_CATEGORY_COUNT_MOBILE}
           />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-base text-muted">
-              {categories.length > HOME_CATEGORY_COUNT
-                ? `Plus ${categories.length - HOME_CATEGORY_COUNT} more, from lashes to waxing.`
-                : 'The full menu, with every ritual described.'}
+              {[HOME_CATEGORY_COUNT_MOBILE, HOME_CATEGORY_COUNT].map((shown, i) => (
+                <span key={shown} className={i === 0 ? 'md:hidden' : 'max-md:hidden'}>
+                  {categories.length > shown
+                    ? `Plus ${categories.length - shown} more, from lashes to waxing.`
+                    : 'The full menu, with every ritual described.'}
+                </span>
+              ))}
             </p>
             <Link href="/services" className="link-gold">
               See the full menu <ArrowRight className="h-4 w-4" />
