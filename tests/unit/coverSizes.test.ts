@@ -18,6 +18,10 @@ describe('coverSizes', () => {
     assert.equal(coverSizes('25vw', photo(900, 1200), 4 / 5), '25vw')
   })
 
+  it('widens a photo that already fits when the frame zooms it', () => {
+    assert.equal(coverSizes('25vw', photo(900, 1200), 3 / 4, 1.15), 'calc(25vw * 1.15)')
+  })
+
   it('leaves sizes alone without known dimensions', () => {
     assert.equal(coverSizes('25vw', null, 4 / 5), '25vw')
     assert.equal(coverSizes('25vw', { id: 1, alt: '' } as Media, 4 / 5), '25vw')
