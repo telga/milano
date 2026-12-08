@@ -12,7 +12,7 @@ type BookButtonProps = {
   bookingHref: string
 }
 
-function BookArrow() {
+export function BookArrow() {
   return (
     <svg viewBox="0 0 18 10" className="btn-arrow" fill="none" aria-hidden focusable="false">
       <path

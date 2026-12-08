@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 
 import {
   highlightRuns,
+  matchIsVisible,
   normalizeSearch,
   searchTerms,
   serviceMatches,
@@ -47,6 +48,14 @@ describe('serviceMatches', () => {
 
   it('matches everything when the query is empty', () => {
     assert.ok(serviceMatches(pedicure, 'Pedicure', []))
+  })
+})
+
+describe('matchIsVisible', () => {
+  it('is false when the hit is only inside the inclusions', () => {
+    assert.ok(!matchIsVisible(pedicure, 'Pedicure', searchTerms('sea salt')))
+    assert.ok(matchIsVisible(pedicure, 'Pedicure', searchTerms('botanical')))
+    assert.ok(matchIsVisible(pedicure, 'Pedicure', []))
   })
 })
 

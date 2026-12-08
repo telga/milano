@@ -39,6 +39,17 @@ export function serviceMatches(service: SearchableService, categoryName: string,
 }
 
 /**
+ * True when the match shows without opening the entry (name, description or
+ * category). Otherwise the hit is inside "What's included" and the entry
+ * should open itself.
+ */
+export function matchIsVisible(service: SearchableService, categoryName: string, terms: string[]): boolean {
+  if (!terms.length) return true
+  const haystack = normalizeSearch([categoryName, service.name, service.description || ''].join(' '))
+  return terms.every((term) => haystack.includes(term))
+}
+
+/**
  * Split `text` into plain and matched runs for highlighting. Matching is
  * case-insensitive on the original text; accent-folded hits that can't be
  * located verbatim are simply left unhighlighted.

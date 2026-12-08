@@ -9,7 +9,7 @@ import { BlogCardGrid, ContentCardGrid } from '@/components/ContentCards'
 import { ContactForm } from '@/components/ContactForm'
 import { GalleryGrid } from '@/components/GalleryGrid'
 import { ReviewsSection } from '@/components/ReviewsSection'
-import { ServiceAccordion } from '@/components/ServiceAccordion'
+import { ServiceMenu } from '@/components/ServiceMenu'
 import { ServiceIconGrid } from '@/components/ServiceIconGrid'
 import { HomeHero, PageHero, SlotImage } from '@/components/SiteImage'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -196,8 +196,8 @@ export async function ClassicHome() {
             basePath="/#services"
             hideIcons={settings?.hideServiceCardIcons || false}
           />
-          <div className="mx-auto mt-14 max-w-4xl">
-            <ServiceAccordion groups={serviceGroups} searchable phone={phone} />
+          <div className="mt-14">
+            <ServiceMenu groups={serviceGroups} bookingHref={bookingHref} phone={phone} />
           </div>
         </div>
       </section>
