@@ -5,31 +5,49 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import { coverSizes, getMediaAlt, getMediaUrl } from '@/lib/media'
 import type { BlogPost, Promotion, Specialty } from '@/payload-types'
+import { cn } from '@/lib/utils'
 
-/** Promotions and specialties: an arched photograph over a caption, like a menu plate. */
+/**
+ * Promotions and specialties: a photograph over a caption, like a menu plate. Specialties
+ * sit in the house petal; promotions are flyers, so they show whole in a plain rectangle.
+ */
 export function ContentCardGrid({
   items,
+  basePath,
 }: {
   items: Array<Promotion | Specialty>
   basePath?: '/promotions' | '/specialties'
 }) {
+  const flyer = basePath === '/promotions'
   if (!items.length) return null
 
   return (
     <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => (
         <article key={item.id} data-reveal className="group">
-          {item.image && (
-            <div className="photo petal lift aspect-[4/5] shadow-[var(--elev-1)]">
-              <Image
-                src={getMediaUrl(item.image)}
-                alt={getMediaAlt(item.image, item.title)}
-                fill
-                className="object-cover"
-                sizes={coverSizes('(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw', item.image, 4 / 5)}
-              />
-            </div>
-          )}
+          {item.image &&
+            (flyer && typeof item.image === 'object' && item.image.width && item.image.height ? (
+              <div className="photo lift rounded-lg shadow-[var(--elev-1)]">
+                <Image
+                  src={getMediaUrl(item.image)}
+                  alt={getMediaAlt(item.image, item.title)}
+                  width={item.image.width}
+                  height={item.image.height}
+                  className="block h-auto w-full"
+                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                />
+              </div>
+            ) : (
+              <div className={cn('photo lift aspect-[4/5] shadow-[var(--elev-1)]', flyer ? 'rounded-lg' : 'petal')}>
+                <Image
+                  src={getMediaUrl(item.image)}
+                  alt={getMediaAlt(item.image, item.title)}
+                  fill
+                  className="object-cover"
+                  sizes={coverSizes('(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw', item.image, 4 / 5)}
+                />
+              </div>
+            ))}
           <div className="mt-5 flex gap-4">
             <span className="num pt-1 text-lg text-gold-ink">{String(index + 1).padStart(2, '0')}</span>
             <div className="min-w-0">
