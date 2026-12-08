@@ -308,7 +308,7 @@ test.describe('Admin', () => {
     await loginAsAdmin(page)
 
     await page.goto('/admin/collections/site-image-slots')
-    await page.getByText('Home — Hero', { exact: true }).first().click()
+    await page.getByText('Home — Top, large photo', { exact: true }).first().click()
     await expect(
       page.getByText('Use grey crosshatch placeholder', { exact: true }).first(),
     ).toBeVisible()
