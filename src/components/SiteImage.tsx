@@ -143,7 +143,7 @@ export function HomeHero({
   address = BUSINESS.address,
   hours,
 }: HomeHeroProps) {
-  const firstHours = hours?.[0]
+  const hoursRows = hours?.length ? hours : BUSINESS.hours
 
   return (
     <section className="border-b border-border">
@@ -185,10 +185,14 @@ export function HomeHero({
         <ul className="container-luxury grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
           <li className="flex items-center gap-4 py-5 md:pr-6">
             <Clock className="h-5 w-5 shrink-0 text-gold" aria-hidden />
-            <div>
-              <p className="text-sm text-muted">{firstHours?.label || 'Monday – Saturday'}</p>
-              <p className="font-medium">{firstHours?.value || '9:00 AM – 7:00 PM'}</p>
-            </div>
+            <dl className="flex flex-wrap gap-x-8 gap-y-2">
+              {hoursRows.map((row) => (
+                <div key={row.label}>
+                  <dt className="text-sm text-muted">{row.label}</dt>
+                  <dd className="whitespace-nowrap font-medium">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
           </li>
           <li className="md:px-6">
             <a
