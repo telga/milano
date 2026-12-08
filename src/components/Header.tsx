@@ -7,7 +7,6 @@ import { ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import { BookButton } from '@/components/BookButton'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { Button } from '@/components/ui/button'
 import { Wordmark } from '@/components/Wordmark'
 import { resolveBookingHref } from '@/lib/booking'
@@ -84,7 +83,6 @@ export function Header({ bookingHref, phone = BUSINESS.phone, hiddenNavigationIt
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
           {/* Only where the full nav shows; wherever Menu shows, booking lives in the menu. */}
           <div className="hidden xl:block">
             <BookButton bookingHref={bookHref} size="sm" label="Book Now" />

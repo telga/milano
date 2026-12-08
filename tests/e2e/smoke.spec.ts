@@ -85,22 +85,13 @@ test.describe('Milano Nail Spa public site', () => {
     await expect(page.locator('footer').getByText('Monday – Saturday')).toBeVisible()
   })
 
-  test('theme follows the device default', async ({ page }) => {
+  test('site stays light when the device prefers dark', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
     await gotoHome(page)
-
-    const deviceTheme = await page.evaluate(() =>
-      window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
-    )
-    await expect(page.locator('html')).toHaveAttribute('data-theme', deviceTheme)
-
-    const toggle = page.getByRole('button', { name: /Switch to (dark|light) mode/i })
-    await expect(toggle).toHaveAttribute('data-theme-ready', 'true')
-
-    await toggle.click()
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', deviceTheme)
-
-    await page.reload()
-    await expect(page.locator('html')).toHaveAttribute('data-theme', deviceTheme)
+    await expect(page.locator('html')).not.toHaveClass(/dark/)
+    await expect(page.getByRole('button', { name: /Switch to (dark|light) mode/i })).toHaveCount(0)
+    // The paper background, not a dark one.
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 240, 232)')
   })
 
   test('services page renders categories', async ({ page }) => {
@@ -319,8 +310,8 @@ test.describe('Admin', () => {
     await expect(
       page.getByText('Use grey crosshatch placeholder', { exact: true }).first(),
     ).toBeVisible()
-    await expect(page.getByText('Photo (light mode / default)', { exact: true }).first()).toBeVisible()
-    await expect(page.getByText('Photo (dark mode)', { exact: true }).first()).toBeVisible()
+    await expect(page.getByText('Photo', { exact: true }).first()).toBeVisible()
+    await expect(page.getByText('Photo (dark mode)', { exact: true })).toHaveCount(0)
 
     await page.goto('/admin/globals/site-settings')
     await page.getByRole('button', { name: 'Navigation' }).click()

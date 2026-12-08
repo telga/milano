@@ -157,13 +157,11 @@ export const SiteImageSlots: CollectionConfig = {
     },
     {
       name: 'image',
-      label: 'Photo (light mode / default)',
+      label: 'Photo',
       type: 'upload',
       relationTo: 'media',
       required: false,
       admin: {
-        description:
-          'Choose the standard photo. For Home — Top, large photo, this is the light-mode photo and the fallback when no dark-mode photo is selected.',
         condition: (_data, siblingData) => !siblingData?.usePlaceholder,
         components: photoCell,
       },
@@ -174,13 +172,9 @@ export const SiteImageSlots: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       required: false,
-      admin: {
-        description:
-          'Optional: choose a different photo for the Home top photo in dark mode. Leave empty to use the light/default photo in both themes.',
-        condition: (data, siblingData) =>
-          (siblingData?.slotId === 'home-hero' || data?.slotId === 'home-hero') &&
-          !siblingData?.usePlaceholder,
-      },
+      // ponytail: the site is light-only now. Hidden, not removed, so saved photos and the
+      // production column survive without a migration; drop it in a later schema change.
+      admin: { hidden: true },
     },
     {
       name: 'sortOrder',

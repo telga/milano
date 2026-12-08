@@ -38,30 +38,16 @@ export function SlotImage({
   const media = slot?.usePlaceholder ? null : slot?.image
   const src = getMediaUrl(media, fallbackSrc)
   const imageAlt = alt || getMediaAlt(media, slot?.label || 'Milano Nail Spa')
-  const darkMedia = slot?.usePlaceholder ? null : slot?.darkModeImage
-  const darkSrc = darkMedia ? getMediaUrl(darkMedia, src) : null
 
   return (
-    <>
-      <Image
-        src={src}
-        alt={imageAlt}
-        fill={fill}
-        priority={priority}
-        sizes={coverSizes(sizes, media, ratio, FRAME_ZOOM)}
-        className={cn('object-cover', darkSrc && 'theme-image-light', className)}
-      />
-      {darkSrc && (
-        <Image
-          src={darkSrc}
-          alt={alt || getMediaAlt(darkMedia, imageAlt)}
-          fill={fill}
-          priority={priority}
-          sizes={coverSizes(sizes, darkMedia, ratio, FRAME_ZOOM)}
-          className={cn('theme-image-dark object-cover', className)}
-        />
-      )}
-    </>
+    <Image
+      src={src}
+      alt={imageAlt}
+      fill={fill}
+      priority={priority}
+      sizes={coverSizes(sizes, media, ratio, FRAME_ZOOM)}
+      className={cn('object-cover', className)}
+    />
   )
 }
 

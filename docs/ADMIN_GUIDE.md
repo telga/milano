@@ -20,7 +20,7 @@ The dashboard is task-oriented for salon staff. Editors see content workflows on
 1. Open **Photos → Website Photo Spots**
 2. Each row is labeled by page and position (e.g. "Home — Hero")
 3. Click a row → choose a **Photo**, or enable **Use grey crosshatch placeholder** → **Save**
-4. **Home — Hero** also has an optional **Photo (dark mode)**. `SlotImage` switches between it and the light/default image using the root `.dark` theme class.
+4. The site is light-only. The old `darkModeImage` field is hidden in admin and unused; it stays in the schema so saved data is kept.
 5. The placeholder flag keeps both selected images stored and makes `SlotImage` use `/images/placeholder.svg`
 
 ### Navigation visibility

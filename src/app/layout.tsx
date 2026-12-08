@@ -4,7 +4,6 @@ import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import { BUSINESS } from '@/lib/constants'
 import { localBusinessJsonLd } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/siteUrl'
-import { THEME_INIT_SCRIPT } from '@/lib/theme'
 
 import './globals.css'
 
@@ -36,10 +35,7 @@ export default function RootLayout({
   const jsonLd = localBusinessJsonLd({})
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
+    <html lang="en">
       <body className={`${cormorant.variable} ${dmSans.variable} min-h-screen bg-background text-foreground antialiased`}>
         <script
           type="application/ld+json"
