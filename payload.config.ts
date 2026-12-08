@@ -17,7 +17,7 @@ import { PopupAnnouncements } from './src/collections/PopupAnnouncements'
 import { Promotions } from './src/collections/Promotions'
 import { ServiceCategories } from './src/collections/ServiceCategories'
 import { Services } from './src/collections/Services'
-import { SiteImageSlots } from './src/collections/SiteImageSlots'
+import { SiteImageSlots, syncImageSlots } from './src/collections/SiteImageSlots'
 import { Specialties } from './src/collections/Specialties'
 import { Reviews } from './src/collections/Reviews'
 import { Users } from './src/collections/Users'
@@ -79,6 +79,7 @@ export default buildConfig({
     MetricsEvents,
   ],
   globals: [SiteSettings],
+  onInit: syncImageSlots,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'dev-secret-change-in-production',
   typescript: {
