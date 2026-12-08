@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // Dev only: let phones on the local network load the dev server (comma-separated hosts).
   allowedDevOrigins: process.env.DEV_LAN_HOSTS?.split(',').filter(Boolean),
   images: {
+    // Photos are the product here: serve them near-original instead of the default q75.
+    qualities: [90],
     remotePatterns: [
       {
         protocol: 'https',

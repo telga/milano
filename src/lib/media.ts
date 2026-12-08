@@ -29,10 +29,11 @@ export function getMediaUrl(media: MediaLike, fallback?: string): string {
  * `sizes` for an object-cover image. Cover crops a photo wider than its box,
  * so the browser must load it wider than the box or the crop is upscaled.
  * `boxRatio` is the frame's width / height (4/5 for a portrait frame).
+ * `zoom` is any CSS scale on the picture (a frame's parallax runs at 1.15).
  */
-export function coverSizes(sizes: string, media: MediaLike, boxRatio: number): string {
+export function coverSizes(sizes: string, media: MediaLike, boxRatio: number, zoom = 1): string {
   if (!media || typeof media === 'number' || !media.width || !media.height) return sizes
-  const k = media.width / media.height / boxRatio
+  const k = Math.max(media.width / media.height / boxRatio, 1) * zoom
   if (k <= 1.05) return sizes
   // ponytail: one factor for every breakpoint; a frame that changes shape per breakpoint over-fetches a little on the wider one.
   return sizes

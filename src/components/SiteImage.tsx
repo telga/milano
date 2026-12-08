@@ -10,6 +10,9 @@ import { load } from '@/lib/motion'
 import type { SiteImageSlot } from '@/payload-types'
 import { cn } from '@/lib/utils'
 
+/** Pictures in a Frame drift at up to 1.15x (globals.css, .frame > .photo img). */
+const FRAME_ZOOM = 1.15
+
 type SlotImageProps = {
   slot?: SiteImageSlot | null
   fallbackSrc?: string
@@ -45,7 +48,7 @@ export function SlotImage({
         alt={imageAlt}
         fill={fill}
         priority={priority}
-        sizes={coverSizes(sizes, media, ratio)}
+        sizes={coverSizes(sizes, media, ratio, FRAME_ZOOM)}
         className={cn('object-cover', darkSrc && 'theme-image-light', className)}
       />
       {darkSrc && (
@@ -54,7 +57,7 @@ export function SlotImage({
           alt={alt || getMediaAlt(darkMedia, imageAlt)}
           fill={fill}
           priority={priority}
-          sizes={coverSizes(sizes, darkMedia, ratio)}
+          sizes={coverSizes(sizes, darkMedia, ratio, FRAME_ZOOM)}
           className={cn('theme-image-dark object-cover', className)}
         />
       )}
