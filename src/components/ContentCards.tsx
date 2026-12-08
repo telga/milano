@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
-import { getMediaAlt, getMediaUrl } from '@/lib/media'
+import { coverSizes, getMediaAlt, getMediaUrl } from '@/lib/media'
 import type { BlogPost, Promotion, Specialty } from '@/payload-types'
 
 /** Promotions and specialties: an arched photograph over a caption, like a menu plate. */
@@ -26,7 +26,7 @@ export function ContentCardGrid({
                 alt={getMediaAlt(item.image, item.title)}
                 fill
                 className="object-cover"
-                sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+                sizes={coverSizes('(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw', item.image, 4 / 5)}
               />
             </div>
           )}

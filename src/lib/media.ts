@@ -25,6 +25,22 @@ export function getMediaUrl(media: MediaLike, fallback?: string): string {
   return fallback || '/images/placeholder.svg'
 }
 
+/**
+ * `sizes` for an object-cover image. Cover crops a photo wider than its box,
+ * so the browser must load it wider than the box or the crop is upscaled.
+ * `boxRatio` is the frame's width / height (4/5 for a portrait frame).
+ */
+export function coverSizes(sizes: string, media: MediaLike, boxRatio: number): string {
+  if (!media || typeof media === 'number' || !media.width || !media.height) return sizes
+  const k = media.width / media.height / boxRatio
+  if (k <= 1.05) return sizes
+  // ponytail: one factor for every breakpoint; a frame that changes shape per breakpoint over-fetches a little on the wider one.
+  return sizes
+    .split(',')
+    .map((part) => part.replace(/(\S+)\s*$/, `calc($1 * ${k.toFixed(2)})`))
+    .join(',')
+}
+
 export function getMediaAlt(media: MediaLike, fallback = 'Milano Nail Spa'): string {
   if (!media || typeof media === 'number') return fallback
   return media.alt || fallback

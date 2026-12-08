@@ -112,7 +112,7 @@ export default async function AboutPage() {
                 variant={i % 2 === 0 ? 'petal' : 'rect'}
                 className="aspect-[3/4] w-[70vw] shrink-0 snap-start sm:w-auto"
               >
-                <SlotImage slot={slots[id]} sizes="(max-width:640px) 70vw, 25vw" />
+                <SlotImage slot={slots[id]} ratio={3 / 4} sizes="(max-width:640px) 70vw, 25vw" />
               </Frame>
             ))}
           </div>
