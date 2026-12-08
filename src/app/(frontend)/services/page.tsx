@@ -1,6 +1,6 @@
 import { BookButton } from '@/components/BookButton'
 import { SectionHeading } from '@/components/SectionHeading'
-import { ServiceAccordion } from '@/components/ServiceAccordion'
+import { ServiceMenu } from '@/components/ServiceMenu'
 import { PageHero } from '@/components/SiteImage'
 import { resolveBookingHref } from '@/lib/booking'
 import { BUSINESS } from '@/lib/constants'
@@ -35,9 +35,9 @@ export default async function ServicesPage() {
       </PageHero>
 
       <section id="menu" className="section-pad">
-        <div className="container-luxury max-w-4xl">
+        <div className="container-luxury">
           <SectionHeading eyebrow="Every Ritual" title="Complete" accent="Menu." className="mb-10" />
-          <ServiceAccordion groups={groups} searchable phone={settings?.phone || BUSINESS.phone} />
+          <ServiceMenu groups={groups} bookingHref={bookingHref} phone={settings?.phone || BUSINESS.phone} />
           <div className="mt-12 flex justify-center">
             <BookButton bookingHref={bookingHref} size="lg" label="Book Appointment" className="w-full sm:w-auto" />
           </div>
