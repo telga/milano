@@ -150,7 +150,7 @@ export function HomeHero({
       <div className="container-luxury grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-16">
         <div>
           <p {...load(0)} className="eyebrow">
-            The Original Milano · Est. 2023
+            Flower Mound · Est. 2023
           </p>
           <h1 {...load(1)} className="t-display t-hero mt-6 text-foreground">
             Luxury in <em>Every</em> Detail.
