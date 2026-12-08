@@ -51,13 +51,26 @@ async function setBookingSettings(
   await revalidateSiteContent(page.request)
 }
 
+/**
+ * Open the homepage and close the notice if one is up. The notice is a modal dialog,
+ * so while it is open the rest of the page is hidden from role-based locators.
+ */
+async function gotoHome(page: Page) {
+  await page.goto('/')
+  const notice = page.getByRole('dialog')
+  const shown = await notice.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false)
+  if (!shown) return
+  await page.keyboard.press('Escape')
+  await expect(notice).toHaveCount(0)
+}
+
 function headerBookLink(page: Page) {
   return page.locator('header').getByRole('link', { name: 'Book Now' })
 }
 
 test.describe('Milano Nail Spa public site', () => {
   test('homepage loads', async ({ page }) => {
-    await page.goto('/')
+    await gotoHome(page)
     await expect(
       page.getByRole('heading', { name: /Luxury in Every Detail/i }).first(),
     ).toBeVisible()
@@ -65,7 +78,7 @@ test.describe('Milano Nail Spa public site', () => {
   })
 
   test('home shows Google reviews and footer shows hours', async ({ page }) => {
-    await page.goto('/')
+    await gotoHome(page)
     const reviews = page.getByRole('region', { name: 'Customer reviews' })
     await expect(reviews.getByRole('heading', { name: /What Our Customers/i })).toBeVisible()
     await expect(reviews.getByRole('listitem')).toHaveCount(10)
@@ -73,13 +86,7 @@ test.describe('Milano Nail Spa public site', () => {
   })
 
   test('theme follows the device default', async ({ page }) => {
-    await page.goto('/')
-    const dialog = page.locator('[role="dialog"]')
-    await dialog.waitFor({ state: 'visible', timeout: 5000 }).catch(() => null)
-    if (await dialog.isVisible().catch(() => false)) {
-      await dialog.click({ position: { x: 8, y: 8 } })
-      await expect(dialog).toHaveCount(0)
-    }
+    await gotoHome(page)
 
     const deviceTheme = await page.evaluate(() =>
       window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -114,7 +121,7 @@ test.describe('Milano Nail Spa public site', () => {
 
   test('navigation links remain available', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await gotoHome(page)
     const mainNav = page.getByRole('navigation', { name: 'Main' })
     await expect(mainNav.getByRole('link', { name: 'About', exact: true })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: 'Services' })).toBeVisible()
@@ -185,7 +192,7 @@ test.describe('Booking facade', () => {
   test('book link uses ABC when custom booking is off', async ({ page }) => {
     test.slow()
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await gotoHome(page)
     const bookLink = headerBookLink(page)
     await expect(bookLink).toBeVisible()
     await expect(bookLink).toHaveAttribute('href', /abcapp\.us/)
@@ -203,7 +210,7 @@ test.describe('Booking facade', () => {
     await setCustomBookingEnabled(page, true)
 
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/')
+    await gotoHome(page)
     const bookLink = headerBookLink(page)
     await expect(bookLink).toHaveAttribute('href', '/book')
     await expect(bookLink).not.toHaveAttribute('target', '_blank')
