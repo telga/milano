@@ -56,8 +56,8 @@
   --surface: #1d1914;
   --foreground: #eee8dd;
   --muted: #aca497;
-  --border: #2f342f;
-  --border-strong: #4a5049;
+  --border: #352c21;
+  --border-strong: #574937;
   --stone: #2a241b;
 
   --gold: #c9a45c;
@@ -75,7 +75,7 @@
   --glow-shade: color-mix(in srgb, var(--bronze) 14%, transparent);
   --primary: #c9a45c;
   --primary-hover: #dcbd7f;
-  --on-primary: #141612;
+  --on-primary: #14110d;
 
   --shadow-soft: 0 24px 60px -24px rgb(0 0 0 / 0.7);
   --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -8px rgb(0 0 0 / 0.5);
@@ -589,7 +589,7 @@ html.reveal-on [data-reveal-frame]:not(.is-in) {
   }
   .dark .band .btn-primary {
     background: var(--gold);
-    color: #141612;
+    color: #14110d;
   }
   .band .btn-outline {
     border-color: color-mix(in srgb, var(--on-bronze) 45%, transparent);
