@@ -61,6 +61,8 @@ type ServiceIconGridProps = {
   hideIcons?: boolean
   /** Show only the first n categories (home page preview). */
   limit?: number
+  /** Phones only: show the first n of those, without descriptions, so the preview stays short. */
+  mobileLimit?: number
 }
 
 function categoryHref(basePath: string, slug: string) {
@@ -74,6 +76,7 @@ export function ServiceIconGrid({
   basePath = '/services',
   hideIcons = false,
   limit,
+  mobileLimit,
 }: ServiceIconGridProps) {
   const all: GridItem[] = categories?.length
     ? categories.map((category) => ({
@@ -97,7 +100,11 @@ export function ServiceIconGrid({
         const hash = item.href.includes('#') ? item.href.split('#')[1] : null
 
         return (
-          <li key={item.title} data-reveal className="border-b border-border">
+          <li
+            key={item.title}
+            data-reveal
+            className={cn('border-b border-border', mobileLimit != null && index >= mobileLimit && 'max-md:hidden')}
+          >
             <Link
               href={item.href}
               className="group -mx-3 flex min-h-[4.5rem] items-center gap-4 rounded-lg px-3 py-5 transition-[background-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[var(--elev-2)] sm:gap-5"
@@ -115,7 +122,7 @@ export function ServiceIconGrid({
                   {item.title}
                 </span>
                 {item.description && (
-                  <span className="mt-1 block text-[0.9375rem] leading-snug text-muted">
+                  <span className={cn('mt-1 block text-[0.9375rem] leading-snug text-muted', mobileLimit != null && 'max-md:hidden')}>
                     {item.description}
                   </span>
                 )}
