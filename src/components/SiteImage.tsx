@@ -144,7 +144,7 @@ export function HomeHero({
 
   return (
     <section className="border-b border-border">
-      <div className="container-luxury grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-16">
+      <div className="container-luxury grid gap-10 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-16">
         <div>
           <p {...load(0)} className="eyebrow">
             The Original Milano · Est. 2023
@@ -166,7 +166,7 @@ export function HomeHero({
 
         <div {...load(2)} className="relative mx-auto w-full max-w-md lg:max-w-none">
           <Frame variant="petal" plate reveal={false} className="load-photo aspect-[4/5] w-full">
-            <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:1024px) 100vw, 45vw" />
+            <SlotImage slot={slot} fallbackSrc={fallbackSrc} priority sizes="(max-width:1024px) 100vw, 37rem" />
           </Frame>
           <div
             aria-hidden
