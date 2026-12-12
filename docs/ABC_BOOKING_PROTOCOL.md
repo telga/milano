@@ -30,9 +30,9 @@ Service ID format used by Milano: `categoryKey::serviceName::index` (e.g. `manic
 
 1. Browser calls `/api/booking/*` only
 2. Next.js server calls ABC JSON endpoints
-3. CMS services merged via `abcServiceId` or fuzzy name match
-4. Submit gated by `ABC_BOOKING_ENABLED=true` (default off in `.env.example`)
-5. Hard cap `ABC_BOOKING_MAX_PER_DAY` (default **1**) — persisted in `.data/abc-submit-quota.json`
+3. Booking menu is ABC's catalog as-is: ABC's names, order, durations and prices (no CMS merge)
+4. Submit gated by **both** `ABC_BOOKING_ENABLED=true` (default off in `.env.example`) **and** the Admin booking toggles (`useCustomBookingFrontend`, `useNativeAbcBooking`, `allowBookingSubmit`)
+5. No per-day send cap: the deploy switch and the Admin toggles are the controls
 
 ### Submit payload
 
@@ -40,14 +40,15 @@ Service ID format used by Milano: `categoryKey::serviceName::index` (e.g. `manic
 POST { command: "newappointment", appid: "demo", appointment: "<base64 JSON>" }
 ```
 
-Decoded appointment includes services (`name` = category, `children` = ABC service key), `date` (M/D/YYYY), `hour` (`09:30 AM`), phone digits, staff `request`, and shop option fields.
+Decoded appointment includes services (`name` = category, `children` = ABC service key), `date` (MM/DD/YYYY, zero-padded), `hour` (`09:30 AM`), phone digits, staff `request`, and shop option fields.
 
 ## Rollout checklist (store)
 
 - [ ] Review go/no-go verdict with developer
 - [ ] Enable **Use native Milano booking UI** under Hours & Contact → Booking (requires custom booking ON)
-- [ ] Test catalog + staff steps on `/book`
-- [ ] Set `ABC_BOOKING_ENABLED=true` and `ABC_BOOKING_MAX_PER_DAY=1` in `.env.local`
+- [ ] Test the menu, date picker and staff steps on `/book`
+- [ ] Turn on **Allow live booking submissions** in Admin (with the two booking toggles above)
+- [ ] Set `ABC_BOOKING_ENABLED=true` in `.env.local`
 - [ ] Complete **one** test appointment with staff present
 - [ ] Confirm SMS confirmation matches direct ABC booking
 - [ ] Re-run `npm run probe:abc-booking` monthly

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { BookingFacade } from '@/components/booking/BookingFacade'
 import { BookingWizard } from '@/components/booking/native'
 import { getAbcBookingUrl, isBookingSubmitEnabled, isCustomBookingEnabled, isNativeBookingEnabled } from '@/lib/booking'
+import { BUSINESS } from '@/lib/constants'
 import { getSiteSettingsSafe } from '@/lib/data'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -15,6 +16,7 @@ export const metadata = buildPageMetadata(
 
 export default async function BookPage() {
   const settings = await getSiteSettingsSafe()
+  const phone = settings?.phone || BUSINESS.phone
 
   if (!isCustomBookingEnabled(settings)) {
     redirect(getAbcBookingUrl(settings))
@@ -25,7 +27,7 @@ export default async function BookPage() {
   if (isNativeBookingEnabled(settings)) {
     return (
       <BookingWizard
-        phone={settings?.phone || undefined}
+        phone={phone}
         fallbackUrl={abcBookingUrl}
         submitEnabled={isBookingSubmitEnabled(settings)}
       />
@@ -35,7 +37,7 @@ export default async function BookPage() {
   return (
     <BookingFacade
       abcBookingUrl={abcBookingUrl}
-      phone={settings?.phone || undefined}
+      phone={phone}
       hours={settings?.hours || undefined}
     />
   )

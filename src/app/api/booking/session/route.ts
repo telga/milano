@@ -25,7 +25,11 @@ export async function POST(request: Request) {
   try {
     const { crypt, staff } = await fetchAbcEmployees()
     const session = createSession(crypt)
-    return NextResponse.json({ sessionId: session.id, staff })
+    // Only what the staff step needs: who they are and which service codes they can't do.
+    return NextResponse.json({
+      sessionId: session.id,
+      staff: staff.map(({ id, name, unable }) => ({ id, name, unable })),
+    })
   } catch (err) {
     console.error('[booking/session]', err)
     void trackEvent({ type: 'error', status: 'booking/session', ok: false, path: '/api/booking/session' })

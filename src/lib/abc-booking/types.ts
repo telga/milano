@@ -2,6 +2,7 @@ export type AbcService = {
   id: string
   category: string
   categoryKey: string
+  categoryIndex: number
   name: string
   originalName: string
   init?: string
@@ -12,9 +13,20 @@ export type AbcService = {
   index: number
 }
 
+export type AbcDateRange = { from: string; to: string }
+
+/** A technician as ABC defines them: schedule plus the service codes they can't do. */
 export type AbcStaffMember = {
   id: string
   name: string
+  /** Category codes (ABC `init`, e.g. "GX BG") this technician can't do. */
+  unable: string
+  /** ABC weekday numbers (1 = Sunday) they work; empty = derive from `hours`. */
+  workDays: number[]
+  /** Per ABC weekday: working flags from 8:00 AM, 26 half-hours (or 13 hours). */
+  hours: Record<number, boolean[]>
+  vacation: AbcDateRange[]
+  extraWork: AbcDateRange[]
 }
 
 export type AbcShopHours = {
@@ -46,14 +58,6 @@ export type AbcSessionData = {
   id: string
   employeesCrypt: string
   createdAt: number
-}
-
-export type MergedBookingService = AbcService & {
-  cmsName?: string
-  cmsDescription?: string
-  displayCategory?: string
-  categorySortOrder?: number
-  serviceSortOrder?: number
 }
 
 export type TimeBand = 'morning' | 'afternoon' | 'evening'

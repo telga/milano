@@ -1,4 +1,6 @@
-import { estimateDuration, estimateTotal, type NativeBookingState } from '@/lib/bookingFlow'
+import type { ReactNode } from 'react'
+
+import type { NativeBookingState } from '@/lib/bookingFlow'
 import { cn } from '@/lib/utils'
 
 import { BookingTrustBadges } from './BookingTrustBadges'
@@ -6,12 +8,13 @@ import { BookingTrustBadges } from './BookingTrustBadges'
 type BookingOrderSummaryProps = {
   state: NativeBookingState
   className?: string
+  /** The step's Continue button, so it stays in reach beside long lists. */
+  action?: ReactNode
 }
 
-export function BookingOrderSummary({ state, className }: BookingOrderSummaryProps) {
+export function BookingOrderSummary({ state, className, action }: BookingOrderSummaryProps) {
+  // What was picked, line by line. No running total: prices are "from" and multiply with the party.
   const selected = state.services.filter((s) => state.serviceIds.includes(s.id))
-  const total = estimateTotal(state.services, state.serviceIds, state.guestCount)
-  const duration = estimateDuration(state.services, state.serviceIds)
 
   return (
     <aside
@@ -26,16 +29,14 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
 
       <div className="mt-5 flex-1 space-y-4 overflow-y-auto">
         {selected.length ? (
-          <ul className="space-y-3">
+          <ul className="ledger">
             {selected.map((service) => (
-              <li key={service.id} className="border-b border-border pb-3 last:border-0">
+              <li key={service.id} className="pb-3">
                 <p className="text-sm font-medium text-foreground">{service.name}</p>
-                <p className="text-sm text-muted">{service.category}</p>
-                <div className="mt-1 flex justify-between text-sm text-muted">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-muted">{service.category}</p>
+                <div className="mt-1 flex justify-between text-xs text-muted">
                   {service.durationMinutes ? <span>{service.durationMinutes} min</span> : <span />}
-                  {service.price != null ? (
-                    <span className="text-gold">${service.price}+</span>
-                  ) : null}
+                  {service.price != null ? <span className="text-gold-ink">${service.price}+</span> : null}
                 </div>
               </li>
             ))}
@@ -45,21 +46,21 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
         )}
 
         {state.guestCount > 1 ? (
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted">
             Clients: <span className="text-foreground">{state.guestCount}</span>
           </p>
         ) : null}
 
         {state.staffName ? (
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted">
             Staff: <span className="text-foreground">{state.staffName}</span>
           </p>
         ) : state.staffMode === 'any' && selected.length ? (
-          <p className="text-sm text-muted">Staff: Any available</p>
+          <p className="text-xs text-muted">Staff: Any available</p>
         ) : null}
 
         {state.date && state.time ? (
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted">
             When:{' '}
             <span className="text-foreground">
               {state.date} · {state.time}
@@ -68,21 +69,7 @@ export function BookingOrderSummary({ state, className }: BookingOrderSummaryPro
         ) : null}
       </div>
 
-      {(total != null || duration != null) && (
-        <div className="mt-4 border-t border-border pt-4">
-          {duration != null && (
-            <p className="text-sm text-muted">
-              Est. duration: <span className="text-foreground">{duration} min</span>
-            </p>
-          )}
-          {total != null && (
-            <p className="mt-1 font-display text-xl text-gold">
-              Est. ${total}
-              <span className="text-sm text-muted">+</span>
-            </p>
-          )}
-        </div>
-      )}
+      {action ? <div className="mt-4 border-t border-border pt-4">{action}</div> : null}
 
       <BookingTrustBadges />
     </aside>

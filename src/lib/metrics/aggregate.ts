@@ -89,20 +89,17 @@ export function submitOutcomes(events: MetricsEventRecord[]): {
   ok: number
   failed: number
   disabled: number
-  quota: number
   successRate: number | null
 } {
   const submits = events.filter((event) => event.type === 'booking_submit')
   const ok = submits.filter((event) => event.ok === true).length
   const disabled = submits.filter((event) => event.status === 'disabled').length
-  const quota = submits.filter((event) => event.status === 'quota').length
   const failed = submits.length - ok
   return {
     total: submits.length,
     ok,
     failed,
     disabled,
-    quota,
     successRate: submits.length ? ok / submits.length : null,
   }
 }

@@ -1,9 +1,13 @@
 import { abcEndpoint } from '@/lib/abc-booking/constants'
+import { getAbcBookingUrl } from '@/lib/booking'
+import { getSiteSettingsSafe } from '@/lib/data'
 
 export async function abcPostRaw(
   body: Record<string, unknown>,
 ): Promise<{ status: number; text: string }> {
-  const res = await fetch(abcEndpoint(), {
+  // Same link the Book buttons use: Admin → Salon Details & Settings, else ABC_BOOKING_URL.
+  const bookingUrl = getAbcBookingUrl(await getSiteSettingsSafe())
+  const res = await fetch(abcEndpoint(bookingUrl), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

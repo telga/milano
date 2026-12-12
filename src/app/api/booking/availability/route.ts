@@ -21,6 +21,7 @@ export async function POST(request: Request) {
       date?: string
       serviceIds?: string[]
       staffId?: string | null
+      staffName?: string | null
       durationMinutes?: number
       guestCount?: number
     }
@@ -38,6 +39,7 @@ export async function POST(request: Request) {
       dateIso: body.date,
       durationMinutes: Number(body.durationMinutes) || durationMinutes,
       guestCount: Number.isFinite(guestCount) ? guestCount : 1,
+      staffName: typeof body.staffName === 'string' ? body.staffName : null,
     })
 
     return NextResponse.json({
