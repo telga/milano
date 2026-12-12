@@ -14,7 +14,7 @@ export const METRICS_EVENT_TYPES = [
 
 export type MetricsEventType = (typeof METRICS_EVENT_TYPES)[number]
 
-export const BOOKING_FUNNEL_STEPS = ['service', 'staff', 'datetime', 'details', 'confirm'] as const
+export const BOOKING_FUNNEL_STEPS = ['service', 'datetime', 'staff', 'details', 'confirm'] as const
 
 export type BookingFunnelStep = (typeof BOOKING_FUNNEL_STEPS)[number]
 

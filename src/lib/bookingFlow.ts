@@ -1,10 +1,11 @@
-export type NativeBookingStep = 'service' | 'staff' | 'datetime' | 'details' | 'confirm'
+export type NativeBookingStep = 'service' | 'datetime' | 'staff' | 'details' | 'confirm'
 
 export const NATIVE_BOOKING_STEPS: Array<{ id: NativeBookingStep; label: string; number: string }> =
   [
     { id: 'service', label: 'Service', number: '01' },
-    { id: 'staff', label: 'Staff', number: '02' },
-    { id: 'datetime', label: 'Date & Time', number: '03' },
+    // Date & Time comes before Staff so the staff list only shows who is free then.
+    { id: 'datetime', label: 'Date & Time', number: '02' },
+    { id: 'staff', label: 'Staff', number: '03' },
     { id: 'details', label: 'Details', number: '04' },
     { id: 'confirm', label: 'Confirm', number: '05' },
   ]
@@ -14,6 +15,8 @@ export type CartService = {
   name: string
   category: string
   displayCategory?: string
+  /** ABC category code; staff whose "unable" list has it can't take the service. */
+  init?: string
   price: number | null
   durationMinutes: number | null
 }
@@ -49,6 +52,7 @@ export type NativeBookingAction =
   | { type: 'SET_TIME'; time: string; band: 'morning' | 'afternoon' | 'evening' }
   | { type: 'SET_GUEST_COUNT'; count: number; max?: number }
   | { type: 'CLEAR_TIME' }
+  | { type: 'CLEAR_DATE' }
   | { type: 'SET_DETAILS'; name: string; phone: string; comment: string }
   | { type: 'SET_LOADING'; loading: boolean }
   | { type: 'SET_ERROR'; error: string | null }
@@ -109,6 +113,8 @@ export function nativeBookingReducer(
       return { ...state, guestCount: clampGuestCount(action.count, action.max) }
     case 'CLEAR_TIME':
       return { ...state, time: null, timeBand: null }
+    case 'CLEAR_DATE':
+      return { ...state, date: null, time: null, timeBand: null }
     case 'SET_DETAILS':
       return { ...state, name: action.name, phone: action.phone, comment: action.comment }
     case 'SET_LOADING':
@@ -146,14 +152,6 @@ export function clampGuestCount(count: number, max = DEFAULT_MAX_GUEST_COUNT): n
   const cap = Math.max(MIN_GUEST_COUNT, Math.round(max) || DEFAULT_MAX_GUEST_COUNT)
   if (!Number.isFinite(count)) return MIN_GUEST_COUNT
   return Math.min(cap, Math.max(MIN_GUEST_COUNT, Math.round(count)))
-}
-
-export function estimateTotal(services: CartService[], selectedIds: string[], guestCount = 1): number | null {
-  const selected = services.filter((s) => selectedIds.includes(s.id))
-  const priced = selected.filter((s) => s.price != null)
-  if (!priced.length) return null
-  const perGuest = priced.reduce((sum, s) => sum + (s.price ?? 0), 0)
-  return perGuest * clampGuestCount(guestCount)
 }
 
 export function estimateDuration(services: CartService[], selectedIds: string[]): number | null {

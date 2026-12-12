@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { computeAvailableSlots, formatTimeLabel, toAbcDate } from '../../src/lib/abc-booking/slots.ts'
 
 describe('availability slots', () => {
-  it('converts ISO dates to ABC M/D/YYYY', () => {
-    assert.equal(toAbcDate('2026-08-18'), '8/18/2026')
+  it('pads ABC dates', () => {
+    assert.equal(toAbcDate('2026-08-18'), '08/18/2026')
   })
 
   it('formats 12-hour labels', () => {

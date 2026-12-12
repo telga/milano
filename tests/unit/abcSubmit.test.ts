@@ -8,11 +8,13 @@ import {
   toRegularHour,
 } from '../../src/lib/abc-booking/submit.ts'
 import type { AbcService } from '../../src/lib/abc-booking/types.ts'
+import { abcEndpoint } from '../../src/lib/abc-booking/constants.ts'
 
 const sample: AbcService = {
   id: 'manicure::delux mani::5',
   category: 'Manicure',
   categoryKey: 'manicure',
+  categoryIndex: 0,
   name: 'Delux Mani',
   originalName: 'delux mani',
   init: 'MANI',
@@ -57,11 +59,24 @@ describe('abc submit payload', () => {
       },
     )
 
-    assert.equal(payload.date, '8/18/2026')
+    assert.equal(payload.date, '08/18/2026')
     assert.equal(payload.hour, '09:30 AM')
     assert.equal(payload.request, 'Van')
     assert.equal(payload.services[0]?.children, 'delux mani')
     assert.equal(payload.duration, 20)
     assert.equal(payload.option.num_cust, '2')
+  })
+})
+
+describe('abcEndpoint', () => {
+  it('posts to the appointment API for a bare share link', () => {
+    assert.equal(abcEndpoint('https://abcapp.us?appid=tI8PdCO'), 'https://abcapp.us/feedback/appointment?appid=tI8PdCO')
+  })
+
+  it('keeps the appointment API for a full booking URL', () => {
+    assert.equal(
+      abcEndpoint('https://abcapp.us/feedback/appointment?appid=tI8PdCO&x=1'),
+      'https://abcapp.us/feedback/appointment?appid=tI8PdCO',
+    )
   })
 })

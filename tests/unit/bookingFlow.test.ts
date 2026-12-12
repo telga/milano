@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {
   canContinue,
   clampGuestCount,
-  estimateTotal,
+  estimateDuration,
   filterBookingCatalog,
   initialNativeBookingState,
   maxGuestCountForStaff,
@@ -13,8 +13,10 @@ import {
 } from '../../src/lib/bookingFlow.ts'
 
 describe('bookingFlow', () => {
-  it('advances steps in order', () => {
-    assert.equal(nextStep('service'), 'staff')
+  it('asks for the date and time before the staff', () => {
+    assert.equal(nextStep('service'), 'datetime')
+    assert.equal(nextStep('datetime'), 'staff')
+    assert.equal(nextStep('staff'), 'details')
     assert.equal(nextStep('confirm'), null)
   })
 
@@ -33,13 +35,13 @@ describe('bookingFlow', () => {
     assert.equal(canContinue({ ...withService, serviceIds: ['a::b::1'] }), true)
   })
 
-  it('estimates total from selected services', () => {
+  it('adds up the picked services\' time for the availability check', () => {
     const services = [
       { id: '1', name: 'A', category: 'X', price: 30, durationMinutes: 20 },
       { id: '2', name: 'B', category: 'X', price: 45, durationMinutes: 40 },
     ]
-    assert.equal(estimateTotal(services, ['1', '2']), 75)
-    assert.equal(estimateTotal(services, ['1', '2'], 2), 150)
+    assert.equal(estimateDuration(services, ['1', '2']), 60)
+    assert.equal(estimateDuration(services, []), null)
   })
 
   it('keeps guest count at least 1 and within the ABC-style cap', () => {
