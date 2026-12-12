@@ -1,9 +1,11 @@
 'use client'
 
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { canDoServices, localDateIso } from '@/lib/abc-booking/slots'
+import type { AvailabilitySlot } from '@/lib/abc-booking/types'
 import {
   canContinue,
   estimateDuration,
@@ -15,7 +17,6 @@ import {
   type CartService,
   type NativeBookingStep,
 } from '@/lib/bookingFlow'
-import type { AvailabilitySlot } from '@/lib/abc-booking/types'
 import { trackClientEvent } from '@/lib/metrics/client'
 
 import { BookingConfirmStep } from './BookingConfirmStep'
@@ -33,7 +34,7 @@ type BookingWizardProps = {
   submitEnabled?: boolean
 }
 
-type StaffOption = { id: string; name: string }
+type StaffOption = { id: string; name: string; unable: string }
 
 export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: BookingWizardProps) {
   const [state, dispatch] = useReducer(nativeBookingReducer, initialNativeBookingState)
@@ -45,6 +46,10 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
   const [slotsLoading, setSlotsLoading] = useState(false)
   const [dayOpen, setDayOpen] = useState<boolean | null>(null)
   const [dayHours, setDayHours] = useState<{ from: string; to: string } | undefined>()
+  const [openDays, setOpenDays] = useState<string[] | null>(null)
+  // Technicians free at the picked date and time, keyed by what they were checked for.
+  const [freeStaff, setFreeStaff] = useState<{ key: string; names: string[] } | null>(null)
+  const [freeStaffLoading, setFreeStaffLoading] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -97,6 +102,21 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
 
   const maxGuestCount = maxGuestCountForStaff(staff.length)
 
+  // Like ABC: only technicians who can do every picked service, and (once a time is picked) are free then.
+  const pickedInits = state.services.filter((s) => state.serviceIds.includes(s.id)).map((s) => s.init)
+  const duration = estimateDuration(state.services, state.serviceIds) || 30
+  const freeStaffKey = state.date && state.time ? `${state.date}|${state.time}|${duration}|${state.guestCount}` : null
+  const freeNames = freeStaff && freeStaff.key === freeStaffKey ? freeStaff.names : null
+  const eligibleStaff = staff.filter(
+    (member) => canDoServices(member, pickedInits) && (!freeNames || freeNames.includes(member.name)),
+  )
+  const staffStillEligible =
+    !state.staffId || ((freeNames !== null || !freeStaffKey) && eligibleStaff.some((m) => m.id === state.staffId))
+
+  useEffect(() => {
+    if (!staffStillEligible) dispatch({ type: 'SET_STAFF', staffId: null, staffName: null })
+  }, [staffStillEligible])
+
   useEffect(() => {
     if (state.guestCount > maxGuestCount) {
       dispatch({ type: 'SET_GUEST_COUNT', count: maxGuestCount, max: maxGuestCount })
@@ -105,14 +125,14 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
 
   const loadAvailability = useCallback(
     async (
-      date: string,
+      date: string | null,
       sessionId: string | null,
       serviceIds: string[],
       durationMinutes: number,
       guestCount: number,
       selectedTime: string | null,
     ) => {
-      if (!date || !sessionId) return
+      if (!sessionId) return
       setSlotsLoading(true)
       dispatch({ type: 'SET_ERROR', error: null })
       try {
@@ -121,7 +141,8 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             sessionId,
-            date,
+            // No day picked yet: today's request still returns the open days for the calendar.
+            date: date ?? localDateIso(),
             serviceIds,
             durationMinutes,
             guestCount,
@@ -132,8 +153,11 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
           open?: boolean
           hours?: { from: string; to: string }
           slots?: AvailabilitySlot[]
+          openDays?: string[]
         }
         if (!res.ok) throw new Error(json.error || 'Availability check failed')
+        setOpenDays(json.openDays ?? [])
+        if (!date) return
         const nextSlots = json.slots ?? []
         setDayOpen(json.open ?? true)
         setDayHours(json.hours)
@@ -155,26 +179,63 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
     [],
   )
 
+  const onDateStep = state.step === 'datetime'
   useEffect(() => {
-    if (!state.date || !state.sessionId) return
+    if (!onDateStep || !state.sessionId) return
     void loadAvailability(
       state.date,
       state.sessionId,
       state.serviceIds,
-      estimateDuration(state.services, state.serviceIds) || 30,
+      duration,
       state.guestCount,
       state.time,
     )
     // state.time is passed through so a vanished slot can be cleared; changing the pick should not refetch.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- omit state.time
-  }, [
-    loadAvailability,
-    state.date,
-    state.guestCount,
-    state.serviceIds,
-    state.services,
-    state.sessionId,
-  ])
+  }, [loadAvailability, onDateStep, state.date, state.guestCount, state.serviceIds, duration, state.sessionId])
+
+  // Drop a picked day once it's no longer open (e.g. the party grew).
+  useEffect(() => {
+    if (state.date && openDays && !openDays.includes(state.date)) dispatch({ type: 'CLEAR_DATE' })
+  }, [openDays, state.date])
+
+  const onStaffStep = state.step === 'staff'
+  useEffect(() => {
+    if (!onStaffStep || !freeStaffKey || freeNames) return
+    let cancelled = false
+    setFreeStaffLoading(true)
+    fetch('/api/booking/staff', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        date: state.date,
+        time: state.time,
+        durationMinutes: duration,
+        guestCount: state.guestCount,
+      }),
+    })
+      .then(async (res) => {
+        const json = (await res.json()) as { staff?: string[]; error?: string }
+        if (!res.ok) throw new Error(json.error || 'Staff check failed')
+        if (!cancelled) setFreeStaff({ key: freeStaffKey, names: json.staff ?? [] })
+      })
+      .catch(() => {
+        if (!cancelled) {
+          dispatch({
+            type: 'SET_ERROR',
+            error: 'Could not check which staff are free. You can still choose Any available staff.',
+          })
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setFreeStaffLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+    // freeNames is derived from freeStaff/freeStaffKey; refetch only when the key changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on what the check was made for
+  }, [onStaffStep, freeStaffKey])
 
   useEffect(() => {
     trackClientEvent({ type: 'booking_step', step: state.step, path: '/book' })
@@ -192,7 +253,6 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
     if (previous) dispatch({ type: 'SET_STEP', step: previous })
   }, [state.step])
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- submitEnabled is stable (server prop)
   const handleSubmit = useCallback(async () => {
     if (!state.sessionId) return
     setSubmitting(true)
@@ -251,7 +311,20 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
     } finally {
       setSubmitting(false)
     }
-  }, [state])
+  }, [state, submitEnabled])
+
+  const showNav = state.step !== 'confirm' && !submitted
+  const continueButton = (className?: string) => (
+    <Button
+      type="button"
+      className={className}
+      onClick={() => void goNext()}
+      disabled={!canContinue(state) || state.loading}
+    >
+      Continue
+      <ArrowRight className="h-4 w-4" aria-hidden />
+    </Button>
+  )
 
   const renderStep = (step: NativeBookingStep) => {
     switch (step) {
@@ -279,16 +352,6 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
             }
           />
         )
-      case 'staff':
-        return (
-          <BookingStaffStep
-            staff={staff}
-            staffMode={state.staffMode}
-            staffId={state.staffId}
-            onModeChange={(mode) => dispatch({ type: 'SET_STAFF_MODE', mode })}
-            onStaffSelect={(id, name) => dispatch({ type: 'SET_STAFF', staffId: id, staffName: name })}
-          />
-        )
       case 'datetime':
         return (
           <BookingDateTimeStep
@@ -298,8 +361,20 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
             open={dayOpen}
             hours={dayHours}
             slots={slots}
+            openDays={openDays}
             onDateChange={(date) => dispatch({ type: 'SET_DATE', date })}
             onTimeChange={(slot) => dispatch({ type: 'SET_TIME', time: slot.time, band: slot.band })}
+          />
+        )
+      case 'staff':
+        return (
+          <BookingStaffStep
+            staff={freeNames ? eligibleStaff : []}
+            loading={freeStaffLoading || (Boolean(freeStaffKey) && !freeNames)}
+            staffMode={state.staffMode}
+            staffId={state.staffId}
+            onModeChange={(mode) => dispatch({ type: 'SET_STAFF_MODE', mode })}
+            onStaffSelect={(id, name) => dispatch({ type: 'SET_STAFF', staffId: id, staffName: name })}
           />
         )
       case 'details':
@@ -316,6 +391,7 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
           <BookingConfirmStep
             state={state}
             fallbackUrl={fallbackUrl}
+            phone={phone}
             onSubmit={() => void handleSubmit()}
             onFallback={() => trackClientEvent({ type: 'booking_fallback', status: 'click', path: '/book' })}
             submitting={submitting}
@@ -334,17 +410,42 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
 
       <section className="section-pad">
         <div className="container-luxury">
+          {!submitted && (
+            // Always offer ABC's own booking page, even while ours works.
+            <div className="band mb-8 flex flex-col gap-5 rounded-lg p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="eyebrow mb-2">Also available</p>
+                <p className="font-display text-2xl tracking-wide text-on-bronze">
+                  Book on ABC Salon
+                </p>
+                <p className="mt-1 max-w-md text-sm text-muted">
+                  Prefer the salon&apos;s usual booking page? Book the same appointment directly on ABC
+                  Salon.
+                </p>
+              </div>
+              <Button asChild size="lg" className="w-full justify-center sm:w-auto">
+                <a
+                  href={fallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackClientEvent({ type: 'booking_fallback', status: 'click', path: '/book' })}
+                >
+                  Book on ABC Salon
+                  <ExternalLink className="h-4 w-4" aria-hidden />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </Button>
+            </div>
+          )}
+
           {state.error && (
-            <div
-              className="mb-6 border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-foreground"
-              role="alert"
-            >
+            <div className="mb-6 border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-foreground" role="alert">
               {state.error}{' '}
               <a
                 href={fallbackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold underline"
+                className="link-gold"
                 onClick={() => trackClientEvent({ type: 'booking_fallback', status: 'click', path: '/book' })}
               >
                 Open ABC Salon booking
@@ -359,7 +460,7 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
               <div className="min-w-0">
                 {renderStep(state.step)}
 
-                {state.step !== 'confirm' && !submitted && (
+                {showNav && (
                   <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
                     {prevStep(state.step) ? (
                       <Button type="button" variant="outline" onClick={goBack}>
@@ -367,24 +468,21 @@ export function BookingWizard({ phone, fallbackUrl, submitEnabled = false }: Boo
                         Back
                       </Button>
                     ) : null}
-                    <Button
-                      type="button"
-                      onClick={() => void goNext()}
-                      disabled={!canContinue(state) || state.loading}
-                    >
-                      Continue
-                      <ArrowRight className="h-4 w-4" aria-hidden />
-                    </Button>
+                    {continueButton()}
                   </div>
                 )}
               </div>
 
-              <BookingOrderSummary state={state} className="hidden lg:flex" />
+              <BookingOrderSummary
+                state={state}
+                className="hidden lg:flex"
+                action={showNav ? continueButton('w-full justify-center') : undefined}
+              />
             </div>
           )}
 
           <p className="mt-8 text-center text-sm leading-relaxed text-muted lg:hidden">
-            Appointments are confirmed by SMS from Milano Nail Spa.
+            Milano Nail Spa will confirm your appointment by text message.
           </p>
         </div>
       </section>
