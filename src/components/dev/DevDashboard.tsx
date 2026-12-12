@@ -216,7 +216,6 @@ export function DevDashboard({ summary, generatedAt, currentDay, deploy, environ
             <li>Health fail samples: {summary.healthFail}</li>
             <li>Tracked API error rate: {pct(summary.errorRate)}</li>
             <li>Submit disabled: {summary.submits.disabled}</li>
-            <li>Submit quota blocked: {summary.submits.quota}</li>
             <li>Distinct deploys seen: {summary.deploys.length || '—'}</li>
             <li className="break-all text-muted">{summary.deploys.join(', ') || 'No SHA on local'}</li>
           </ul>

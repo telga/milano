@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 
 import { isAbcSubmitEnabled } from '@/lib/abc-booking'
-import { consumeBookingSlot, refundBookingSlot, remainingBookingsToday } from '@/lib/abc-booking/quota'
 import { submitAbcAppointment } from '@/lib/abc-booking/submit'
-import { getAbcBookingUrl } from '@/lib/booking'
+import { getAbcBookingUrl, isBookingSubmitEnabled } from '@/lib/booking'
 import { checkRateLimit } from '@/lib/abc-booking/rate-limit'
 import { getSiteSettingsSafe } from '@/lib/data'
 import { trackEvent } from '@/lib/metrics/track'
@@ -22,11 +21,13 @@ export async function POST(request: Request) {
   const settings = await getSiteSettingsSafe()
   const fallbackUrl = getAbcBookingUrl(settings)
 
-  if (!isAbcSubmitEnabled()) {
+  // Live bookings need both the deploy switch (env) and the Admin booking toggles.
+  if (!isAbcSubmitEnabled(fallbackUrl) || !isBookingSubmitEnabled(settings)) {
     void trackEvent({ type: 'booking_submit', ok: false, status: 'disabled' })
     return NextResponse.json(
       {
-        error: 'Native submit is disabled. Set ABC_BOOKING_ENABLED=true to send a real test booking.',
+        error:
+          'Native submit is disabled. Set ABC_BOOKING_ENABLED=true and turn on the booking toggles in Admin to send a real booking.',
         fallbackUrl,
         submitEnabled: false,
       },
@@ -52,45 +53,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing required booking fields' }, { status: 400 })
     }
 
-    const quota = remainingBookingsToday()
-    const slot = consumeBookingSlot()
-    if (!slot.ok) {
-      void trackEvent({ type: 'booking_submit', ok: false, status: 'quota' })
-      return NextResponse.json(
-        {
-          error: `Daily live-booking limit reached (${quota.limit}/day). Try again tomorrow.`,
-          remaining: 0,
-          limit: slot.limit,
-        },
-        { status: 429 },
-      )
-    }
-
-    try {
-      await submitAbcAppointment({
-        serviceIds: body.serviceIds,
-        dateIso: body.date,
-        time: body.time,
-        name: body.name,
-        phone: body.phone,
-        note: body.comment,
-        staffName: body.staffName,
-        guestCount: body.guestCount,
-      })
-      void trackEvent({
-        type: 'booking_submit',
-        ok: true,
-        status: 'ok',
-        serviceKey: body.serviceIds.join(','),
-      })
-    } catch (err) {
-      refundBookingSlot()
-      throw err
-    }
+    await submitAbcAppointment({
+      serviceIds: body.serviceIds,
+      dateIso: body.date,
+      time: body.time,
+      name: body.name,
+      phone: body.phone,
+      note: body.comment,
+      staffName: body.staffName,
+      guestCount: body.guestCount,
+    })
+    void trackEvent({
+      type: 'booking_submit',
+      ok: true,
+      status: 'ok',
+      serviceKey: body.serviceIds.join(','),
+    })
 
     return NextResponse.json({
       ok: true,
-      remaining: remainingBookingsToday().remaining,
       message: 'Appointment requested. Milano Nail Spa will confirm by SMS.',
     })
   } catch (err) {
