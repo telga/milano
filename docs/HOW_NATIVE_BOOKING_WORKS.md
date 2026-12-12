@@ -49,15 +49,15 @@ Native booking only runs when the Milano booking page is turned **on** *and* “
 
 The native page is five short steps. An order summary on the side keeps the running picture of the visit.
 
-1. **Service** — Choose how many people are booking (minimum 1) and pick one or more treatments. Categories match the services page (Manicure first, and so on).
-2. **Staff** — Choose a preferred technician, or “any available.”
-3. **Date & time** — Pick a day, then a time that is actually open for that visit.
+1. **Service** — Choose how many people are booking (minimum 1) and pick one or more treatments. The list is ABC's own booking menu: ABC's names, order, durations and prices.
+2. **Date & time** — Open the calendar, which only offers days that can take the visit, or jump to the next available date. Then pick a time that is actually open.
+3. **Staff** — Choose a preferred technician, or “any available.” Only technicians who can do the picked services and are free at that time are listed.
 4. **Details** — Name, mobile number, and optional notes.
 5. **Confirm** — Review and send the request.
 
 After send, the site says the request was submitted. **The salon still confirms by SMS**, same as a booking that started on ABC.
 
-Prices shown as estimates (often with a “+”) are a courtesy. Final price can still change in the salon, just as it can with ABC.
+The order summary lists the picked services with their ABC prices (often with a “+”), without adding them into a running total: prices multiply with the number of clients. Final price can still change in the salon, just as it can with ABC.
 
 ---
 
@@ -101,7 +101,7 @@ ABC remains responsible for:
 - Text messages that confirm or follow up with the guest
 - What the front desk sees when they open ABC on a work computer or tablet
 
-If a service is added, renamed, or priced in ABC, native booking is designed to pick that up from ABC (and can also be matched to services already listed in the Milano website’s content system).
+If a service is added, renamed, or priced in ABC, native booking picks that up from ABC on its own — the booking menu is not edited in the website’s content system.
 
 If native booking is turned off tomorrow, Book Now can go straight back to ABC. Appointments already sent are still in ABC.
 
@@ -112,9 +112,8 @@ If native booking is turned off tomorrow, Book Now can go straight back to ABC. 
 A few guardrails keep a test or a glitch from flooding the real calendar:
 
 - **Live send can be switched off.** The page can still be tried without creating real appointments.
-- **A daily cap** can limit how many live requests the Milano page is allowed to send (for example, one test booking per day while we prove it out).
 - **If Milano cannot reach ABC**, the guest sees a clear message and a link to book on ABC the original way.
-- **The Milano page does not replace the ABC link.** That original booking address stays in admin under Advanced, in case the provider URL ever changes.
+- **The ABC link is always on offer.** A “Book on ABC Salon” panel sits above the wizard, opening ABC’s own booking page in a new tab. The booking address itself stays in admin under Advanced, in case the provider URL ever changes.
 
 Staff should treat the first live tests like any other online booking: watch ABC, confirm the text went out, and cancel the test visit if it was only for checking the system.
 

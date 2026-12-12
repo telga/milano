@@ -140,7 +140,6 @@ In the project: **Settings → Environment Variables**. Add each of these for **
 | `ADMIN_EMAIL` | From Step 3 |
 | `NEXT_PUBLIC_SERVER_URL` | Full URL with `https://`, e.g. `https://milano-demo-xxxx.vercel.app` (no trailing slash) |
 | `ABC_BOOKING_ENABLED` | `false` |
-| `ABC_BOOKING_MAX_PER_DAY` | `1` |
 | `SEED_ON_START` | `false` |
 | `DEV_DASHBOARD_USER` | `dev` |
 | `DEV_DASHBOARD_SECRET` | A long random string (same generator as Step 3) |
@@ -236,7 +235,7 @@ If you **must** show a real ABC write during the meeting:
 
 - Set `ABC_BOOKING_ENABLED=true` in Vercel
 - Redeploy
-- Keep `ABC_BOOKING_MAX_PER_DAY=1`
+- Turn on **Allow live booking submissions** in Admin for the demo, and turn it off after
 - Tell the front desk, then **cancel the test visit in ABC**
 
 Turn it back to `false` after the meeting.
